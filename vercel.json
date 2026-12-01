@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/resume/foresight",
+      "destination": "/resume/foresight/index.html"
+    },
+    {
       "source": "/anthropic",
       "destination": "/anthropic/index.html"
     },
@@ -155,6 +159,23 @@
         {
           "key": "Link",
           "value": "<https://davidgabeau.com/resume>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/resumes/David_Gabeau_Resume_Foresight_CEO.pdf",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=\"David_Gabeau_Resume_Foresight_CEO.pdf\""
+        },
+        {
+          "key": "Link",
+          "value": "<https://davidgabeau.com/resume/foresight>; rel=\"canonical\""
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
         }
       ]
     }
