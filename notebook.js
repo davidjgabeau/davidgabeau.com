@@ -157,52 +157,10 @@ cameraRoll?.addEventListener('camera:unlocked', () => {
   observeMobilePhotos();
 });
 
-// Let visitors turn the pages themselves. The first drawing works without JS.
-const book = document.querySelector('.sketchbook');
-if (book) {
-  const pages = [...book.querySelectorAll('.place')];
-  const pager = book.querySelector('.place-controls');
-  let page = 0;
-  function turn(step, animate) {
-    pages[page].hidden = true;
-    page = (page + step + pages.length) % pages.length;
-    pages[page].hidden = false;
-    if (animate) playNotebookMotion(pages[page], [
-      {opacity: .25, transform: 'translateX(' + step * 7 + 'px)'},
-      {opacity: 1, transform: 'none'}
-    ], {duration: 220, easing: 'cubic-bezier(.23,1,.32,1)'});
-  }
-  // Horizontal swipes turn the drawing. Vertical scrolling and zoom stay native.
-  const drawings = book.querySelector('.places');
-  let startTouch;
-  drawings.addEventListener('touchstart', event => {
-    startTouch = event.touches.length === 1 ? event.touches[0] : undefined;
-  }, {passive: true});
-  drawings.addEventListener('touchcancel', () => { startTouch = undefined; });
-  drawings.addEventListener('touchend', event => {
-    if (!startTouch) return;
-    const end = event.changedTouches[0];
-    const dx = end.clientX - startTouch.clientX;
-    const dy = end.clientY - startTouch.clientY;
-    startTouch = undefined;
-    if (Math.abs(dx) > Math.max(44, Math.abs(dy) * 2)) turn(dx < 0 ? 1 : -1, true);
-  }, {passive: true});
-  pager.hidden = pages.length < 2;
-  for (const button of pager.querySelectorAll('button')) {
-    button.addEventListener('click', event => turn(Number(button.dataset.step), event.detail > 0));
-  }
-  pager.addEventListener('keydown', event => {
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-      event.preventDefault();
-      turn(event.key === 'ArrowLeft' ? -1 : 1, false);
-    }
-  });
-}
-
 // Keep the poster lightweight until an explicit gesture. Native controls handle
 // seeking, volume, fullscreen and Picture in Picture, including on iOS.
-const cinema = document.querySelector('.cinema');
-if (cinema) {
+const players = document.querySelectorAll('.cinema video');
+for (const cinema of document.querySelectorAll('.cinema')) {
   const video = cinema.querySelector('video');
   const start = cinema.querySelector('.play-film');
   function showPoster() {
@@ -220,6 +178,9 @@ if (cinema) {
     video.focus({preventScroll: true});
   });
   video.addEventListener('playing', () => {
+    for (const other of players) {
+      if (other !== video && !other.paused) other.pause();
+    }
     cinema.querySelector('.playback-help').hidden = true;
   });
   video.addEventListener('ended', () => {

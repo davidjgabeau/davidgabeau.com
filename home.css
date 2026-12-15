@@ -38,14 +38,31 @@
 .hello .contact-links {display: flex; align-items: center; gap: 5px; margin: 16px 0 0 -12px}
 .hello .contact-links a {display: inline-flex; border: none; color: var(--secondary) !important}
 .hello .contact-links a:is(:hover,:focus-visible),.home .site-header nav a:hover {color: var(--pencil) !important}
-.sketchbook {position: relative; min-width: 0; align-self: center; background: var(--paper)}
-.places {touch-action: pan-y pinch-zoom}
-.place img {width: 100%; height: auto; aspect-ratio: 3/2; object-fit: contain; mix-blend-mode: multiply}
-.place figcaption {margin: 4px auto 0; text-align: center; font-size: 19px !important; letter-spacing: 0; line-height: 44px; height: 44px}
-.place-controls:not([hidden]) {position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: min(100%,268px); display: flex; justify-content: space-between; pointer-events: none}
-.place-controls button {display: grid; place-items: center; width: 44px; height: 44px; background: none; border: 0; padding: 0; cursor: pointer; color: var(--muted); pointer-events: auto}
-.place-controls svg {width: 21px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round}
-.place-controls button:is(:hover,:focus-visible) {color: var(--pencil)}
+
+.city-sketch {min-width: 0; width: min(100%,405px); justify-self: end; margin: 0; background: var(--paper)}
+.city-sketch img,.pencil-study img {display: block; width: 100%; height: auto; mix-blend-mode: multiply}
+.city-sketch figcaption,.pencil-study figcaption {text-align: center; letter-spacing: 0; line-height: 1.15}
+.city-sketch figcaption {font-size: 18px !important; transform: rotate(-3deg); margin-top: 4px}
+.home :is(.career-header,.editorial-section,.side-projects) {position: relative}
+.pencil-study {
+  position: absolute; margin: 0; pointer-events: none; user-select: none;
+  width: min(125px,calc(var(--gutter) - 64px)); background: var(--paper); mix-blend-mode: multiply;
+}
+.pencil-study img {opacity: .76}
+.pencil-study figcaption {margin-top: 4px; font-size: 15px !important; text-wrap: balance}
+.study-silver-spring {left: 0; top: calc(100% + 74px); width: 96px; transform: rotate(-5deg)}
+.study-boston {left: 0; top: 38px; transform: rotate(4deg)}
+.study-nyu {left: 0; top: 119px; transform: rotate(3deg)}
+.study-venice {right: calc(100% + 40px); width: calc(var(--gutter) - 42px); top: 52px; transform: rotate(-3deg)}
+.study-exeter {left: 0; top: 144px; transform: rotate(-4deg)}
+@media (min-width: 1240px) {
+  .home {--margin-art: min(140px,calc((100vw - var(--width)) / 2 - 34px))}
+  .study-silver-spring {left: auto; right: calc(100% + 22px); top: -38px; width: var(--margin-art)}
+  .study-boston,.study-nyu {left: calc(100% + 16px); width: var(--margin-art)}
+  .study-boston {top: 67px}
+  .study-nyu {top: -136px}
+  .study-exeter {left: calc(100% + 18px); top: 70px; width: var(--margin-art)}
+}
 .home .career,.home .editorial-section {padding: 41px 0 64px; margin: 0; border-top: 1px solid var(--line)}
 .home .career-header,.home .editorial-section {display: grid; grid-template-columns: var(--gutter) minmax(0,1fr); gap: 0}
 .home .career-header {border: 0; margin: 0 0 39px; padding: 0}
@@ -72,7 +89,7 @@
 .home .timeline-role {margin: 0 0 8px; gap: 11px; font-size: 21px !important; letter-spacing: -.025em !important; line-height: 1.36 !important}
 .timeline-role > span > span {font-size: .88em; color: var(--muted); font-weight: 400; letter-spacing: -.015em}
 .home .timeline-icon {margin-top: 2px; border-radius: 5px}
-.home .timeline-entry p,.atlas > p:not(.sr-only),.home #projects .project-subsection .meta:not(.meta-links) {
+.home .timeline-entry p,.home #projects .project-subsection .meta:not(.meta-links) {
   font-size: 16.5px; line-height: 1.62; color: var(--secondary); max-width: 67ch !important; letter-spacing: -.006em; text-wrap: pretty;
 }
 .home .timeline-entry p a,.home .meta:not(.meta-links) a {color: var(--ink); text-decoration: underline; text-decoration-color: #c0bbb0; border: 0}
@@ -86,9 +103,30 @@
 .home .career .ghost {left: 4%; right: auto; bottom: 40px; width: 52px; opacity: .65}
 .section-body {min-width: 0}
 .home #projects .section-body {max-width: 735px}
-.atlas h3 {margin: -6px 0 10px; font: 400 40px/1.15 var(--serif) !important; letter-spacing: -.015em !important}
-.atlas h3 a {font-weight: inherit}
-.atlas h3 span {display: inline-block; vertical-align: top; margin: 7px 0 0 3px; font: 400 18px var(--sans); color: var(--pencil)}
+
+.company-intro {padding: 0 0 27px}
+.company-intro h3 {margin: -5px 0 10px; font: 400 40px/1.15 var(--serif) !important; letter-spacing: -.015em !important}
+.company-intro h3 a {display: inline-flex; align-items: center; gap: 12px; font: inherit}
+.company-intro h3 img {border-radius: 8px}
+.company-intro h3 span {align-self: flex-start; margin: 6px 0 0 -6px; font: 400 18px var(--sans); color: var(--pencil)}
+.company-intro p {color: var(--secondary); font-size: 18px; line-height: 1.5}
+.company-intro .meta-links {display: block}
+.home #projects .products .subsection-label {color: var(--pencil) !important}
+.home #projects .products {padding-bottom: 38px}
+.home #projects .products .bullet-list li > a {font-size: 23px}
+.home #projects .side-projects .bullet-list li > a {font-size: 18px}
+.home #projects .side-projects .meta {font-size: 15.5px; line-height: 1.56}
+.project-with-film {
+  display: grid; grid-template-columns: minmax(0,1fr) min(32%,220px);
+  grid-template-rows: auto 1fr; column-gap: clamp(18px,3vw,32px); align-items: start;
+}
+.project-with-film > a {justify-self: start}
+.project-film {grid-area: 1/2/3/3; align-self: center; width: 100%}
+.project-film .cinema {margin: 0; border-radius: 6px}
+.project-film .play-film span {padding: 5px 9px; bottom: 7%; right: 4%; gap: 4px}
+.project-film .play-film svg {width: 11px; height: 11px}
+.project-film .play-film small {font-size: 10px; margin: 0}
+.project-film .playback-help {padding: 6px; font-size: 12px; line-height: 1.35}
 .cinema {position: relative; aspect-ratio: 16/9; margin: 24px 0 0; border-radius: 8px; overflow: hidden; background: #091315}
 .cinema video {display: block; width: 100%; height: 100%; position: absolute; inset: 0}
 .play-film {position: absolute; inset: 0; width: 100%; background: transparent; padding: 0; border: 0; cursor: pointer}
@@ -102,7 +140,7 @@
 .playback-help a {text-decoration: underline}
 .cinema:focus-within {outline: 2px solid var(--pencil); outline-offset: 5px}
 .home #projects .project-subsection {margin: 0; padding: 28px 0; border-top: 1px solid var(--line)}
-.home #projects .project-subsection:last-child {padding-bottom: 0}
+.home #projects .project-subsection.side-projects {padding-bottom: 0}
 .home #projects .subsection-label {margin-bottom: 18px}
 .home .bullet-list li,.home .writing-list li {max-width: none !important; margin: 0}
 .home .bullet-list li + li {margin-top: 27px}
@@ -119,9 +157,7 @@
 .home .camera-roll {margin-top: 72px}
 .home .site-footer {gap: 24px}
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  .place-controls svg,.play-film span {transition: transform 180ms var(--ease-out)}
-  .place-controls button:first-child:hover svg {transform: translateX(-3px)}
-  .place-controls button:last-child:hover svg {transform: translateX(3px)}
+  .play-film span {transition: transform 180ms var(--ease-out)}
   .play-film:hover span {transform: scale(1.04)}
 }
 @media (max-width: 1010px) {
@@ -132,6 +168,10 @@
   .home .career .skyline {width: 115px}
   .home .career .ghost {left: 3%}
   .home .timeline-entry .year {font-size: 12px !important}
+
+  .study-silver-spring {width: 88px}
+  .study-boston {width: 93px}
+  .pencil-study figcaption {font-size: 14px !important}
 }
 @media (max-width: 760px) {
   .home {--edge: clamp(20px,6vw,42px)}
@@ -145,8 +185,22 @@
   .hello .intro-copy {font-size: 18px; line-height: 1.48; margin-top: 18px}
   .hello .intro-location {font-size: 16px; margin-top: 15px}
   .hello .contact-links {margin-top: 12px}
-  .sketchbook {max-width: 330px; width: 90%; margin: 13px auto 0}
-  .place figcaption {margin-top: -8px; font-size: 18px !important}
+
+  .city-sketch {width: min(80%,265px); margin: 18px auto 0}
+  .city-sketch figcaption {margin-top: 0; font-size: 16px !important}
+  .pencil-study {left: auto; right: 0; top: 0; width: 72px}
+  .pencil-study figcaption {display: none}
+  .study-silver-spring {top: -20px}
+  .study-boston {width: 47px; top: -25px}
+  .study-nyu {width: 72px; top: 9px}
+  .study-venice {top: 5px; width: 115px}
+  .study-exeter {top: 4px; width: 83px}
+  .company-intro h3 {font-size: 34px !important}
+  .company-intro h3 img {width: 29px; height: 29px; border-radius: 6px}
+  .company-intro p {font-size: 17px}
+  .home #projects .products .bullet-list li > a {font-size: 21px}
+  .project-with-film {display: block}
+  .project-film {width: min(205px,73%); margin-top: 14px}
   .home .career,.home .editorial-section {display: block; padding-block: 28px 44px}
   .home .career-header {display: block; margin: 0 0 29px}
   .home .career-header > .section-label,.home .editorial-section > .section-label,.home #writing .section-label {padding: 0; margin: 0 0 19px}
@@ -160,12 +214,11 @@
   .home .timeline-role {font-size: 19px !important; gap: 9px; margin-bottom: 7px}
   .home .timeline-role > span > span {font-size: 16px}
   .home .timeline-icon {width: 21px; height: 21px; flex-basis: 21px}
-  .home .timeline-entry p,.atlas > p:not(.sr-only),.home #projects .project-subsection .meta:not(.meta-links) {font-size: 16px; line-height: 1.55}
+  .home .timeline-entry p,.home #projects .project-subsection .meta:not(.meta-links) {font-size: 16px; line-height: 1.55}
   .home .timeline-entry .field-note {padding: 6px 0; margin-top: 6px}
   .home .career .margin-study {display: none}
   .home .writing-list li {font-size: 16px; gap: 12px; grid-template-columns: minmax(0,1fr) 66px}
   .home .writing-list .date {font-size: 11px !important}
-  .home .atlas h3 {font-size: 34px !important}
   .cinema {margin: 18px 0 0; border-radius: 5px}
   .play-film span {padding: 7px 11px; gap: 5px; font-size: 12px; bottom: 6%; right: 4%}
   .play-film small {font-size: 10px}
@@ -178,24 +231,16 @@
   .wordmark {font-size: 17px}
 }
 
-/* Film credit and standalone screening page. */
+/* Standalone player. */
 .film-credit {display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 14px; color: var(--muted); padding: 12px 0 31px}
 .film-credit a,.film-title a,.back-link {font-size: 14px; color: var(--pencil); font-weight: 400}
 .film-page {--width: 900px}
 .film-page main {width: min(calc(100% - 2 * var(--edge)),var(--width)); margin: auto}
 .film-title {display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 48px 0 24px}
 .film-title h1 {font-size: clamp(43px,6vw,68px) !important}
-.film-notes {display: grid; grid-template-columns: min(23%,180px) 1fr; padding: 32px 0 84px; border-top: 1px solid var(--line)}
-.film-notes h2 {padding-top: 7px}
-.film-notes p {margin-bottom: 1.1em; color: var(--secondary)}
-.film-notes summary {cursor:pointer; color:var(--pencil); font-size:15px; padding: 6px 0}
-.film-notes details p {margin-top: 1em; font-size: 16px}
 @media (max-width: 760px) {
   .film-title {margin: 30px 0 20px}
   .film-credit,.film-credit a,.film-title a {font-size: 13px}
-  .film-notes {display: block; padding-top: 24px}
-  .home .film-notes h2 {margin-bottom: 16px}
-  .film-notes p {font-size: 16px}
   .home .meta-links {display: flex !important; flex-wrap: wrap; gap: 4px 16px}
   .home .meta-links .sep {display: none}
   .home .meta-links a {padding: 3px 0}
