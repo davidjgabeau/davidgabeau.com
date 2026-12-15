@@ -41,7 +41,7 @@ for (const button of photos) {
 
 // A single observer gives the notebook a gentle, one-time arrival as it is read.
 // Content stays visible if JavaScript, observers, or animation are unavailable.
-const motionSelector = '.intro h1, .intro-copy, .contact-links, .editorial-section > .section-label, .editorial-section > .section-body, .career-heading, .timeline-entry, .margin-study img, .camera-heading, .photo-reveal';
+const motionSelector = '.timeline-entry, .margin-study img, .camera-heading, .photo-reveal';
 const motionTargets = [...document.querySelectorAll(motionSelector)];
 const arrived = new WeakSet();
 const activeMotion = new Set();
@@ -156,3 +156,77 @@ cameraRoll?.addEventListener('camera:unlocked', () => {
   updateControls();
   observeMobilePhotos();
 });
+
+// Let visitors turn the pages themselves. The first drawing works without JS.
+const book = document.querySelector('.sketchbook');
+if (book) {
+  const pages = [...book.querySelectorAll('.place')];
+  const pager = book.querySelector('.place-controls');
+  let page = 0;
+  function turn(step, animate) {
+    pages[page].hidden = true;
+    page = (page + step + pages.length) % pages.length;
+    pages[page].hidden = false;
+    if (animate) playNotebookMotion(pages[page], [
+      {opacity: .25, transform: 'translateX(' + step * 7 + 'px)'},
+      {opacity: 1, transform: 'none'}
+    ], {duration: 220, easing: 'cubic-bezier(.23,1,.32,1)'});
+  }
+  // Horizontal swipes turn the drawing. Vertical scrolling and zoom stay native.
+  const drawings = book.querySelector('.places');
+  let startTouch;
+  drawings.addEventListener('touchstart', event => {
+    startTouch = event.touches.length === 1 ? event.touches[0] : undefined;
+  }, {passive: true});
+  drawings.addEventListener('touchcancel', () => { startTouch = undefined; });
+  drawings.addEventListener('touchend', event => {
+    if (!startTouch) return;
+    const end = event.changedTouches[0];
+    const dx = end.clientX - startTouch.clientX;
+    const dy = end.clientY - startTouch.clientY;
+    startTouch = undefined;
+    if (Math.abs(dx) > Math.max(44, Math.abs(dy) * 2)) turn(dx < 0 ? 1 : -1, true);
+  }, {passive: true});
+  pager.hidden = pages.length < 2;
+  for (const button of pager.querySelectorAll('button')) {
+    button.addEventListener('click', event => turn(Number(button.dataset.step), event.detail > 0));
+  }
+  pager.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      turn(event.key === 'ArrowLeft' ? -1 : 1, false);
+    }
+  });
+}
+
+// Keep the poster lightweight until an explicit gesture. Native controls handle
+// seeking, volume, fullscreen and Picture in Picture, including on iOS.
+const cinema = document.querySelector('.cinema');
+if (cinema) {
+  const video = cinema.querySelector('video');
+  const start = cinema.querySelector('.play-film');
+  function showPoster() {
+    video.controls = false;
+    start.hidden = false;
+  }
+  showPoster();
+  start.addEventListener('click', () => {
+    start.hidden = true;
+    video.controls = true;
+    video.play().catch(() => {
+      // If embedded playback is blocked, keep native controls and a file link.
+      cinema.querySelector('.playback-help').hidden = false;
+    });
+    video.focus({preventScroll: true});
+  });
+  video.addEventListener('playing', () => {
+    cinema.querySelector('.playback-help').hidden = true;
+  });
+  video.addEventListener('ended', () => {
+    if (document.fullscreenElement || video.webkitDisplayingFullscreen) return;
+    const focused = document.activeElement === video;
+    video.currentTime = 0;
+    showPoster();
+    if (focused) start.focus({preventScroll: true});
+  });
+}

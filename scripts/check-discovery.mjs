@@ -50,7 +50,33 @@ for(const slug of await fs.readdir('writing')){
  }
  count++;
 }
-assert(count>=5);assert.equal((sitemap.match(/<url>/g)||[]).length,count+3);
+assert(count>=5);assert.equal((sitemap.match(/<url>/g)||[]).length,count+4);
+// The public film and its text alternative must remain reachable from the profile.
+const filmUrl=origin+'/ai-atlas-nyc';
+const filmPage=await read('ai-atlas-nyc/index.html');
+const filmNodes=jsonld(filmPage)[0]['@graph'];
+const film=filmNodes.find(n=>n['@type']==='VideoObject');
+assert.equal(filmNodes.find(n=>n['@type']==='WebPage').mainEntity['@id'],film['@id']);
+assert.deepEqual(film,nodes.find(n=>n['@type']==='VideoObject'));
+assert.equal(film.creator['@id'],person['@id']);
+assert.equal(film.duration,'PT22S');
+assert.equal(canonical(filmPage),filmUrl);
+assert.equal(meta(filmPage,'og:url'),filmUrl);
+assert(home.includes('href="/ai-atlas-nyc"') && sitemap.includes('<loc>'+filmUrl+'</loc>') && guide.includes(filmUrl));
+for (const source of [home,filmPage]) {
+  assert(source.includes('id="atlas-description"'));
+  assert(source.includes('playsinline preload="none"'));
+  assert(source.includes('src="/films/ai-atlas-nyc-mobile.mp4" media="(max-width: 760px)"'));
+  await fs.access('films/ai-atlas-nyc-mobile.mp4');
+  for (const [attr,link] of [['src',film.contentUrl],['poster',film.thumbnailUrl]]) {
+    const {origin:base,pathname}=new URL(link);
+    assert.equal(base,origin);
+    assert(source.includes(attr+'="'+pathname+'"'));
+    await fs.access('.'+pathname);
+  }
+  await fs.access('.'+new URL(meta(source,'og:image')).pathname);
+}
+await fs.access('.'+new URL(person.image).pathname);
 assert(sitemap.includes('<loc>'+origin+'/resume</loc>'));
 assert(!sitemap.includes('/anthropic')&&!sitemap.includes('/portfolio')&&!sitemap.includes('/sample'));
 assert(feed.includes('xmlns="http://www.w3.org/2005/Atom"'));

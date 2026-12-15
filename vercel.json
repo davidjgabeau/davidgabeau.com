@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/ai-atlas-nyc",
+      "destination": "/ai-atlas-nyc/index.html"
+    },
+    {
       "source": "/resume/foresight",
       "destination": "/resume/foresight/index.html"
     },
@@ -20,6 +24,11 @@
   "buildCommand": "npm run build:discovery && npm run check:discovery && node scripts/check-resume.mjs && node scripts/build-public.mjs && node scripts/check-camera-roll.mjs",
   "trailingSlash": false,
   "redirects": [
+    {
+      "source": "/ai-atlas-nyc/index.html",
+      "destination": "/ai-atlas-nyc",
+      "permanent": true
+    },
     {
       "source": "/:path*",
       "has": [
