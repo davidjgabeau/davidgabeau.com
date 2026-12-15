@@ -23,7 +23,8 @@ This guide summarizes the public website. Canonical HTML pages are the primary s
 - [Tapestry](https://usetapestry.dev): David raised $12.5M and led a team of 12 building open social graph infrastructure and Zumi. As usage grew, the team could no longer afford to run Zumi and shut it down in 2026.
 - [Zumi](https://davidgabeau.com/zumi): David Gabeau on building a multiplayer AI pet for 160,000 people and keeping teenagers’ conversations private when their pets met.
 - [Zumi voice comparison](https://davidgabeau.com/zumi/voice): Hear the difference 400 milliseconds made in an AI voice call.
-- [Zumi video costs](https://davidgabeau.com/zumi/video-costs): How the team reused clips to reduce generation costs, and why it still became too expensive to keep Zumi running as more people joined.
+- [Zumi memory](https://davidgabeau.com/zumi/memory): Compare semantic search with retrieval filtered by whose memory it is.
+- [Zumi character consistency](https://davidgabeau.com/zumi/continuity): Step through an original generated video to see where a pet changes color.
 - [Primitives](https://techcrunch.com/2022/05/25/primitives-crypto-wallet-social-network-snapchat-startup/): A Tapestry product for collecting digital art; artists and collectors minted 500,000 NFTs.
 - [SSE](https://coinmarketcap.com/currencies/solana-social-explorer/): Open-source Solana trading platform built by Tapestry, with $50M in trading volume in its first two months.
 
