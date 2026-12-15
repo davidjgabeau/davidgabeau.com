@@ -68,4 +68,6 @@ A companion might know enough about a friendship to help draft a thoughtful repl
 
 I’d judge that product by what it helped someone do after they put the phone down.
 
-We wound down in early summer after we couldn’t raise additional funding. But building Zumi left me convinced there is much more to do with AI characters whose identities, memories, and relationships develop over time. Giving those characters the ability to act will mean giving users clearer control over what they can do. That’s the product space I want to keep building in.
+As more people joined, the cost of running Zumi grew beyond what we could afford. We had to shut it down in early summer.
+
+I still want to build characters that grow up alongside the people who talk to them. If a character can do something on your behalf, you should get to decide what it can do and when it needs to ask first.

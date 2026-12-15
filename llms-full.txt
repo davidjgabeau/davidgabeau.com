@@ -20,10 +20,10 @@ This guide summarizes the public website. Canonical HTML pages are the primary s
 
 ## Previous company and products
 
-- [Tapestry](https://usetapestry.dev): David founded and led a team of 12, raised $12.5M, and wound down the company in 2026. Open social graph infrastructure.
-- [Zumi](https://davidgabeau.com/zumi): David Gabeau’s interactive case study about character memory, multiplayer AI, voice, generated video and the 160,000 people who registered for Tapestry’s AI pet.
+- [Tapestry](https://usetapestry.dev): David raised $12.5M and led a team of 12 building open social graph infrastructure and Zumi. As usage grew, the team could no longer afford to run Zumi and shut it down in 2026.
+- [Zumi](https://davidgabeau.com/zumi): David Gabeau on building a multiplayer AI pet for 160,000 people and keeping teenagers’ conversations private when their pets met.
 - [Zumi voice comparison](https://davidgabeau.com/zumi/voice): Hear the difference 400 milliseconds made in an AI voice call.
-- [Zumi video costs](https://davidgabeau.com/zumi/video-costs): Explore how Tapestry reused generated video as Zumi grew.
+- [Zumi video costs](https://davidgabeau.com/zumi/video-costs): How the team reused clips to reduce generation costs, and why it still became too expensive to keep Zumi running as more people joined.
 - [Primitives](https://techcrunch.com/2022/05/25/primitives-crypto-wallet-social-network-snapchat-startup/): A Tapestry product for collecting digital art; artists and collectors minted 500,000 NFTs.
 - [SSE](https://coinmarketcap.com/currencies/solana-social-explorer/): Open-source Solana trading platform built by Tapestry, with $50M in trading volume in its first two months.
 
@@ -36,13 +36,13 @@ This guide summarizes the public website. Canonical HTML pages are the primary s
 
 - [All essays](https://davidgabeau.com/writing)
 - [RSS / Atom feed](https://davidgabeau.com/feed.xml)
-- [Why Expressive Voice Models Laugh at Nothing](https://davidgabeau.com/writing/why-expressive-voice-models-laugh-at-nothing) — What voice design reveals about reward hacking, expressive speech, and evaluating AI companions across a full conversation. [Markdown](https://davidgabeau.com/writing/why-expressive-voice-models-laugh-at-nothing.md)
-- [What Agents Can Learn From Working Together](https://davidgabeau.com/writing/what-agents-can-learn-from-working-together) — AI agent collaboration in World of SWECraft, with GPT-6 Astra, GPT-5.6 Sol, Claude, Gemini 3.8 Flash, and Kimi—plus lessons from building Zumi. [Markdown](https://davidgabeau.com/writing/what-agents-can-learn-from-working-together.md)
-- [Serendipities in San Francisco](https://davidgabeau.com/writing/serendipities-in-san-francisco) — Notes from my first two weeks in San Francisco: brain-computer interfaces, AI, building Cosign, and a lot of coffee. [Markdown](https://davidgabeau.com/writing/serendipities-in-san-francisco.md)
-- [Building Cosign with the a16z New Media Team](https://davidgabeau.com/writing/building-cosign) — Building Cosign with the a16z New Media team to increase people’s surface area for luck and connect talent to opportunity. [Markdown](https://davidgabeau.com/writing/building-cosign.md)
-- [5 lessons from building social AI for 160,000 users](https://davidgabeau.com/writing/zumi-learnings) — What building Zumi for 160,000 users taught me about reciprocal care, multiplayer AI, generative stories, latency, and trust. [Markdown](https://davidgabeau.com/writing/zumi-learnings.md)
-- [Crypto’s Broadband Moment](https://davidgabeau.com/writing/crypto-broadband-moment) — Why crypto’s failed consumer experiments look less like a verdict on demand and more like the internet before broadband made the application layer possible. [Markdown](https://davidgabeau.com/writing/crypto-broadband-moment.md)
-- [Where Does Value Accrue in Pearl?](https://davidgabeau.com/writing/pearl) — A note on Pearl, the proof-of-useful-work network that mints the PRL token by running real AI workloads on GPUs, and whether the token actually captures the value it creates. [Markdown](https://davidgabeau.com/writing/pearl.md)
+- [Why Expressive Voice Models Laugh at Nothing](https://davidgabeau.com/writing/why-expressive-voice-models-laugh-at-nothing) | What voice design reveals about reward hacking, expressive speech, and evaluating AI companions across a full conversation. [Markdown](https://davidgabeau.com/writing/why-expressive-voice-models-laugh-at-nothing.md)
+- [What Agents Can Learn From Working Together](https://davidgabeau.com/writing/what-agents-can-learn-from-working-together) | AI agent collaboration in World of SWECraft, with GPT-6 Astra, GPT-5.6 Sol, Claude, Gemini 3.8 Flash, and Kimi—plus lessons from building Zumi. [Markdown](https://davidgabeau.com/writing/what-agents-can-learn-from-working-together.md)
+- [Serendipities in San Francisco](https://davidgabeau.com/writing/serendipities-in-san-francisco) | Notes from my first two weeks in San Francisco: brain-computer interfaces, AI, building Cosign, and a lot of coffee. [Markdown](https://davidgabeau.com/writing/serendipities-in-san-francisco.md)
+- [Building Cosign with the a16z New Media Team](https://davidgabeau.com/writing/building-cosign) | Building Cosign with the a16z New Media team to increase people’s surface area for luck and connect talent to opportunity. [Markdown](https://davidgabeau.com/writing/building-cosign.md)
+- [5 lessons from building social AI for 160,000 users](https://davidgabeau.com/writing/zumi-learnings) | What building Zumi for 160,000 users taught me about reciprocal care, multiplayer AI, generative stories, latency, and trust. [Markdown](https://davidgabeau.com/writing/zumi-learnings.md)
+- [Crypto’s Broadband Moment](https://davidgabeau.com/writing/crypto-broadband-moment) | Why crypto’s failed consumer experiments look less like a verdict on demand and more like the internet before broadband made the application layer possible. [Markdown](https://davidgabeau.com/writing/crypto-broadband-moment.md)
+- [Where Does Value Accrue in Pearl?](https://davidgabeau.com/writing/pearl) | A note on Pearl, the proof-of-useful-work network that mints the PRL token by running real AI workloads on GPUs, and whether the token actually captures the value it creates. [Markdown](https://davidgabeau.com/writing/pearl.md)
 
 ---
 
@@ -336,7 +336,9 @@ A companion might know enough about a friendship to help draft a thoughtful repl
 
 I’d judge that product by what it helped someone do after they put the phone down.
 
-We wound down in early summer after we couldn’t raise additional funding. But building Zumi left me convinced there is much more to do with AI characters whose identities, memories, and relationships develop over time. Giving those characters the ability to act will mean giving users clearer control over what they can do. That’s the product space I want to keep building in.
+As more people joined, the cost of running Zumi grew beyond what we could afford. We had to shut it down in early summer.
+
+I still want to build characters that grow up alongside the people who talk to them. If a character can do something on your behalf, you should get to decide what it can do and when it needs to ask first.
 
 ---
 
