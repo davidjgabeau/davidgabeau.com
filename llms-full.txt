@@ -28,7 +28,7 @@ This guide summarizes the public website. Canonical HTML pages are the primary s
 ## Side projects
 
 - [Bramble](https://trybramble.ai): A macOS app that turns AI coding sessions into a structured development log.
-- [AI Atlas NYC](https://aiatlas.nyc): A market map of New York’s early-stage AI ecosystem, rebuilt nightly.
+- [AI Atlas NYC](https://aiatlas.nyc): A market map of New York’s early-stage AI ecosystem, rebuilt nightly. [Watch the 22-second demo](https://davidgabeau.com/ai-atlas-nyc).
 
 ## Writing
 
