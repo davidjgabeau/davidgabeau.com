@@ -50,7 +50,16 @@ for(const slug of await fs.readdir('writing')){
  }
  count++;
 }
-assert(count>=5);assert.equal((sitemap.match(/<url>/g)||[]).length,count+4);
+assert(count>=5);assert.equal((sitemap.match(/<url>/g)||[]).length,count+5);
+const study=await read('zumi/index.html');
+assert.equal(canonical(study),origin+'/zumi');
+assert.equal(meta(study,'og:url'),canonical(study));
+assert.equal(jsonld(study)[0].author['@id'],person['@id']);
+assert(home.includes('href="/zumi"') && sitemap.includes('<loc>'+canonical(study)+'</loc>') && guide.includes(canonical(study)));
+await fs.access('.'+new URL(meta(study,'og:image')).pathname);
+for(const [,asset] of study.matchAll(/(?:src|poster|href)="(\/[^"#?]+)"/g)){
+ if(path.extname(asset)) await fs.access('.'+asset);
+}
 // The public film and its text alternative must remain reachable from the profile.
 const filmUrl=origin+'/ai-atlas-nyc';
 const filmPage=await read('ai-atlas-nyc/index.html');

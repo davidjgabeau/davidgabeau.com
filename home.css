@@ -301,3 +301,19 @@ html:has(.film-viewer[open]) {overflow: hidden; overscroll-behavior: none}
   .products .project-mark {width: 23px; height: 23px}
   .side-projects .project-mark {width: 21px; height: 21px}
 }
+
+/* A field note inside the Tapestry product list. */
+.home .intro-copy a {text-decoration:underline;text-decoration-color:#c0bbb0;color:inherit}
+.home #projects .products .bullet-list li > a.zumi-study {
+ display:flex;align-items:center;gap:16px;width:fit-content;margin-top:18px;border:0;
+ font:400 clamp(24px,3.1vw,31px)/1.12 var(--serif);letter-spacing:-.015em;text-decoration:none;color:var(--ink);
+}
+.zumi-study small {display:block;font:400 10px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.075em;color:var(--muted);margin-bottom:4px}
+.zumi-study img {width:76px;height:auto;transform:rotate(-8deg);flex:none}
+.zumi-study i {display:inline-block;font:400 19px/1 var(--sans);color:#2d6557}
+@media(prefers-reduced-motion:no-preference){
+ .zumi-study img,.zumi-study i {transition:transform .25s cubic-bezier(.23,1,.32,1)}
+ .zumi-study:hover img {transform:rotate(3deg) translateY(-4px)}
+ .zumi-study:hover i {transform:translateX(5px)}
+}
+@media(max-width:480px){.zumi-study img {width:58px}}

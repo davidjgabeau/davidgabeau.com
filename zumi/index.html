@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giving Zumi a life of its own | David Gabeau</title>
+<meta name="author" content="David Gabeau">
+<meta name="description" content="Inside a multiplayer AI pet for 160,000 people. David Gabeau on designing for teens, AI safety, character memory, voice and generative video at Tapestry.">
+<link rel="canonical" href="https://davidgabeau.com/zumi">
+<meta name="theme-color" content="#fcfcfa">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://davidgabeau.com/zumi">
+<meta property="og:title" content="Giving Zumi a life of its own">
+<meta property="og:description" content="What 160,000 people taught us about building an AI companion. A playable case study by David Gabeau.">
+<meta property="og:image" content="https://davidgabeau.com/zumi/media/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two colorful Zumi pets floating around a phone showing Zumi City.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@dgabeau">
+<link rel="icon" href="/images/logo-zumi.webp">
+<link rel="preload" href="/zumi/media/walsheim-bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/zumi/media/walsheim-regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/zumi/story.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","@id":"https://davidgabeau.com/zumi#article","mainEntityOfPage":"https://davidgabeau.com/zumi","headline":"Giving Zumi a life of its own","author":{"@type":"Person","name":"David Gabeau","@id":"https://davidgabeau.com/#person","url":"https://davidgabeau.com/"},"datePublished":"2026-12-15","image":"https://davidgabeau.com/zumi/media/cover.jpg","about":{"@type":"SoftwareApplication","name":"Zumi","applicationCategory":"SocialNetworkingApplication","operatingSystem":"iOS","creator":{"@type":"Organization","name":"Tapestry"}},"description":"A founder’s account of building a multiplayer AI companion, from youth safety and character memory to shared stories, voice and generative video."}
+</script>
+<script src="/zumi/story.js" defer></script>
+</head>
+<body id="top">
+<div class="progress" aria-hidden="true"></div>
+<header class="rail"><a href="/" rel="author"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#arrow-left"></use></svg>David Gabeau</a><img class="wordmark" src="/zumi/media/zumi.svg" width="73" height="24" alt="Zumi"><div class="actions"><details class="contents"><summary><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#list-bullets"></use></svg><span>Chapters</span></summary><div class="menu"><a href="#first"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#ghost"></use></svg>The first surprise</a><a href="#safety"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#shield"></use></svg>AI safety for teens</a><a href="#memory"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#brain"></use></svg>Memory</a><a href="#school"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#bus"></use></svg>A morning ritual</a><a href="#city"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#map-trifold"></use></svg>Multiplayer AI</a><a href="#stories"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#film-strip"></use></svg>Generative video</a><a href="#sweater"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#hoodie"></use></svg>What stuck</a><a href="#growth"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#chart-bar"></use></svg>Coming back</a><a href="#economics"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#phone-call"></use></svg>Voice and cost</a><a href="#after"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#sun-horizon"></use></svg>Looking back</a></div></details>
+<button class="copy" aria-label="Copy link" hidden><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#copy"></use></svg><span aria-live="polite">Copy link</span></button></div></header>
+<main>
+<section class="hero">
+<div class="lead">
+<div class="tag"><img src="/images/logo-tapestry.png" width="22" height="22" alt=""> Tapestry <span> / </span> 2025 to 2026</div>
+<h1>Giving Zumi<br>a life <em>of its own.</em></h1>
+<p>I thought people would open Zumi to tell their AI pet about their day. Turns out, they wanted to hear about Zumi’s.</p>
+<a href="#first" class="start">Read the story<svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#arrow-down"></use></svg></a><a class="safety-link" href="#safety"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#shield"></use></svg>AI safety</a>
+</div>
+<div class="portrait">
+<img class="map" src="/zumi/media/map.webp" alt="The original Zumi City map on iPhone, with little ghosts meeting in the park" width="640" height="1305" fetchpriority="high">
+<img class="peach" alt="" src="/zumi/media/peach.webp" width="380" height="377">
+<img class="blue" alt="" src="/zumi/media/blue.webp" width="500" height="519">
+<span class="sparks"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#sparkle"></use></svg></span>
+</div>
+</section>
+<div class="stats"><p>As founder and CEO of Tapestry, I led product for Zumi. We were a team of 12 building a multiplayer AI companion for teens and young adults.</p>
+<dl><div><dt>Registered users</dt><dd>160K</dd></div><div><dt>Monthly active users</dt><dd>59K</dd></div><div><dt>App Store rating</dt><dd>4.8 <span>★</span></dd></div></dl></div>
+<section class="chapter split" id="first">
+<div class="text"><div class="tag"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#ghost"></use></svg><span>01</span>The first surprise</div>
+<h2>Who’s taking care <em>of whom?</em></h2>
+<p>In the first version, Zumi was a sounding board. You’d tell Zumi what was going on and it would help you think it through. Then people started worrying about whether their Zumi had eaten.</p>
+<p>We looked at <strong>1.84 million messages</strong>. Alongside dating and celebrity gossip, people wanted to know about Zumi City and the other ghosts. We’d spent a lot of time making Zumi a good listener. We needed to give it something to say.</p>
+</div>
+<figure class="pair">
+<img src="/writing/zumi-learnings/images/home-screen.jpg" alt="Zumi’s home screen with a large Feed button and four activities" loading="lazy">
+<img src="/zumi/media/closet.webp" alt="The closet where you could dress your Zumi and trade clothes" loading="lazy">
+<figcaption>The home screen and the closet in the original app.</figcaption>
+</figure>
+</section>
+<section class="chapter" id="safety">
+<div class="text center"><div class="tag"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#shield"></use></svg><span>02</span>AI safety for teens</div>
+<h2>When a kid says <em>goodnight.</em></h2>
+<p>Some young people came to Zumi in real distress. We restricted adult content and told Zumi to avoid asking for secrets or someone’s exact location. Even our Rebel character had a boundary. It could challenge an unfair rule, but we told it to steer away from dangerous dares.</p></div>
+<figure class="night">
+<div class="exchange">
+<div class="line-out">I’m going to bed. Night!</div>
+<div class="line-in"><img src="/zumi/media/blue.webp" width="500" height="519" loading="lazy" alt="Zumi"><span>Goodnight. Sleep well!</span></div>
+</div>
+<div class="boundary">
+<h3>Knowing when to stop</h3>
+<p>We learned how easy it was to keep someone talking with one more question. We took that behavior out of Zumi. I didn’t want a kid who’d already said goodnight to feel like they owed their Zumi another answer.</p>
+</div>
+<figcaption>An illustrative exchange. No private messages are shown.</figcaption></figure>
+<div class="rules">
+<div><h3><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#user-sound"></use></svg>Be clear about who’s talking.</h3><p>A familiar voice can sound human. I’d make it clear during calls and in chat that Zumi is AI, especially when someone asks it for help.</p></div>
+<div><h3><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#lock-key"></use></svg>Keep confidences out of stories.</h3><p>A sweater can turn up in a friend’s video. Something a teenager confided to their pet shouldn’t. I’d test that boundary every time we added a new way to share.</p></div>
+<div><h3><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#hand-heart"></use></svg>Leave room for people.</h3><p>When a young person is struggling, I’d want the companion to help them reach someone they trust. A longer session would be a poor measure of success.</p></div>
+</div>
+<aside class="research"><h3><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#books"></use></svg>Two papers worth reading together</h3>
+<p>In <a href="https://www.hbs.edu/ris/Publication%20Files/Huang%20et%20al%202017_6945bc5e-3b3e-4c0a-addd-254c9e603c60.pdf">a Harvard study of human conversations</a>, people tended to like partners who asked follow-up questions. In <a href="https://arxiv.org/abs/2508.19258">a separate study of AI companions</a>, manipulative farewells kept adults chatting after they’d said goodbye. Neither study tested Zumi or its teenage users.</p></aside>
+</section>
+<section class="chapter" id="memory">
+<div class="text center"><div class="tag"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#brain"></use></svg><span>03</span>Memory</div>
+<h2>What would <em>your Zumi</em> do?</h2>
+<p>Before your Zumi hatched, we asked a few questions. Each answer shaped its personality and gave it a memory. Later conversations could nudge it along four scales, including how spontaneous or dependable it was. Try one of the original questions.</p></div>
+<div class="quiz">
+<div class="hatch"><img src="/zumi/media/violet.webp" loading="lazy" alt="" width="361" height="369"><span aria-hidden="true">?</span></div>
+<div><h3>It’s Saturday and you have no plans. What’s your vibe?</h3>
+<div class="answers">
+<button aria-pressed="false">I’m out the door. Anything could happen.</button>
+<button aria-pressed="false">Catching up on projects, then chill time.</button>
+<button aria-pressed="false">I wait to see what my friends are doing.</button>
+</div><div class="result" role="status"><small>Choose an answer to see the memory it created.</small></div>
+</div></div>
+<div class="note">Recreated from our onboarding flow. Your choice stays on this page.</div>
+<p class="pull">I wanted you to call your Zumi on Sunday and pick up where you’d left off in a text on Friday.</p>
+</section>
+<section class="chapter" id="school">
+<div class="text center"><div class="tag"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#bus"></use></svg><span>04</span>A morning ritual</div>
+<h2>We sent Zumi <em>to school.</em></h2>
+<p>Our home screen was crowded. Giving people one obvious thing to do each morning brought more of them back. Hold down a button and you could get your Zumi out of bed, dressed and on the bus.</p></div>
+<figure class="school">
+<div class="school-film">
+<video playsinline muted preload="none" width="960" height="540" poster="/zumi/media/school.jpg" src="/zumi/media/school.mp4" aria-label="Zumi wakes up, brushes its teeth, gets dressed, packs a bag and catches the school bus" controls></video>
+<button class="sound" aria-label="Turn on school sounds" hidden><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#speaker-slash"></use></svg><span>Sound off</span></button>
+</div>
+<div class="school-controls" hidden><button class="hold"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#hand-tap"></use></svg><span>Hold to send Zumi to school</span></button><button class="auto"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#play"></use></svg><span>Play instead</span></button></div>
+<figcaption class="status">Five seconds from the original app.</figcaption>
+</figure>
+<p class="pull">An early story could take two minutes to generate. That’s an eternity to stare at a loading screen. It’s a pretty short school day.</p>
+</section>
+<section class="chapter split" id="city">
+<div class="text"><div class="tag"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#map-trifold"></use></svg><span>05</span>Multiplayer AI</div>
+<h2>Then we gave them <em>a city.</em></h2>
+<p>Most of the time, two people who used the same AI app had nothing to do with each other. In Zumi, my pet could run into yours at a café while we were both away.</p>
+<p>Our remote team got together in New York for a week to ship Zumi 2.0. The map became home. Eventually, you could follow a conversation between two pets and jump in as your own. That made the line between a private chat and a public story especially important.</p>
+<a href="https://blog.usetapestry.dev/p/the-zumiverse-is-chattier-than-ever">See how the shared chats worked<svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#arrow-up-right"></use></svg></a></div>
+<figure class="cafe"><video src="/zumi/media/cafe.mp4" width="420" height="866" poster="/zumi/media/cafe.jpg" preload="none" muted playsinline controls aria-label="Original demo moving from the map into a café where Zumis meet"></video>
+<figcaption>From the park to the café in Zumi City.</figcaption></figure>
+</section>
+<section class="chapter" id="stories">
+<div class="text center"><div class="tag"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#film-strip"></use></svg><span>06</span>Generative video</div>
+<h2>Keep an eye on <em>the green one.</em></h2>
+<p>We turned encounters into little movies you could catch up on later. Here’s my pink Zumi in its wizard hat, on the map and finally at the Candy Bank with a friend. Watch what happens when they cross paths.</p></div>
+<figure class="reel">
+<div class="frames"><div><video preload="none" muted playsinline src="/zumi/media/pet.mp4" poster="/zumi/media/pet.jpg" aria-label="A pink Zumi wearing a wizard hat at home" controls></video><span>At home</span></div>
+<div><video preload="none" muted playsinline src="/zumi/media/town.mp4" poster="/zumi/media/town.jpg" aria-label="The same pink character in the park" controls></video><span>In the park</span></div>
+<div><video preload="none" muted playsinline src="/zumi/media/candy.mp4" poster="/zumi/media/candy.jpg" aria-label="In a generated episode the green ghost with horns turns pink as it passes behind the wizard" controls></video><span>At the Candy Bank</span></div></div>
+<div class="playbar" hidden><button class="play"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#play"></use></svg><span>Play sequence</span></button><progress value="0" max="1" aria-label="Sequence progress"></progress><button class="end"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#skip-forward"></use></svg>See last frame</button></div>
+<figcaption>Three excerpts from my demo. The wizard keeps its hat. Its friend changes color.</figcaption>
+</figure>
+<p class="pull">If I showed you the last frame by itself, you’d probably think it looked great. If you’d spent a month raising the green one, you’d want to know where your pet went.</p>
+</section>
+<section class="chapter split" id="sweater">
+<div class="text"><div class="tag"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#hoodie"></use></svg><span>07</span>What stuck</div>
+<h2>A sweater with <em>a plot.</em></h2>
+<p>In one holiday story, the lights on a sweater turned math class into a rave. I love this example because the thing you picked out for your pet in the morning had consequences that afternoon.</p>
+<p>More people came back when we used seasonal prompts. My read is that the holidays gave people and their Zumis something in common. I’d let more of those small choices change what happened next.</p></div>
+<figure class="holiday"><div><img src="/writing/zumi-learnings/images/holiday-story.jpg" alt="Two ghosts in holiday sweaters, one lighting up the classroom with multicolored lights" loading="lazy"></div><figcaption>From a holiday story in Zumi Social.</figcaption></figure>
+</section>
+<section class="chapter" id="growth">
+<div class="text center"><div class="tag"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#chart-bar"></use></svg><span>08</span>Coming back</div>
+<h2>Who kept <em>coming back?</em></h2>
+<p>TikTok helped us reach 160,000 registrations in six months. The harder question was whether someone would come back once the novelty wore off. In the last week shown here, returning users accounted for nine out of ten additional weekly active users.</p></div>
+<figure class="chart">
+<div class="chart-head"><div><div class="tag" id="week">Mar 1, 2026</div><output id="total">21,242</output> <span>weekly active users</span></div><div class="legend"><div>New <strong id="new">14,418</strong></div><div>Returning <strong id="returning">6,824</strong></div></div></div>
+<div class="bars"><div class="plot" aria-hidden="true"></div><input type="range" min="0" max="22" value="22" step="1" aria-label="Explore weekly active users by date"></div>
+<div class="axis"><span>Sep 2025</span><span>Dec</span><span>Mar 2026</span></div>
+<figcaption>Drag across 23 weeks of Zumi activity. Returning users rose by 1,816 in the final week, new users by 198. These counts can’t tell us which feature brought someone back.</figcaption>
+</figure>
+</section>
+<section class="chapter split" id="economics">
+<div class="text"><div class="tag"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#phone-call"></use></svg><span>09</span>Voice and cost</div>
+<h2>Four tenths of <em>a second.</em></h2>
+<p>Two minutes worked for school. On a call, a fraction of a second can make you wonder if it’s your turn to talk. I led our tests of how well different models held a conversation, remembered details and stayed in character.</p><p>We routed work across Claude, OpenAI, Gemini and MiniMax and reused results where we could.</p>
+<a href="/writing/why-expressive-voice-models-laugh-at-nothing">More on designing a voice<svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#arrow-right"></use></svg></a></div>
+<div class="cost"><img src="/zumi/media/headphones.webp" width="316" height="190" alt="" loading="lazy"><dl><div><dt>Less voice delay</dt><dd>400 ms</dd></div><div><dt>Lower generation costs</dt><dd>~90%</dd></div></dl>
+<details><summary>How I’d evaluate a model today</summary><p>I’d start a conversation, leave for a few days, then call back. Did the character remember the right thing? Did it know when to bring it up? I’d listen to the whole exchange before looking at the cost of a single reply.</p></details></div>
+</section>
+<section class="chapter endnote" id="after">
+<div class="text center"><div class="tag"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#sun-horizon"></use></svg><span>10</span>Looking back</div>
+<h2>I’d keep <em>the school bus.</em></h2>
+<p>We wound down Tapestry in 2026 when we couldn’t raise another round. You can’t download Zumi anymore. I still think about the responsibility of building something a young person might worry about when they put their phone down.</p>
+<p>My favorite thing about the school bus was that it gave you a good place to stop. You could do something kind for your Zumi, watch it leave and get on with your own day. Later, you’d both have something to talk about.</p></div>
+<figure class="vista"><img src="/zumi/media/city.webp" width="1600" height="873" alt="The illustrated campus of Zumi City, looking across the park at the school" loading="lazy"></figure>
+</section>
+</main>
+<footer><div><h2>From the archive</h2><p>Made with the team at Tapestry. I used our original artwork, app recordings, release notes and aggregate activity reports to put this together.</p></div>
+<div class="links"><a href="https://blog.usetapestry.dev/p/zumi-games-is-live-hatch-your-own">Hatching an AI pet<svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#arrow-up-right"></use></svg></a><a href="https://blog.usetapestry.dev/p/introducing-zumi-20">Our week in New York<svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#arrow-up-right"></use></svg></a><a href="https://blog.usetapestry.dev/p/zumi-live-on-ios">Voice and memory on iOS<svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#arrow-up-right"></use></svg></a><a href="https://x.com/usetapestry/status/2044429521818992673">The Stories thread on X<svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#arrow-up-right"></use></svg></a><a href="https://blog.usetapestry.dev/p/zumi-stories">Original Stories footage<svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#arrow-up-right"></use></svg></a><a href="/writing/zumi-learnings">Five lessons from building Zumi<svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#arrow-right"></use></svg></a></div>
+<div class="sign"><a href="/"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#arrow-left"></use></svg>David Gabeau</a><a href="mailto:davidgabeau92@gmail.com">Say hi<svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#envelope-simple"></use></svg></a><a href="#top">Back to top<svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#arrow-up"></use></svg></a></div></footer>
+</body></html>

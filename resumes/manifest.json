@@ -1,22 +1,22 @@
 {
-  "dataSha256": "cfb12cc62e5a22c900928ca97858c7de3489adf932c82be0048c872af9713c93",
+  "dataSha256": "883b70370aade3f3cc728bc3802bc59125d182c2f24590287f3a1b1c74573f85",
   "templateSha256": "c424fe74204562fc56bf73a4d841c6da843034379d938720abda2ed27372bd60",
   "builderSha256": "061fcfc30baa7fe3f5789781a884cb46787d875326d56de86719627f93618488",
   "pdfs": {
     "combined": {
       "file": "resumes/David_Gabeau_Resume_Combined.pdf",
       "pages": 2,
-      "sha256": "1ee54b5812693bfcde9083573353cfee856145238edd672b2d467276e6da5a96"
+      "sha256": "2d407d48367479b9fe32cd8264c450e5d5991b939efa73521858f0d7c64324ed"
     },
     "product": {
       "file": "resumes/David_Gabeau_Resume_Product.pdf",
       "pages": 2,
-      "sha256": "c7b406b27203f576ef3f6caa0c6a59a52a8cfa0aaba9c05489da0bfeaa4773df"
+      "sha256": "8f5136b07ed09167e5b222d2f2a5282752a673fe70bdb01d5f2ff2bba7258f7a"
     },
     "investor": {
       "file": "resumes/David_Gabeau_Resume_Investor.pdf",
       "pages": 2,
-      "sha256": "572107d2674a2c007e64de659cbfa98fa08257339314333a12bb9d6f526eaa3d"
+      "sha256": "fbc8a584a8fef028ba51f8c28c9a75331277dad4f237cfebdd6975e401f7e8dd"
     }
   }
 }
