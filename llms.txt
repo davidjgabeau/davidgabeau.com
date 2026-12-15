@@ -21,7 +21,7 @@ This guide summarizes the public website. Canonical HTML pages are the primary s
 ## Previous company and products
 
 - [Tapestry](https://usetapestry.dev): David founded and led a team of 12, raised $12.5M, and wound down the company in 2026. Open social graph infrastructure.
-- [Zumi](https://apps.apple.com/us/app/zumi-chat-dress-up/id6751237911): A multiplayer AI companion built by Tapestry that grew to 160,000 users.
+- [Zumi](https://davidgabeau.com/zumi): David Gabeau’s interactive case study about character memory, multiplayer AI, voice, generated video and the 160,000 people who registered for Tapestry’s AI pet.
 - [Primitives](https://techcrunch.com/2022/05/25/primitives-crypto-wallet-social-network-snapchat-startup/): A Tapestry product for collecting digital art; artists and collectors minted 500,000 NFTs.
 - [SSE](https://coinmarketcap.com/currencies/solana-social-explorer/): Open-source Solana trading platform built by Tapestry, with $50M in trading volume in its first two months.
 

@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://davidgabeau.com/</loc><lastmod>2026-12-15T13:09:10-08:00</lastmod></url>
+  <url><loc>https://davidgabeau.com/</loc><lastmod>2026-12-15T13:35:45-08:00</lastmod></url>
+  <url><loc>https://davidgabeau.com/zumi</loc><lastmod>2026-12-15T13:35:45-08:00</lastmod></url>
   <url><loc>https://davidgabeau.com/ai-atlas-nyc</loc><lastmod>2026-12-15T12:42:11-08:00</lastmod></url>
-  <url><loc>https://davidgabeau.com/resume</loc><lastmod>2026-11-27T11:12:54-06:00</lastmod></url>
-  <url><loc>https://davidgabeau.com/writing</loc><lastmod>2026-12-15T12:12:50-08:00</lastmod></url>
+  <url><loc>https://davidgabeau.com/resume</loc><lastmod>2026-12-15T13:35:45-08:00</lastmod></url>
+  <url><loc>https://davidgabeau.com/writing</loc><lastmod>2026-12-15T13:35:45-08:00</lastmod></url>
   <url><loc>https://davidgabeau.com/writing/why-expressive-voice-models-laugh-at-nothing</loc><lastmod>2026-12-15T12:12:50-08:00</lastmod></url>
   <url><loc>https://davidgabeau.com/writing/what-agents-can-learn-from-working-together</loc><lastmod>2026-12-15T12:12:50-08:00</lastmod></url>
   <url><loc>https://davidgabeau.com/writing/serendipities-in-san-francisco</loc><lastmod>2026-12-15T12:12:50-08:00</lastmod></url>
   <url><loc>https://davidgabeau.com/writing/building-cosign</loc><lastmod>2026-12-15T12:12:50-08:00</lastmod></url>
-  <url><loc>https://davidgabeau.com/writing/zumi-learnings</loc><lastmod>2026-12-15T12:12:50-08:00</lastmod></url>
+  <url><loc>https://davidgabeau.com/writing/zumi-learnings</loc><lastmod>2026-12-15T13:35:45-08:00</lastmod></url>
   <url><loc>https://davidgabeau.com/writing/crypto-broadband-moment</loc><lastmod>2026-12-15T12:12:50-08:00</lastmod></url>
   <url><loc>https://davidgabeau.com/writing/pearl</loc><lastmod>2026-12-15T12:12:50-08:00</lastmod></url>
 </urlset>
