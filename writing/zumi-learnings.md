@@ -6,7 +6,7 @@ Published: 2026-09-12T00:00:00Z
 Canonical URL: https://davidgabeau.com/writing/zumi-learnings
 Author: https://davidgabeau.com/
 
-I’m the founder of [Zumi](https://davidgabeau.com/zumi), an AI pet for teenagers and young adults. We built it around play and companionship, where users participated in a shared world their pets inhabited. It was one of the first multiplayer AI companions to reach the market and earned a [4.8 App Store rating](https://apps.apple.com/us/app/zumi-chat-dress-up/id6751237911) on hundreds of reviews.
+I’m the founder of [Zumi](https://davidgabeau.com/zumi), an AI pet for teenagers and young adults. We built it around play and companionship, where users participated in a shared world their pets inhabited. It was one of the first multiplayer AI companions to reach the market and earned a 4.8-star App Store rating across hundreds of reviews.
 
 **Our thesis was that young people wanted an AI that felt safe, fun, and trustworthy and in six months we reached** [**160,000 people**](https://blog.usetapestry.dev/p/introducing-zumi-20). Most were young people who [found us through TikTok](https://www.tiktok.com/tag/zumichat). Our first surprise was that users wanted to care for Zumi as much as they wanted it to care for them.
 
