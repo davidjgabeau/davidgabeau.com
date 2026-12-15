@@ -91,8 +91,9 @@
  <section class="experiment memory-test" id="test">
   <div class="opening">
     <h2>Whose play is it?</h2>
-    <p>You told Zumi your play was on Friday. Why would it tell you Tuesday? Both of you had a memory of a school play, and Zumi’s was a slightly closer match to the question.</p>
-    <p>Try <strong>Check whose play</strong> to see how we fixed the mix-up. Then change “my” to “your” and see which date Zumi picks.</p>
+    <p>You told Zumi your play was on Friday. So why did it say Tuesday? In this example, both memories mention a school play. Zumi’s memory is a slightly closer match to the question.</p>
+    <p><strong>How we fixed it</strong><br>We let Zumi save memories with labels like “about you” and “about Zumi.” Then it could narrow the search before ranking the matches. If you asked “When is my play?” Zumi could search just the memories about you. That left Friday.</p>
+    <p>Try <strong>Check whose play</strong>, then switch “my” to “your.”</p>
   </div>
   <figure><div class="player" id="recall">
  <div class="mind"><img src="/zumi/media/violet.webp" width="361" height="369" alt=""><p>When is <strong id="whose">my</strong> school play?</p></div>
@@ -103,16 +104,16 @@
  </div>
  <div class="switch method" role="group" aria-label="Memory retrieval method"><button aria-pressed="true">Match by meaning</button><button aria-pressed="false">Check whose play</button></div>
  <p class="answer" role="status"><strong>Tuesday is Zumi’s date.</strong> Your play is on Friday.</p>
- </div><figcaption>The scores show how closely each memory matches the question. The higher score wins.</figcaption></figure>
+ </div><figcaption>A higher score means a closer match. The labels tell Zumi which memories to compare.</figcaption></figure>
  </section>
  <section class="findings">
-   <div><h2>What we shipped</h2><p>Zumi kept memories about you alongside its own memories of school and the friends it met. We labeled who each memory belonged to. That let Zumi look through your memories for the date of your play, then draw on its own day to tell you about Pip.</p></div>
+   <div><h2>What we shipped</h2><p>We also gave Zumi the option to search both sets of memories together. That’s what I wanted for the scene above. Zumi remembers you’re nervous about your one line, knows the part of the moon and offers to rehearse with you.</p></div>
    <div><h2>What Zumi could forget</h2><p>It was sweet when Zumi remembered your play. It got old if it asked about it every day for a month. We cleared out old details and stories Zumi kept repeating. We kept your name and other facts about who you were separate so Zumi wouldn’t forget them.</p></div>
  </section>
  <section class="testcase">
  <div><h2>What if Zumi only knows its own date?</h2><p>Here’s a test I’d run today. Hide the date you told Zumi. Zumi still knows it went onstage Tuesday. I’d want it to ask when your play is, even if Tuesday is the only date it can find.</p></div>
  <div class="missing"><small>You ask, “When is my school play?”</small><p role="status">“Your play is on Friday.”</p><button id="forget" aria-pressed="false">Hide my play date</button></div>
 </section>
-<details class="method-note"><summary>How this test works</summary><p>For this reconstruction, I gave <a href="https://huggingface.co/Xenova/all-MiniLM-L6-v2">MiniLM</a> two sentences about a school play and asked which was closer in meaning to each question. The closer the score is to 1, the better the match. Tuesday wins both times, even when you ask about your own play.</p><p>Choose “Check whose play” and the demo looks only at the right person’s memories. In the app, Zumi had to work out who you meant on its own. If it couldn’t find a match, it could still pull in an older memory without a label.</p></details>
+<details class="method-note"><summary>How this test works</summary><p>For this reconstruction, I gave <a href="https://huggingface.co/Xenova/all-MiniLM-L6-v2">MiniLM</a> two sentences about a school play and asked which was closer in meaning to each question. The closer the score is to 1, the better the match. Tuesday wins both times, even when you ask about your own play.</p><p>In the demo, you choose whose play you mean. In the app, Zumi had to work that out. It could search memories labeled “about you” or “about Zumi,” or search everything. If a search by label came up empty, it tried older memories we’d saved before we added those labels.</p></details>
  <nav aria-label="More from Zumi"><a href="/zumi"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#arrow-left"></use></svg> Full case study</a><a href="/zumi/continuity">Follow the green Zumi <svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#arrow-right"></use></svg></a></nav>
 </main></body></html>
