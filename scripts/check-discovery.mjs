@@ -51,6 +51,13 @@ for(const slug of await fs.readdir('writing')){
  count++;
 }
 assert(count>=5);assert.equal((sitemap.match(/<url>/g)||[]).length,count+7);
+// Cover visible text, share metadata, escaped characters and interactive labels.
+const emDash = /\u2014|&(?:mdash|#0*8212|#x0*2014);?|\\u(?:2014|\{2014\})/i;
+for(const file of ['zumi/index.html','zumi/voice/index.html','zumi/video-costs/index.html',
+ 'zumi/story.js','zumi/labs.js','zumi/story.css','zumi/labs.css',
+ 'writing/zumi-learnings/index.html','writing/why-expressive-voice-models-laugh-at-nothing/index.html']){
+ assert.doesNotMatch(await read(file),emDash,'Em dash in '+file);
+}
 const study=await read('zumi/index.html');
 assert.equal(canonical(study),origin+'/zumi');
 for(const slug of ['voice','video-costs']){

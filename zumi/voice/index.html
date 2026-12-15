@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Can you hear 400 ms? | Zumi by David Gabeau</title>
 <meta name="author" content="David Gabeau">
-<meta name="description" content="David Gabeau on cutting voice response time by 400 milliseconds at Zumi. Play the same conversation twice and hear the difference.">
+<meta name="description" content="Hear the same call with two different pauses. David Gabeau explains how his team cut the wait for Zumi’s reply by 400 milliseconds.">
 <link rel="canonical" href="https://davidgabeau.com/zumi/voice">
 <meta name="theme-color" content="#fcfcfa">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://davidgabeau.com/zumi/voice">
 <meta property="og:title" content="Can you hear 400 ms? | Zumi by David Gabeau">
-<meta property="og:description" content="David Gabeau on cutting voice response time by 400 milliseconds at Zumi. Play the same conversation twice and hear the difference.">
+<meta property="og:description" content="Hear the same call with two different pauses. David Gabeau explains how his team cut the wait for Zumi’s reply by 400 milliseconds.">
 <meta property="og:image" content="https://davidgabeau.com/zumi/media/voice.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="/zumi/story.css">
 <link rel="stylesheet" href="/zumi/labs.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "WebPage", "url": "https://davidgabeau.com/zumi/voice", "name": "Can you hear 400 ms?", "description": "David Gabeau on cutting voice response time by 400 milliseconds at Zumi. Play the same conversation twice and hear the difference.", "image": "https://davidgabeau.com/zumi/media/voice.jpg", "isPartOf": {"@id": "https://davidgabeau.com/zumi#article"}, "author": {"@type": "Person", "name": "David Gabeau", "@id": "https://davidgabeau.com/#person", "url": "https://davidgabeau.com/"}}
+{"@context": "https://schema.org", "@type": "WebPage", "url": "https://davidgabeau.com/zumi/voice", "name": "Can you hear 400 ms?", "description": "Hear the same call with two different pauses. David Gabeau explains how his team cut the wait for Zumi’s reply by 400 milliseconds.", "image": "https://davidgabeau.com/zumi/media/voice.jpg", "isPartOf": {"@id": "https://davidgabeau.com/zumi#article"}, "author": {"@type": "Person", "name": "David Gabeau", "@id": "https://davidgabeau.com/#person", "url": "https://davidgabeau.com/"}}
 </script>
 <script src="/zumi/labs.js" defer></script>
 </head>
@@ -35,8 +35,8 @@
  <section class="experiment">
   <div class="opening"><div class="kicker"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#phone-call"></use></svg> Zumi <span>/</span> Voice latency</div>
    <h1>Can you hear<br><em>400 ms?</em></h1>
-   <p>Zumi was an AI pet you could call. People were dropping out during setup, so I asked about that first call. It felt like taking turns with a machine. By the time Zumi answered, you’d started talking again.</p>
-   <p>I pushed us to try OpenAI’s new realtime voice model. We cut the wait for a reply by 400 milliseconds.</p>
+   <p>Zumi was an AI pet you could call. When people dropped out during setup, I asked them about the first call. They described taking turns with a machine. You’d wait for Zumi to answer, start talking again and hear it talk over you.</p>
+   <p>I pushed for an early test of OpenAI’s realtime voice model. We cut the wait for a reply by 400 milliseconds.</p>
    <a href="/" rel="author">David Gabeau</a> <span class="by">Founder &amp; CEO, Tapestry</span>
   </div>
   <figure><div class="player" id="calls">
@@ -45,13 +45,13 @@
  <div class="tracks" aria-label="Two example calls with different pauses"><div class="track" style="--wait:850;--silence:850fr"><div class="wave"><span class="samples"><i style="height:10px"></i><i style="height:16px"></i><i style="height:27px"></i><i style="height:28px"></i><i style="height:26px"></i><i style="height:24px"></i><i style="height:18px"></i><i style="height:19px"></i><i style="height:20px"></i><i style="height:19px"></i><i style="height:17px"></i><i style="height:6px"></i><i style="height:15px"></i><i style="height:18px"></i><i style="height:18px"></i><i style="height:17px"></i><i style="height:16px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:11px"></i><i style="height:8px"></i><i style="height:7px"></i></span><span class="gap">850 ms</span><span class="samples"><i style="height:27px"></i><i style="height:28px"></i><i style="height:28px"></i><i style="height:21px"></i><i style="height:21px"></i><i style="height:17px"></i><i style="height:26px"></i><i style="height:25px"></i><i style="height:27px"></i><i style="height:25px"></i><i style="height:26px"></i><i style="height:27px"></i><i style="height:23px"></i><i style="height:23px"></i><i style="height:24px"></i><i style="height:17px"></i><i style="height:14px"></i><i style="height:21px"></i><i style="height:25px"></i><i style="height:21px"></i><i style="height:24px"></i><i style="height:23px"></i><i style="height:15px"></i><i style="height:20px"></i><i style="height:18px"></i><i style="height:23px"></i><i style="height:20px"></i><i style="height:16px"></i><i style="height:18px"></i><i style="height:11px"></i></span><i class="needle"></i></div></div><div class="track" style="--wait:450;--silence:450fr"><div class="wave"><span class="samples"><i style="height:10px"></i><i style="height:16px"></i><i style="height:27px"></i><i style="height:28px"></i><i style="height:26px"></i><i style="height:24px"></i><i style="height:18px"></i><i style="height:19px"></i><i style="height:20px"></i><i style="height:19px"></i><i style="height:17px"></i><i style="height:6px"></i><i style="height:15px"></i><i style="height:18px"></i><i style="height:18px"></i><i style="height:17px"></i><i style="height:16px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:11px"></i><i style="height:8px"></i><i style="height:7px"></i></span><span class="gap">450 ms</span><span class="samples"><i style="height:27px"></i><i style="height:28px"></i><i style="height:28px"></i><i style="height:21px"></i><i style="height:21px"></i><i style="height:17px"></i><i style="height:26px"></i><i style="height:25px"></i><i style="height:27px"></i><i style="height:25px"></i><i style="height:26px"></i><i style="height:27px"></i><i style="height:23px"></i><i style="height:23px"></i><i style="height:24px"></i><i style="height:17px"></i><i style="height:14px"></i><i style="height:21px"></i><i style="height:25px"></i><i style="height:21px"></i><i style="height:24px"></i><i style="height:23px"></i><i style="height:15px"></i><i style="height:20px"></i><i style="height:18px"></i><i style="height:23px"></i><i style="height:20px"></i><i style="height:16px"></i><i style="height:18px"></i><i style="height:11px"></i></span><i class="needle"></i></div></div></div>
  <audio preload="metadata" src="/zumi/media/compare.m4a"></audio>
  <button class="run"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#play"></use></svg><span>Play both calls</span></button>
- <p class="micro" id="status">Same words. Listen for the pause.</p>
+ <p class="micro" id="status">Listen for the pause after “school.”</p>
 </div>
-<figcaption>Synthetic voices and example timings. We measured the 400 ms improvement in Zumi.</figcaption></figure>
+<figcaption>We measured a 400 ms improvement in the app. These calls use synthetic voices and example timings.</figcaption></figure>
  </section>
  <section class="findings">
-  <div><h2>A transcript would have missed it.</h2><p>I led our model tests. We checked whether Zumi remembered the right things and stayed in character. Listening to calls exposed a separate problem. Even a perfect answer could land at the wrong time.</p><a class="more-voice" href="/writing/why-expressive-voice-models-laugh-at-nothing">Why voice models laugh at nothing ↗</a></div>
-  <div><h2>What I’d listen for now</h2><p>I’d have someone interrupt mid-sentence, pause to think, then change the subject. Does the character give them room? I care as much about when it stops talking as how quickly it starts.</p></div>
+  <div><h2>What I could hear on a call</h2><p>I led our tests of Zumi’s memory and personality across different models. Reading a transcript, I could tell if Zumi remembered what you’d said on Friday. I couldn’t tell how long you’d waited for it to remember.</p><a class="more-voice" href="/writing/why-expressive-voice-models-laugh-at-nothing">Why voice models laugh at nothing ↗</a></div>
+  <div><h2>Letting someone finish</h2><p>If I were running those tests today, I’d pause halfway through a sentence to see if Zumi jumped in. Then I’d interrupt it and listen for how long it took to give me the floor back.</p></div>
  </section>
  <nav aria-label="More from Zumi"><a href="/zumi"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#arrow-left"></use></svg> Full case study</a><a href="/zumi/video-costs">What a school day cost <svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#arrow-right"></use></svg></a></nav>
 </main>

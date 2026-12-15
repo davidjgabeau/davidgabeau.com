@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How we cut the cost of Zumi’s videos | Zumi by David Gabeau</title>
+<title>What it cost to run Zumi | David Gabeau</title>
 <meta name="author" content="David Gabeau">
-<meta name="description" content="Explore how David Gabeau and the Tapestry team cut generation costs by about 90% across Zumi with video reuse and model routing.">
+<meta name="description" content="David Gabeau on cutting generation costs by about 90% at Tapestry and why Zumi still became too expensive to run as more people joined.">
 <link rel="canonical" href="https://davidgabeau.com/zumi/video-costs">
 <meta name="theme-color" content="#fcfcfa">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://davidgabeau.com/zumi/video-costs">
-<meta property="og:title" content="How we cut the cost of Zumi’s videos | Zumi by David Gabeau">
-<meta property="og:description" content="Explore how David Gabeau and the Tapestry team cut generation costs by about 90% across Zumi with video reuse and model routing.">
+<meta property="og:title" content="What it cost to run Zumi | David Gabeau">
+<meta property="og:description" content="David Gabeau on cutting generation costs by about 90% at Tapestry and why Zumi still became too expensive to run as more people joined.">
 <meta property="og:image" content="https://davidgabeau.com/zumi/media/video-costs.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="/zumi/story.css">
 <link rel="stylesheet" href="/zumi/labs.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "WebPage", "url": "https://davidgabeau.com/zumi/video-costs", "name": "How we cut the cost of Zumi’s videos", "description": "Explore how David Gabeau and the Tapestry team cut generation costs by about 90% across Zumi with video reuse and model routing.", "image": "https://davidgabeau.com/zumi/media/video-costs.jpg", "isPartOf": {"@id": "https://davidgabeau.com/zumi#article"}, "author": {"@type": "Person", "name": "David Gabeau", "@id": "https://davidgabeau.com/#person", "url": "https://davidgabeau.com/"}}
+{"@context": "https://schema.org", "@type": "WebPage", "url": "https://davidgabeau.com/zumi/video-costs", "name": "What it cost to run Zumi", "description": "David Gabeau on cutting generation costs by about 90% at Tapestry and why Zumi still became too expensive to run as more people joined.", "image": "https://davidgabeau.com/zumi/media/video-costs.jpg", "isPartOf": {"@id": "https://davidgabeau.com/zumi#article"}, "author": {"@type": "Person", "name": "David Gabeau", "@id": "https://davidgabeau.com/#person", "url": "https://davidgabeau.com/"}}
 </script>
 <script src="/zumi/labs.js" defer></script>
 </head>
@@ -35,8 +35,8 @@
  <section class="experiment">
   <div class="opening"><div class="kicker"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#film-strip"></use></svg> Zumi <span>/</span> Generative video</div>
    <h1><span id="class-size">12</span> stories.<br><em>How many videos?</em></h1>
-   <p>Zumi was an AI pet. Send it to school and it came home with a video of its day. As more people played, the cost of making those little movies got out of hand.</p>
-   <p>I wanted each story to feel personal. Did we have to render every frame from scratch? We started saving clips and reusing them across characters when the scene fit.</p>
+   <p>When you sent your AI pet to school, it came home with a video of its day. As more pets went to school, we found ourselves paying to generate scenes we already had.</p>
+   <p>We saved clips to reuse when the scene matched. We also split the work across Claude, OpenAI, Gemini and MiniMax. Try “Reuse clips” and change the class size to see how many new videos we’d need.</p>
    <a href="/" rel="author">David Gabeau</a> <span class="by">Founder &amp; CEO, Tapestry</span>
   </div>
   <figure><div class="player" id="renders">
@@ -46,11 +46,11 @@
  <input type="range" id="stories" min="3" max="60" step="3" value="12" aria-label="Number of stories">
  <div class="legend-row"><span>New video</span><span>Reused</span><button class="motion"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#play"></use></svg><span>Play clips</span></button></div>
 </div>
-<figcaption>Each dot is a story. The footage is from Zumi. The class size and scene mix are illustrative.</figcaption></figure>
+<figcaption>Each dot is one story. This example splits the class evenly across three scenes. The clips are from Zumi.</figcaption></figure>
  </section>
  <section class="findings">
-  <div><h2>Where reuse breaks</h2><p>A familiar arcade is fine. A best friend who suddenly looks like a stranger isn’t. I’d check the cast, outfits and action before reusing a clip. Change any of those and I’d generate a new one.</p></div>
-  <div><h2>About 90% lower generation costs</h2><p>We cut generation costs across Zumi by combining reuse with routing work across Claude, OpenAI, Gemini and MiniMax. The example isolates video reuse. Our savings came from both changes.</p></div>
+  <div><h2>When I’d pay for another render</h2><p>The arcade can look the same in a hundred stories. But if you picked out a wizard hat that morning and your pet walks in without it, you’ll notice. I’d check the characters, their clothes and what they’re doing before reusing a clip.</p></div>
+  <div><h2>Why we shut Zumi down</h2><p>Reusing clips and choosing a model for each task cut generation costs by about 90%. As more people joined, the total cost of running Zumi still grew beyond what we could afford. We shut it down in 2026.</p></div>
  </section>
  <nav aria-label="More from Zumi"><a href="/zumi"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#arrow-left"></use></svg> Full case study</a><a href="/zumi/voice">Hear the 400 ms difference <svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#arrow-right"></use></svg></a></nav>
 </main>
