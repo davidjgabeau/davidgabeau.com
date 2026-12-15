@@ -128,7 +128,6 @@
 .project-film .play-film span {padding: 5px 9px; bottom: 7%; right: 4%; gap: 4px}
 .project-film .play-film svg {width: 11px; height: 11px}
 .project-film .play-film small {font-size: 10px; margin: 0}
-.project-film .playback-help {padding: 6px; font-size: 12px; line-height: 1.35}
 .cinema {position: relative; aspect-ratio: 16/9; margin: 24px 0 0; border-radius: 8px; overflow: hidden; background: #091315}
 .cinema video {display: block; width: 100%; height: 100%; position: absolute; inset: 0}
 .play-film {position: absolute; inset: 0; width: 100%; background: transparent; padding: 0; border: 0; cursor: pointer}
@@ -271,6 +270,9 @@ html:has(.film-viewer[open]) {overflow: hidden; overscroll-behavior: none}
 .film-screen {position: relative; background: #080807; border-radius: 10px; overflow: hidden; box-shadow: 0 20px 60px #0005}
 .film-screen video {display: block; width: 100%; height: auto; aspect-ratio: 16/9; color-scheme: dark}
 .film-screen video:fullscreen {height: 100%; object-fit: contain}
+@media (pointer: coarse), (max-width: 700px) {
+  .film-viewer::backdrop {background: rgba(16,15,13,.95)}
+}
 @media (max-width: 700px) and (orientation: portrait) {
   .film-viewer {width: calc(100vw - 24px)}
   .film-screen {border-radius: 6px}
@@ -281,4 +283,21 @@ html:has(.film-viewer[open]) {overflow: hidden; overscroll-behavior: none}
 @media (prefers-reduced-motion: no-preference) {
   .film-viewer.from-pointer[open] {transition: opacity 250ms var(--ease-out), transform 250ms var(--ease-out)}
   @starting-style { .film-viewer.from-pointer[open] {opacity: 0; transform: scale(.96)} }
+}
+
+/* Align the marks with their titles, keeping Tapestry one size above its products. */
+.home #projects .bullet-list li > a.project-name {
+  display: inline-flex; gap: .44em; align-items: center; max-width: 100%;
+  vertical-align: top; line-height: 1.32; margin-bottom: 8px;
+}
+.project-mark {
+  flex: none; border-radius: 23%; object-fit: contain; background: white;
+  outline: 1px solid #221e1710; outline-offset: -1px;
+}
+.mark-primitives, .mark-ai-atlas {padding: 3px}
+.mark-sse {background: #000; padding: 2px}
+.mark-bramble {background: #fdfaf3}
+@media (max-width: 700px) {
+  .products .project-mark {width: 23px; height: 23px}
+  .side-projects .project-mark {width: 21px; height: 21px}
 }
