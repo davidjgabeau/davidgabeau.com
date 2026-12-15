@@ -1,7 +1,8 @@
 {
   "rewrites": [
     { "source": "/zumi/voice", "destination": "/zumi/voice/index.html" },
-    { "source": "/zumi/video-costs", "destination": "/zumi/video-costs/index.html" },
+    { "source": "/zumi/memory", "destination": "/zumi/memory/index.html" },
+    { "source": "/zumi/continuity", "destination": "/zumi/continuity/index.html" },
     { "source": "/zumi", "destination": "/zumi/index.html" },
     {
       "source": "/ai-atlas-nyc",
@@ -28,7 +29,10 @@
   "trailingSlash": false,
   "redirects": [
     { "source": "/zumi/voice/index.html", "destination": "/zumi/voice", "permanent": true },
-    { "source": "/zumi/video-costs/index.html", "destination": "/zumi/video-costs", "permanent": true },
+    { "source": "/zumi/video-costs", "destination": "/zumi/continuity", "permanent": true },
+    { "source": "/zumi/video-costs/index.html", "destination": "/zumi/continuity", "permanent": true },
+    { "source": "/zumi/memory/index.html", "destination": "/zumi/memory", "permanent": true },
+    { "source": "/zumi/continuity/index.html", "destination": "/zumi/continuity", "permanent": true },
     { "source": "/zumi/index.html", "destination": "/zumi", "permanent": true },
     {
       "source": "/ai-atlas-nyc/index.html",

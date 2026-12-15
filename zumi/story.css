@@ -257,7 +257,24 @@ output {font-size:44px}.chart-head span {font-size:13px}
 .demo-tile strong {font-size:46px;line-height:1.1;letter-spacing:-.05em;margin:20px 0 2px}
 .demo-tile span {display:flex;align-items:center;gap:7px;margin-top:20px;background:var(--ink);color:white;padding:12px 20px;border-radius:40px;font-size:15px;font-weight:700}
 .call-tile img {width:55%}
-.film-tile {background:linear-gradient(150deg,#f5eee5,#f3e9f0)}
-.film-tile div {display:flex;width:90%;justify-content:center;gap:3%}
-.film-tile img {width:30%;height:auto;border-radius:12px}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.demo-tile:hover img {transform:translateY(-6px)}.film-tile:hover img:nth-child(2){transform:translateY(-12px)}}
+.experiments {display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--rule);padding:22px 0}
+.experiments a {display:flex;align-items:center;gap:12px;text-decoration:none;font-size:clamp(15px,1.4vw,18px);letter-spacing:-.02em;line-height:1.25;padding:5px 22px}
+.experiments a:first-child {padding-left:0}.experiments a:last-child {padding-right:0}
+.experiments a+a {border-left:1px solid var(--rule)}
+.experiments small {display:block;color:var(--quiet);font-size:13px;letter-spacing:0;font-weight:400;margin-bottom:5px}
+.experiments .ph:first-child {color:var(--accent);width:30px;height:30px}
+.experiments .ph:last-child {margin-left:auto;width:18px;transition:transform .24s var(--ease)}
+.experiments a:hover .ph:last-child {transform:translateX(3px)}
+.decision {margin:24px auto 0;max-width:560px;text-align:center}
+.decision a {display:inline-flex;gap:8px;align-items:center;min-height:44px;font-size:16px}
+.decision p {margin:0 auto 8px;text-wrap:pretty}
+@media(max-width:820px){
+.experiments {grid-template-columns:1fr;padding:5px 0}
+.experiments a {padding:13px 0;gap:14px;font-size:16px}
+.experiments a+a {border:0;border-top:1px solid var(--rule)}
+.experiments small {margin:0 0 3px;font-size:12px}
+.experiments .ph:first-child {width:25px;height:25px}
+.decision {text-align:left}
+}
+.quiz .result small:last-child:not(:first-child) {display:block;margin-top:9px;font-size:14px;line-height:1.4}

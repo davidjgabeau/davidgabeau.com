@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where did the green one go? | Zumi by David Gabeau</title>
+<meta name="author" content="David Gabeau">
+<meta name="description" content="Scrub through an original Zumi video with David Gabeau to see how an AI character changes when it passes behind a friend.">
+<link rel="canonical" href="https://davidgabeau.com/zumi/continuity">
+<meta name="theme-color" content="#fcfcfa">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://davidgabeau.com/zumi/continuity">
+<meta property="og:title" content="Where did the green one go? | Zumi by David Gabeau">
+<meta property="og:description" content="Scrub through an original Zumi video with David Gabeau to see how an AI character changes when it passes behind a friend.">
+<meta property="og:image" content="https://davidgabeau.com/zumi/media/continuity.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two frames from the Candy Bank showing the same horned ghost first green and then pink.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@dgabeau">
+<link rel="icon" href="/images/logo-zumi.webp">
+<link rel="preload" href="/zumi/media/walsheim-bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/zumi/media/walsheim-regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/zumi/story.css">
+<link rel="stylesheet" href="/zumi/labs.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebPage", "url": "https://davidgabeau.com/zumi/continuity", "name": "Where did the green one go?", "description": "Scrub through an original Zumi video with David Gabeau to see how an AI character changes when it passes behind a friend.", "image": "https://davidgabeau.com/zumi/media/continuity.jpg", "isPartOf": {"@id": "https://davidgabeau.com/zumi#article"}, "author": {"@type": "Person", "name": "David Gabeau", "@id": "https://davidgabeau.com/#person", "url": "https://davidgabeau.com/"}}
+</script>
+<script src="/zumi/labs.js" defer></script>
+</head>
+<body class="lab">
+<header class="rail"><a href="/zumi#stories"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#arrow-left"></use></svg> Case study</a><a href="/zumi" class="wordmark"><img src="/zumi/media/zumi.svg" width="73" height="24" alt="Zumi"></a><button id="share" aria-live="polite"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#copy"></use></svg><span>Copy link</span></button></header>
+<main>
+ <section class="experiment">
+  <div class="opening"><div class="kicker"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#film-strip"></use></svg> Zumi <span>/</span> Character consistency</div>
+   <h1>Where did the<br><em>green one go?</em></h1><p>We made little movies about the friends your AI pet met in Zumi City. In this one, a green pet walks behind my wizard and comes out pink.</p><p>Try the crossing. For a moment you can barely see the second pet. Its red horns make it easy to find again, even after it changes color.</p>
+   <a href="/" rel="author">David Gabeau</a> <span class="by">Founder &amp; CEO, Tapestry</span>
+  </div>
+  <figure><div class="player" id="continuity">
+ <div class="viewer">
+  <div><span>Frame 13 · Fixed</span><img src="/zumi/media/reference.jpg" width="448" height="610" alt="Green pet with red horns next to the pink wizard"></div>
+  <div><span id="frameNo">Frame 163 / 180</span><video poster="/zumi/media/reveal.jpg" width="448" height="610" src="/zumi/media/candy.mp4" preload="auto" muted playsinline aria-label="Scrub through the Candy Bank clip"></video></div>
+ </div>
+ <div class="scrub"><button id="roll" aria-label="Play clip"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#play"></use></svg></button><input type="range" id="frame" min="1" max="180" step="1" value="163" aria-label="Video frame"><span id="time">6.75 s</span></div>
+ <div class="cuts"><button data-frame="13">Start</button><button data-frame="136">Crossing</button><button data-frame="163" aria-pressed="true">Reveal</button></div>
+ <p id="inspection" role="status">The horns are still red. The green pet is now pink.</p>
+ </div><figcaption>Original footage from Zumi. The left frame stays fixed. Drag through the 7.5 seconds on the right.</figcaption></figure>
+ </section>
+ <section class="findings"><div><h2>What I’d put in an evaluation</h2><p>I’d keep the wardrobe and colors fixed and generate two versions of the scene. In one, the pets stay side by side. In the other, they cross. That gives me a way to test whether hiding a character makes the model lose track of it.</p></div><div><h2>What I’d count</h2><p>For each crossing, I’d compare the last clear view before the pets overlap with the first clear view after. I’d score each pet’s color and accessories separately. Here the wizard keeps its hat and the other pet keeps its horns but loses its color.</p></div></section>
+ <section class="testcase"><div><h2>Checking both pets</h2><p>If I only checked the wizard, I’d approve this clip. I’d flag it for another render because its friend changed color. Here’s how I’d score these two frames.</p></div>
+<table class="grade"><caption>Frames 13 and 163</caption><thead><tr><th scope="col">Pet</th><th scope="col">Color</th><th scope="col">Accessory</th></tr></thead><tbody><tr><th scope="row">Wizard</th><td>Pink</td><td>Hat stayed</td></tr><tr><th scope="row">Friend</th><td><strong>Green to pink</strong></td><td>Horns stayed</td></tr></tbody></table></section>
+<details class="method-note"><summary>What this recording can tell us</summary><p>This is one failure from my demo. It shows when the change happened. To estimate how often it happened, I’d run the paired scenes across different pets and report how many came back recognizable out of all the crossings we reviewed.</p></details>
+ <nav aria-label="More from Zumi"><a href="/zumi"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#arrow-left"></use></svg> Full case study</a><a href="/zumi/voice">Hear the voice comparison <svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#arrow-right"></use></svg></a></nav>
+</main></body></html>

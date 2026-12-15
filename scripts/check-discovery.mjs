@@ -50,17 +50,21 @@ for(const slug of await fs.readdir('writing')){
  }
  count++;
 }
-assert(count>=5);assert.equal((sitemap.match(/<url>/g)||[]).length,count+7);
+assert(count>=5);assert.equal((sitemap.match(/<url>/g)||[]).length,count+8);
 // Cover visible text, share metadata, escaped characters and interactive labels.
 const emDash = /\u2014|&(?:mdash|#0*8212|#x0*2014);?|\\u(?:2014|\{2014\})/i;
-for(const file of ['zumi/index.html','zumi/voice/index.html','zumi/video-costs/index.html',
+for(const file of ['zumi/index.html','zumi/voice/index.html','zumi/memory/index.html','zumi/continuity/index.html',
  'zumi/story.js','zumi/labs.js','zumi/story.css','zumi/labs.css',
  'writing/zumi-learnings/index.html','writing/why-expressive-voice-models-laugh-at-nothing/index.html']){
  assert.doesNotMatch(await read(file),emDash,'Em dash in '+file);
 }
+for(const file of ['index.html','zumi/index.html','zumi/memory/index.html','zumi/voice/index.html','zumi/continuity/index.html','llms.txt','sitemap.xml']){
+ const value=await read(file);
+ assert(!value.includes('/zumi/video-costs') && !/generation costs by|lower generation costs|90% lower AI/i.test(value), 'Retired public cost demo in '+file);
+}
 const study=await read('zumi/index.html');
 assert.equal(canonical(study),origin+'/zumi');
-for(const slug of ['voice','video-costs']){
+for(const slug of ['voice','memory','continuity']){
  const route='/zumi/'+slug, demo=await read(route.slice(1)+'/index.html');
  assert.equal(canonical(demo),origin+route);
  assert.equal(meta(demo,'og:url'),canonical(demo));

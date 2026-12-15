@@ -70,7 +70,8 @@ for (const [key,view] of Object.entries(data.views)) {
   }
   for (const publication of data.publications) assert(html.includes(escapeHtml(publication.title)));
   for (const talk of data.speaking) assert(html.includes(escapeHtml(talk.title)));
-  for (const required of ['77% wrote','Graveyard Hackathon track','30K+ people','10-company portfolio','$50M in trading volume','500K NFTs','18%','17-minute','4.8 App Store','244%','40%','multimodal','image/video','LLM evaluations','400ms','~90%','1,000+','10 TikTok partners','financial modeling','discounted cash flow (DCF)','venture return modeling','cap table analysis','commercial and technical due diligence','investment committee','external legal counsel','financing term sheets','Coinbase and Uniswap served distinct markets','Future of AI','BlueDot Impact','Coursework toward Bachelor of Science']) assert(html.includes(required),`Missing ${required} in ${key}`);
+  assert(!html.includes('~90%'), 'Private cost metric in the public résumé');
+  for (const required of ['77% wrote','Graveyard Hackathon track','30K+ people','10-company portfolio','$50M in trading volume','500K NFTs','18%','17-minute','4.8 App Store','244%','40%','multimodal','image/video','LLM evaluations','400ms','1,000+','10 TikTok partners','financial modeling','discounted cash flow (DCF)','venture return modeling','cap table analysis','commercial and technical due diligence','investment committee','external legal counsel','financing term sheets','Coinbase and Uniswap served distinct markets','Future of AI','BlueDot Impact','Coursework toward Bachelor of Science']) assert(html.includes(required),`Missing ${required} in ${key}`);
   assert.equal((html.match(new RegExp(`download="${view.pdf.filename}"`,'g'))||[]).length,2);
   assert.equal((html.match(/aria-current="page"/g)||[]).length,2); // view nav and footer
   const firstSkill=html.match(/data-skill="([^"]+)"/)[1];assert.equal(firstSkill,view.skills[0]);

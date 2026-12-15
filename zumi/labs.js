@@ -13,7 +13,7 @@ share.onclick = async () => {
   } catch { window.prompt('Copy this link',url); }
 };
 if ($('#calls')) {
-  const audio = $('audio'), run = $('.run'), tracks = [...document.querySelectorAll('.track')];
+  const audio = $('#calls audio'), run = $('.run'), tracks = [...document.querySelectorAll('.track')];
   // Durations of the two trimmed speech samples in compare.m4a, in milliseconds.
   const question = 905, answer = 1265, between = 960;
   let frame;
@@ -47,37 +47,115 @@ if ($('#calls')) {
   };
   document.addEventListener('visibilitychange',() => { if (document.hidden) audio.pause(); });
 }
-if ($('#renders')) {
-  const options = [...document.querySelectorAll('.choices button')], slider = $('#stories');
-  const films = [...document.querySelectorAll('.scene video')], motion = $('.motion');
-  function redraw() {
-    const n = Number(slider.value);
-    const reuse = options[1].getAttribute('aria-pressed') === 'true';
-    $('#renders').classList.toggle('reuse',reuse);
-    $('#count').value = n;
-    $('#class-size').textContent = n;
-    $('#result').textContent = reuse ? '3 new · ' + (n - 3) + ' reused' : n + ' new videos';
-    document.querySelectorAll('.dots').forEach(grid => {
-      while (grid.children.length > n/3) grid.lastChild.remove();
-      while (grid.children.length < n/3) grid.append(document.createElement('i'));
+if ($('#recall')) {
+  // Cosine similarities for the two fixed questions, then the two fixed memories.
+  // Xenova/all-MiniLM-L6-v2, quantized ONNX, mean pooling and L2 normalization.
+  const scores = [[0.849,0.863],[0.852,0.873]];
+  const records = [...document.querySelectorAll('.records > div')];
+  const answer = $('.answer');
+  let owner = 0, filter = false;
+  function update() {
+    $('#whose').textContent = owner ? 'your' : 'my';
+    const index = filter ? owner : scores[owner].indexOf(Math.max(...scores[owner]));
+    const correct = index === owner;
+    records.forEach((row,i) => {
+      row.querySelector('small').textContent = filter && i !== owner ? 'Excluded' : scores[owner][i].toFixed(3);
+      row.toggleAttribute('data-skipped',filter && i !== owner);
+      row.classList.toggle('hit',correct && i === index);
+      row.classList.toggle('miss',!correct && i === index);
     });
+    answer.classList.toggle('wrong', !correct);
+    const title = document.createElement('strong');
+    title.textContent = !correct ? 'Wrong play. Tuesday belongs to Zumi.' : owner ? 'Tuesday is right for Zumi.' : 'Friday is your opening night.';
+    const reason = !correct ? 'Your date ranked second. Try filtering by owner.' :
+      filter ? (owner ? 'Your Friday memory was excluded.' : 'Only your memory was eligible.') : 'The closest match happens to be right this time.';
+    answer.replaceChildren(title,reason);
   }
-  options.forEach(option => option.onclick = () => {
-    options.forEach(b => b.setAttribute('aria-pressed', String(b === option)));
-    redraw();
+  document.querySelectorAll('.switch').forEach(group=>{
+    const choices = [...group.querySelectorAll('button')];
+    choices.forEach((button,i)=>button.onclick=()=>{
+      choices.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+      if (group.classList.contains('subject')) owner = i;
+      else filter = Boolean(i);
+      update();
+    });
   });
-  slider.oninput = redraw;
-  redraw();
-  function pauseClips() {
-    films.forEach(v => v.pause());
-    control(motion,'Play clips','play');
+  update();
+}
+if ($('#continuity')) {
+  const movie = $('.viewer video'), frame = $('#frame'), play = $('#roll');
+  const stops = [...document.querySelectorAll('[data-frame]')];
+  const fps=24, count=180;
+  function paint(n) {
+    frame.value = n;
+    $('#frameNo').textContent = 'Frame '+n+' / '+count;
+    $('#time').textContent = ((n-1)/fps).toFixed(2)+' s';
+    const stage = n<132 ? 0 : n<141 ? 1 : 2;
+    const note = ['Look for the red horns on the green pet.','The wizard passes in front of the other pet.','The horns are still red. The green pet is now pink.'][stage];
+    if ($('#inspection').textContent!==note) $('#inspection').textContent=note;
+    stops.forEach((b,i)=>b.setAttribute('aria-pressed',String(stage===i)));
   }
-  motion.onclick = async () => {
-    if (films.some(v => !v.paused)) return pauseClips();
-    try {
-      await Promise.all(films.map(v => { v.muted = true; return v.play(); }));
-      control(motion,'Pause clips','pause');
-    } catch { pauseClips(); control(motion,'Try again','play'); }
+  function seek(n) {
+    movie.pause();
+    paint(n);
+    if (movie.readyState>=1) movie.currentTime=(n-1+0.12)/fps;
+    else movie.load();
+  }
+  movie.onloadedmetadata=()=>{ if (movie.paused) movie.currentTime=(Number(frame.value)-1+0.12)/fps; };
+  if (movie.readyState>=1) seek(163);
+  frame.oninput=()=>seek(Number(frame.value));
+  stops.forEach(b=>b.onclick=()=>seek(Number(b.dataset.frame)));
+  function draw() {
+    if (movie.paused) return;
+    paint(Math.min(count,1+Math.floor(movie.currentTime*fps)));
+    requestAnimationFrame(draw);
+  }
+  function action(label,ic) {
+    play.setAttribute('aria-label',label);
+    play.querySelector('use').setAttribute('href','/zumi/icons.svg#'+ic);
+  }
+  play.onclick=async()=>{
+    if (!movie.paused) return movie.pause();
+    if (Number(frame.value)>=163) movie.currentTime=0;
+    try { movie.muted=true;await movie.play(); }
+    catch (e) { if(e.name!=='AbortError') movie.controls=true; }
   };
-  document.addEventListener('visibilitychange',() => { if (document.hidden) pauseClips(); });
+  movie.onplay=()=>{action('Pause clip','pause');draw();};
+  movie.onpause=()=>action('Play clip','play');
+  movie.onended=()=>{paint(count);action('Replay clip','arrow-clockwise');};
+  document.addEventListener('visibilitychange',()=>{if(document.hidden) movie.pause();});
+}
+if ($('#interrupt')) {
+  const button=$('#interrupt'), reply=$('.interrupt-box audio'), status=$('.interrupt-box p');
+  const label=button.querySelector('span'), main=$('#calls audio');
+  function progress(){
+    $('.audio-line i').style.transform='scaleX('+(reply.currentTime/reply.duration||0)+')';
+    if(!reply.paused) requestAnimationFrame(progress);
+  }
+  function interrupt() {
+    if(reply.paused) return;
+    reply.pause();
+    label.textContent='Try again';
+    status.textContent='Stopped at '+reply.currentTime.toFixed(1)+' s. The rest of the reply was dropped.';
+  }
+  $('.run').addEventListener('click',interrupt,{capture:true});
+  main.addEventListener('play',interrupt);
+  button.onclick=async()=>{
+    if(!reply.paused) return interrupt();
+    main.pause(); reply.currentTime=0;
+    try {await reply.play();}
+    catch(e){if(e.name!=='AbortError')status.textContent='Audio unavailable. Tap to retry.';}
+  };
+  reply.onplay=()=>{label.textContent='Interrupt';status.textContent='Tap now to stop Zumi mid-sentence.';progress();};
+  reply.onended=()=>{label.textContent='Try again';status.textContent='You heard the entire reply.';progress();};
+  document.addEventListener('visibilitychange',()=>{if(document.hidden) interrupt();});
+}
+if ($('#forget')) {
+  const button = $('#forget');
+  button.onclick=()=>{
+    const remove = button.getAttribute('aria-pressed')!=='true';
+    button.setAttribute('aria-pressed',String(remove));
+    button.textContent=remove?'Restore Friday':'Remove Friday';
+    $('.missing p').textContent=remove?'“I only know when mine is. When’s yours?”':'“Your play is on Friday.”';
+  };
 }

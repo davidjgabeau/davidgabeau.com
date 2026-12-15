@@ -45,9 +45,9 @@
       "text": "1,000+ Tapestry developers",
       "pdf": "1,000+ developers"
     },
-    "cost": {
-      "text": "~90% lower AI generation cost",
-      "pdf": "~90% lower AI cost"
+    "voice": {
+      "text": "400ms faster voice replies",
+      "pdf": "400ms faster replies"
     },
     "raised": {
       "text": "$12.5M raised as a founder",
@@ -262,11 +262,10 @@
         },
         {
           "id": "models",
-          "text": "Led LLM evaluations of conversation quality, memory retrieval, and product behavior to inform model selection and context design. Built routing and caching across Claude, OpenAI, Gemini, and Minimax, reducing generation costs by ~90% and voice latency by 400ms while maintaining quality.",
-          "pdfText": "Led LLM evaluations, routing, and caching across Claude, OpenAI, Gemini, and Minimax; cut generation costs by ~90% and voice latency by 400ms while maintaining quality.",
+          "text": "Led LLM evaluations of conversation quality, memory retrieval, and product behavior to inform model selection and context design. Built routing and caching across Claude, OpenAI, Gemini, and Minimax, reducing voice latency by 400ms while maintaining quality.",
+          "pdfText": "Led LLM evaluations, routing, and caching across Claude, OpenAI, Gemini, and Minimax; cut voice latency by 400ms while maintaining quality.",
           "emphasis": [
             "LLM evaluations",
-            "generation costs by ~90%",
             "voice latency by 400ms"
           ],
           "links": [
@@ -805,7 +804,7 @@
         "users",
         "mau",
         "developers",
-        "cost"
+        "voice"
       ],
       "skills": [
         "product",

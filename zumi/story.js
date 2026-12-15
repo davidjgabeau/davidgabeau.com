@@ -62,8 +62,10 @@ const choices = all('.answers button');
 choices.forEach((button,i)=>button.onclick=()=>{
   choices.forEach(option=>option.setAttribute('aria-pressed',String(option===button)));
   const heading = document.createElement('b');
-  heading.textContent = 'Zumi’s first memory';
-  $('.result').replaceChildren(heading,'“'+memories[i]+'”');
+  heading.textContent = 'Zumi’s first memory about you';
+  const trait = document.createElement('small');
+  trait.textContent = 'Spontaneity / reliability · starting score ' + ['+85','−40','+20'][i];
+  $('.result').replaceChildren(heading,'“'+memories[i]+'”',trait);
   $('.hatch span').textContent='!';
   appear($('.result'),5);appear($('.hatch img'),7);
 });

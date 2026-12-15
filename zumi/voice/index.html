@@ -50,9 +50,14 @@
 <figcaption>We measured a 400 ms improvement in the app. These calls use synthetic voices and example timings.</figcaption></figure>
  </section>
  <section class="findings">
-  <div><h2>What I could hear on a call</h2><p>I led our tests of Zumi’s memory and personality across different models. Reading a transcript, I could tell if Zumi remembered what you’d said on Friday. I couldn’t tell how long you’d waited for it to remember.</p><a class="more-voice" href="/writing/why-expressive-voice-models-laugh-at-nothing">Why voice models laugh at nothing ↗</a></div>
-  <div><h2>Letting someone finish</h2><p>If I were running those tests today, I’d pause halfway through a sentence to see if Zumi jumped in. Then I’d interrupt it and listen for how long it took to give me the floor back.</p></div>
+  <div><h2>What I could hear on a call</h2><p>I could read a transcript and tell whether Zumi remembered Friday’s conversation. A call could pass that test and still feel awful. To judge the timing, I had to listen for the moment both voices started talking at once.</p><a class="more-voice" href="/writing/why-expressive-voice-models-laugh-at-nothing">Why voice models laugh at nothing ↗</a></div>
+  <div><h2>What happened when you cut in?</h2><p>You could tap Zumi to interrupt. We had to cancel the reply on the server and clear the audio already waiting to play on your phone. Otherwise you could still hear the end of a sentence you’d just cut off.</p></div>
  </section>
- <nav aria-label="More from Zumi"><a href="/zumi"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#arrow-left"></use></svg> Full case study</a><a href="/zumi/video-costs">What a school day cost <svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#arrow-right"></use></svg></a></nav>
-</main>
-</body></html>
+ <section class="cut-in">
+  <div><h2>Interrupt a reply.</h2><p>Start the reply, then tap the headphones. In the app, the audio library had no stop button. We reset the player to empty its buffer, then restarted the microphone so you could keep talking on the same call.</p><small>This replay uses synthetic speech. It never turns on your microphone.</small></div>
+  <div class="interrupt-box"><audio src="/zumi/media/interrupt.m4a" preload="none"></audio>
+  <button id="interrupt"><img src="/zumi/media/headphones.webp" width="316" height="190" alt=""><span>Start reply</span></button>
+  <div class="audio-line"><i></i></div><p role="status">Tap once to play. Tap again to interrupt.</p></div>
+ </section>
+ <nav aria-label="More from Zumi"><a href="/zumi"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#arrow-left"></use></svg> Full case study</a><a href="/zumi/memory">Test Zumi’s memory <svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#arrow-right"></use></svg></a></nav>
+</main></body></html>
