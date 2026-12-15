@@ -1,6 +1,6 @@
 # David Gabeau
 
-> David Gabeau is an AI product and strategy leader, technology founder, and former USV investor based in San Francisco. He leads Cosign on the a16z New Media team as Product Lead, Cosign (Contract). Previously founder and CEO of Tapestry, analyst at Union Square Ventures, and quality engineer at Snap and Lyft.
+> David Gabeau designs and builds AI products in San Francisco. He founded Tapestry and previously invested at Union Square Ventures. He leads Cosign on the a16z New Media team as Product Lead, Cosign (Contract). Previously founder and CEO of Tapestry, analyst at Union Square Ventures, and quality engineer at Snap and Lyft.
 
 This guide summarizes the public website. Canonical HTML pages are the primary sources; Markdown companions contain the same essays in a simpler reading format.
 
@@ -27,7 +27,7 @@ This guide summarizes the public website. Canonical HTML pages are the primary s
 
 ## Side projects
 
-- [Bramble](https://trybramble.ai): A macOS app that turns AI coding sessions into a structured development log.
+- [Bramble](https://trybramble.ai): David designed and built this Mac app to turn Claude Code and Codex sessions into searchable notes and project updates. [Watch the 20-second demo](https://trybramble.ai/film).
 - [AI Atlas NYC](https://aiatlas.nyc): A market map of New York’s early-stage AI ecosystem, rebuilt nightly. [Watch the 22-second demo](https://davidgabeau.com/ai-atlas-nyc).
 
 ## Writing
