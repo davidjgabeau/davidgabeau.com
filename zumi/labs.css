@@ -139,3 +139,56 @@
 .grade th,.grade td {padding:10px 6px;border-top:1px solid var(--rule)}
 .grade strong {color:#924223}
 @media(max-width:790px){.testcase {grid-template-columns:1fr;gap:19px;padding:32px 0}.grade {font-size:15px}.grade th,.grade td {padding-inline:3px}}
+
+/* A reader advances each beat. The rig and curtains move between poses. */
+.playhouse {overflow:hidden;border-radius:24px;background:#f1edf8}
+.theatre {display:block;width:100%;overflow:hidden}
+.playhouse .wing-left,.playhouse .wing-right {transform:translateX(-6px)}
+.playhouse .moon {transform:translateY(-248px)}
+.playhouse .pip {transform:translateY(-244px)}
+.playhouse .actor,.playhouse .shade {transform-origin:280px 235px}
+.playhouse[data-scene="1"] :is(.wing-left,.wing-right) {transform:translateX(-111px)}
+.playhouse[data-scene="1"] :is(.moon,.pip) {transform:translateY(0)}
+.playhouse[data-scene="1"] .actor {transform:translate(-48px,-39px) scale(.82) rotate(9deg)}
+.playhouse[data-scene="1"] .shade {transform:translateX(-55px) scale(.72);opacity:.14}
+.playhouse[data-scene="2"] :is(.wing-left,.wing-right) {transform:translateX(1px)}
+.playhouse[data-scene="2"] .actor {transform:translate(0,-8px) scale(1.22) rotate(-8deg)}
+.play-copy {display:grid;padding:22px 28px 14px}
+.play-copy>div+div {margin-top:18px}
+.playhouse[data-ready] .play-copy>div {grid-area:1/1;align-self:start;margin:0}
+.play-copy [aria-hidden=true] {visibility:hidden}
+.play-copy span {color:#65478d;font-size:14px;font-weight:700}
+.lab .play-copy p {margin-top:7px;font-size:clamp(18px,1.52vw,21px);letter-spacing:-.016em;color:#312940;line-height:1.35}
+.play-steps {display:flex;align-items:center;gap:12px;padding:4px 28px 24px;font-size:15px}
+.play-steps button {min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:30px}
+.prev-scene {width:44px;background:white}
+.prev-scene:disabled {opacity:.4;cursor:default}
+.next-scene {padding:0 17px;gap:8px;background:var(--ink);color:white;margin-left:auto}
+.play-steps .count {font-variant-numeric:tabular-nums;font-size:14px;color:#655a77}
+.memory-test {border-top:1px solid var(--rule)}
+.memory-test h2 {font-size:clamp(32px,3.6vw,48px);line-height:1.08;letter-spacing:-.045em;margin-bottom:18px;text-wrap:balance}
+@media(hover:hover){.next-scene:hover {background:var(--accent);color:white}}
+@media(prefers-reduced-motion:no-preference){
+ .playhouse[data-motion] :is(.actor,.shade,.pip,.moon,.wing-left,.wing-right) {transition:transform .5s var(--ease),opacity .25s var(--ease)}
+ .playhouse[data-motion] :is(.wing-left,.wing-right) {transition-timing-function:cubic-bezier(.77,0,.175,1)}
+ .playhouse[data-motion][data-scene="1"] .moon {transition-delay:.15s}
+ .playhouse[data-motion][data-scene="1"] .actor {transition-delay:.15s}
+ .playhouse[data-motion] .play-copy>div[aria-hidden=false] {animation:line-arrives .2s var(--ease)}
+ @keyframes line-arrives {from {transform:translateY(5px);opacity:0}}
+}
+@media(max-width:980px){
+ .play-copy {padding:18px 19px 12px}.play-steps {padding:5px 19px 19px;gap:8px}
+ .playhouse {border-radius:19px}.next-scene {padding:0 13px}
+}
+@media(max-width:390px){
+ .play-steps {padding-inline:14px;gap:6px;font-size:14px}.next-scene {gap:5px;padding-inline:11px}
+ .play-copy {padding-inline:16px}.play-steps .count {font-size:13px}
+}
+
+@media(min-width:791px){
+ .play-intro h1 {font-size:min(5.03vw,62px)}
+}
+@media(max-width:790px){
+ .play-intro h1 {font-size:min(11.25vw,62px)}
+ .play-intro {padding-top:25px;gap:22px}
+}

@@ -66,9 +66,9 @@ if ($('#recall')) {
     });
     answer.classList.toggle('wrong', !correct);
     const title = document.createElement('strong');
-    title.textContent = !correct ? 'Wrong play. Tuesday belongs to Zumi.' : owner ? 'Tuesday is right for Zumi.' : 'Friday is your opening night.';
-    const reason = !correct ? 'Your date ranked second. Try filtering by owner.' :
-      filter ? (owner ? 'Your Friday memory was excluded.' : 'Only your memory was eligible.') : 'The closest match happens to be right this time.';
+    title.textContent = !correct ? 'Wrong play. Tuesday was Zumi’s.' : owner ? 'Zumi went onstage Tuesday.' : 'Friday is your opening night.';
+    const reason = !correct ? 'Your play is Friday. Try “Check whose play.”' :
+      filter ? (owner ? 'Zumi checked its own school memories.' : 'Zumi checked what you’d told it.') : 'This time, the closest match is right.';
     answer.replaceChildren(title,reason);
   }
   document.querySelectorAll('.switch').forEach(group=>{
@@ -155,7 +155,30 @@ if ($('#forget')) {
   button.onclick=()=>{
     const remove = button.getAttribute('aria-pressed')!=='true';
     button.setAttribute('aria-pressed',String(remove));
-    button.textContent=remove?'Restore Friday':'Remove Friday';
-    $('.missing p').textContent=remove?'“I only know when mine is. When’s yours?”':'“Your play is on Friday.”';
+    button.textContent=remove?'Restore my play date':'Hide my play date';
+    $('.missing p').textContent=remove?'“Mine was on Tuesday. When’s yours?”':'“Your play is on Friday.”';
   };
+}
+
+if ($('.playhouse')) {
+  const stage = $('.playhouse'), steps = $('.play-steps');
+  const previous = $('.prev-scene'), next = $('.next-scene');
+  const beats = [...stage.querySelectorAll('.play-copy > div')];
+  const labels = ['Go to school', 'Back home', 'Read again'];
+  let scene = 0;
+  function show(n, event) {
+    scene = n;
+    stage.toggleAttribute('data-motion', Boolean(event?.detail));
+    stage.dataset.scene = String(scene);
+    beats.forEach((beat,i)=>beat.setAttribute('aria-hidden',String(i !== scene)));
+    $('.count').textContent = (scene + 1) + ' of ' + beats.length;
+    control(next, labels[scene], scene === beats.length - 1 ? 'arrow-clockwise' : 'arrow-right');
+    if (!scene && document.activeElement === previous) next.focus({preventScroll:true});
+    previous.disabled = scene === 0;
+  }
+  previous.addEventListener('click',e=>show(scene - 1,e));
+  next.addEventListener('click',e=>show((scene + 1) % beats.length,e));
+  stage.setAttribute('data-ready','');
+  show(0);
+  steps.hidden = false;
 }
