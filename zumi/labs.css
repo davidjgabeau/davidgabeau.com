@@ -104,6 +104,7 @@
 .cut-in {display:grid;grid-template-columns:1fr 1fr;gap:7%;padding:34px 0;align-items:center;border-top:1px solid var(--rule)}
 .cut-in h2 {font-size:clamp(25px,2.4vw,34px);letter-spacing:-.04em;line-height:1.1;margin-bottom:14px}
 .cut-in p {font-size:17px}
+.cut-in p+p {margin-top:14px}
 .cut-in small {display:block;color:var(--quiet);margin-top:14px;font-size:14px;line-height:1.4}
 .interrupt-box {background:#e4f3f1;border-radius:22px;text-align:center;padding:22px}
 #interrupt {display:flex;align-items:center;margin:auto;gap:18px;padding:0 8px}

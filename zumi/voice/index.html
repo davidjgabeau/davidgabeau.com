@@ -35,8 +35,8 @@
  <section class="experiment">
   <div class="opening"><div class="kicker"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#phone-call"></use></svg> Zumi <span>/</span> Voice latency</div>
    <h1>Can you hear<br><em>400 ms?</em></h1>
-   <p>Zumi was an AI pet you could call. I interviewed people who tried a call during setup and then dropped off. I wanted to know what made them leave.</p>
-   <p>They said it felt like taking turns with a machine. You’d ask Zumi how school went. After a pause, you’d start to wonder if it heard you. Just as you started to repeat yourself, Zumi would answer.</p>
+   <p>I interviewed people who tried calling their AI pet during setup and then dropped off. I wanted to know why they hung up.</p>
+   <p>They said it felt like taking turns with a machine. You’d ask Zumi how school went, wait a beat and wonder if it heard you. Just as you started to repeat yourself, Zumi would answer.</p>
    <p>I pushed for us to try OpenAI’s <span style="white-space:nowrap">GPT-Realtime</span>. We cut the wait for a reply by 400 milliseconds. Listen to the same question twice and see when you’d be tempted to jump back in.</p>
    <a href="/" rel="author">David Gabeau</a> <span class="by">Founder &amp; CEO, Tapestry</span>
   </div>
@@ -51,14 +51,15 @@
 <figcaption>We measured a 400 ms improvement in the app. These calls use synthetic voices and example timings.</figcaption></figure>
  </section>
  <section class="findings">
-  <div><h2>What I could hear on a call</h2><p>I could read a transcript and tell whether Zumi remembered Friday’s conversation. A call could pass that test and still feel awful. To judge the timing, I had to listen for the moment both voices started talking at once.</p><a class="more-voice" href="/writing/why-expressive-voice-models-laugh-at-nothing">Why voice models laugh at nothing ↗</a></div>
-  <div><h2>What happened when you cut in?</h2><p>You could tap Zumi to interrupt. We had to cancel the reply on the server and clear the audio already waiting to play on your phone. Otherwise you could still hear the end of a sentence you’d just cut off.</p></div>
+  <div><h2>When was it Zumi’s turn?</h2><p>A transcript could look perfect and the call could still feel awful. We used voice activity detection on the server to decide when you’d finished speaking. The default was half a second of quiet. A shorter wait risks cutting you off mid-thought. Wait too long and you start over.</p><a class="more-voice" href="/writing/why-expressive-voice-models-laugh-at-nothing">Why voice models laugh at nothing ↗</a></div>
+  <div><h2>Where the time went</h2><p>I cared about the gap between your last word and Zumi’s first. Once the server detected a pause, the model could start answering. We streamed the audio in small chunks so your phone could play the first word while Zumi was still working on the rest.</p></div>
  </section>
  <section class="cut-in">
-  <div><h2>Interrupt a reply.</h2><p>Start the reply, then tap the headphones. In the app, the audio library had no stop button. We reset the player to empty its buffer, then restarted the microphone so you could keep talking on the same call.</p><small>This replay uses synthetic speech. It never turns on your microphone.</small></div>
+  <div><h2>Interrupt a reply.</h2><p>Tap once to start, then again to cut Zumi off. Canceling the reply on the server stopped new audio. Your phone could still play the words it had already received.</p><p>Our audio library couldn’t stop playback without stopping the mic, too. We reset the player to clear the queue, then turned the mic back on if you weren’t muted. The call stayed connected.</p><small>This replay uses synthetic speech. It never turns on your microphone.</small></div>
   <div class="interrupt-box"><audio src="/zumi/media/interrupt.m4a" preload="none"></audio>
   <button id="interrupt"><img src="/zumi/media/headphones.webp" width="316" height="190" alt=""><span>Start reply</span></button>
   <div class="audio-line"><i></i></div><p role="status">Tap once to play. Tap again to interrupt.</p></div>
  </section>
+ <details class="method-note"><summary>How I’d test the timing today</summary><p>I’d time the gap on the phone, from the end of your speech to the first audio sample played. I’d check the median and the 95th percentile on both Wi-Fi and cellular. Then I’d listen for two mistakes. Did Zumi interrupt a pause in the middle of a sentence? Did you have to ask twice?</p></details>
  <nav aria-label="More from Zumi"><a href="/zumi"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#arrow-left"></use></svg> Full case study</a><a href="/zumi/memory">Test Zumi’s memory <svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#arrow-right"></use></svg></a></nav>
 </main></body></html>

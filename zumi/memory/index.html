@@ -91,8 +91,8 @@
  <section class="experiment memory-test" id="test">
   <div class="opening">
     <h2>Whose play is it?</h2>
-    <p>You told Zumi your play was on Friday. So why did it say Tuesday? In this example, both memories mention a school play. Zumi’s memory is a slightly closer match to the question.</p>
-    <p><strong>How we fixed it</strong><br>We let Zumi save memories with labels like “about you” and “about Zumi.” Then it could narrow the search before ranking the matches. If you asked “When is my play?” Zumi could search just the memories about you. That left Friday.</p>
+    <p>You told Zumi your play was on Friday. Zumi’s was on Tuesday. Ask “When is my school play?” and a search by meaning alone picks Tuesday. Both memories sound right. Only one is about you.</p>
+    <p><strong>How we fixed it</strong><br>We gave Zumi two labels it could use when saving a memory. One meant “about you,” the other “about Zumi.” Now it could look up your play without considering its own.</p>
     <p>Try <strong>Check whose play</strong>, then switch “my” to “your.”</p>
   </div>
   <figure><div class="player" id="recall">
@@ -106,14 +106,18 @@
  <p class="answer" role="status"><strong>Tuesday is Zumi’s date.</strong> Your play is on Friday.</p>
  </div><figcaption>A higher score means a closer match. The labels tell Zumi which memories to compare.</figcaption></figure>
  </section>
+ <section class="findings" id="retrieval">
+   <div><h2>How the search worked</h2><p>We stored each memory in Postgres with a label and an embedding, a numerical description of its meaning. The model could ask for just the memories about you. Our server applied that filter before pgvector ranked the matches by similarity to your question.</p></div>
+   <div><h2>Why we filtered first</h2><p>By default, the model got up to eight memories back. Imagine Zumi had eight rehearsals, all closer matches than your play. If we took the top eight and filtered out Zumi’s rehearsals afterward, we’d be left with nothing. Filtering first kept Friday in the running.</p></div>
+ </section>
  <section class="findings">
-   <div><h2>What we shipped</h2><p>We also gave Zumi the option to search both sets of memories together. That’s what I wanted for the scene above. Zumi remembers you’re nervous about your one line, knows the part of the moon and offers to rehearse with you.</p></div>
-   <div><h2>What Zumi could forget</h2><p>It was sweet when Zumi remembered your play. It got old if it asked about it every day for a month. We cleared out old details and stories Zumi kept repeating. We kept your name and other facts about who you were separate so Zumi wouldn’t forget them.</p></div>
+   <div><h2>When both plays mattered</h2><p>I still wanted Zumi to offer to run lines with you. So we let it search across labels, too. That way it could remember how nervous you were about Friday and volunteer for the one part it already knew.</p></div>
+   <div><h2>What Zumi could forget</h2><p>It was sweet when Zumi remembered your play. It got old when it asked about it every day for a month. We cleared out stale details and stories Zumi kept repeating. We stored your name and other basic facts separately so they’d stick around.</p></div>
  </section>
  <section class="testcase">
  <div><h2>What if Zumi only knows its own date?</h2><p>Here’s a test I’d run today. Hide the date you told Zumi. Zumi still knows it went onstage Tuesday. I’d want it to ask when your play is, even if Tuesday is the only date it can find.</p></div>
  <div class="missing"><small>You ask, “When is my school play?”</small><p role="status">“Your play is on Friday.”</p><button id="forget" aria-pressed="false">Hide my play date</button></div>
 </section>
-<details class="method-note"><summary>How this test works</summary><p>For this reconstruction, I gave <a href="https://huggingface.co/Xenova/all-MiniLM-L6-v2">MiniLM</a> two sentences about a school play and asked which was closer in meaning to each question. The closer the score is to 1, the better the match. Tuesday wins both times, even when you ask about your own play.</p><p>In the demo, you choose whose play you mean. In the app, Zumi had to work that out. It could search memories labeled “about you” or “about Zumi,” or search everything. If a search by label came up empty, it tried older memories we’d saved before we added those labels.</p></details>
+<details class="method-note"><summary>How this test works</summary><p>For this reconstruction, I gave <a href="https://huggingface.co/Xenova/all-MiniLM-L6-v2">MiniLM</a> two sentences about a school play and asked which was closer in meaning to each question. The closer the score is to 1, the better the match. Tuesday wins both times, even when you ask about your own play.</p><p>In Zumi, a background worker created each memory’s embedding when we saved it. At search time, we embedded the question and ranked the results by cosine distance. A smaller distance meant a closer match. We used the newer memory to break ties.</p><p>Here you choose whose play to look up. In the app, the model had to decide and could get it wrong. If a search by subject came up empty, we tried older memories without those labels. That kept old stories available and left room for the same mix-up.</p></details>
  <nav aria-label="More from Zumi"><a href="/zumi"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#arrow-left"></use></svg> Full case study</a><a href="/zumi/continuity">Follow the green Zumi <svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#arrow-right"></use></svg></a></nav>
 </main></body></html>
