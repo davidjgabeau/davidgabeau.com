@@ -71,7 +71,7 @@ em {color:var(--accent)}
 .stats {border-block:1px solid var(--rule);display:flex;align-items:center;gap:6%;padding:32px 0}
 .stats p {width:40%;color:#464d58;font-size:16px}
 dl {display:flex;flex:1;justify-content:space-between;gap:16px}
-dl div {display:flex;flex-direction:column-reverse;gap:5px}
+dl div {display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:5px}
 dt,.note,.chart-head span,.legend,.auto,details,.links,footer p,.end {font-size:14px;color:var(--quiet);line-height:1.55}
 dd,output,.pull {font:700 46px/1 var(--sans);letter-spacing:-.02em}
 dd span {font-size:.52em;vertical-align:15%}
@@ -278,3 +278,24 @@ output {font-size:44px}.chart-head span {font-size:13px}
 .decision {text-align:left}
 }
 .quiz .result small:last-child:not(:first-child) {display:block;margin-top:9px;font-size:14px;line-height:1.4}
+
+.lead p em {font-weight:700}
+.demos-heading {margin:26px 0 0;color:var(--accent);font-size:12px;letter-spacing:.09em}
+.school-wait>p+p {max-width:550px;margin:18px auto 0;text-align:center;text-wrap:pretty;color:#373b42}
+.creator-links {max-width:840px;margin:36px auto 0}
+.creator-links h3 {text-wrap:balance;margin:0 0 14px;letter-spacing:-.025em}
+.creator-links a {display:flex;align-items:center;gap:14px;min-height:64px;padding:13px 0;border-top:1px solid var(--rule);text-decoration:none;font-size:17px;line-height:1.35}
+.creator-links .ph:first-child {width:34px;height:34px;padding:8px;border-radius:50%;color:var(--accent);background:#e6f4f1}
+.creator-links small,.creator-links .runtime {color:var(--quiet);font-size:14px;font-weight:400}
+.creator-links small {margin-left:6px}
+.creator-links .runtime {margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+.creator-links .ph:last-child {color:var(--accent)}
+@media(max-width:820px){
+ .demos-heading {margin:22px 0 6px}
+ .creator-links small {display:block;margin:3px 0 0}
+ .creator-links a {gap:10px;font-size:16px}
+}
+@media(max-width:700px){
+ .school-wait>p+p {text-align:left;max-width:none}
+ .creator-links .runtime {font-size:13px}
+}
