@@ -50,9 +50,18 @@ for(const slug of await fs.readdir('writing')){
  }
  count++;
 }
-assert(count>=5);assert.equal((sitemap.match(/<url>/g)||[]).length,count+5);
+assert(count>=5);assert.equal((sitemap.match(/<url>/g)||[]).length,count+7);
 const study=await read('zumi/index.html');
 assert.equal(canonical(study),origin+'/zumi');
+for(const slug of ['voice','video-costs']){
+ const route='/zumi/'+slug, demo=await read(route.slice(1)+'/index.html');
+ assert.equal(canonical(demo),origin+route);
+ assert.equal(meta(demo,'og:url'),canonical(demo));
+ assert.equal(jsonld(demo)[0].author['@id'],person['@id']);
+ assert(home.includes('href="'+route+'"') && study.includes('href="'+route+'"'));
+ assert(sitemap.includes('<loc>'+canonical(demo)+'</loc>') && guide.includes(canonical(demo)));
+ await fs.access('.'+new URL(meta(demo,'og:image')).pathname);
+}
 assert.equal(meta(study,'og:url'),canonical(study));
 assert.equal(jsonld(study)[0].author['@id'],person['@id']);
 assert(home.includes('href="/zumi"') && sitemap.includes('<loc>'+canonical(study)+'</loc>') && guide.includes(canonical(study)));

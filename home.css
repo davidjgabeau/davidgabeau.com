@@ -317,3 +317,4 @@ html:has(.film-viewer[open]) {overflow: hidden; overscroll-behavior: none}
  .zumi-study:hover i {transform:translateX(5px)}
 }
 @media(max-width:480px){.zumi-study img {width:58px}}
+.home #projects .zumi-links {margin-top:12px}
