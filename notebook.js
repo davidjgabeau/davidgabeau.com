@@ -157,37 +157,69 @@ cameraRoll?.addEventListener('camera:unlocked', () => {
   observeMobilePhotos();
 });
 
-// Keep the poster lightweight until an explicit gesture. Native controls handle
-// seeking, volume, fullscreen and Picture in Picture, including on iOS.
-const players = document.querySelectorAll('.cinema video');
-for (const cinema of document.querySelectorAll('.cinema')) {
+// Without modal support (or JavaScript), leave the native inline player intact.
+function setupFilm(cinema) {
   const video = cinema.querySelector('video');
   const start = cinema.querySelector('.play-film');
-  function showPoster() {
-    video.controls = false;
-    start.hidden = false;
-  }
-  showPoster();
-  start.addEventListener('click', () => {
-    start.hidden = true;
-    video.controls = true;
+  const help = cinema.querySelector('.playback-help');
+  const dialog = document.createElement('dialog');
+  if (!dialog.showModal) return;
+
+  dialog.className = 'film-viewer';
+  dialog.setAttribute('aria-label', cinema.dataset.film + ' demo');
+  dialog.innerHTML = `
+    <div class="film-toolbar">
+      <span></span>
+      <button type="button" aria-label="Enter fullscreen" title="Enter fullscreen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+      </button>
+      <button type="button" aria-label="Close video" title="Close video" autofocus>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg>
+      </button>
+    </div>
+    <div class="film-screen"></div>`;
+  dialog.querySelector('span').textContent = cinema.dataset.film;
+  const [expand, close] = dialog.querySelectorAll('button');
+  const poster = new Image();
+  poster.src = video.poster;
+  poster.alt = '';
+  video.replaceWith(poster);
+  dialog.querySelector('.film-screen').append(video, help);
+  document.body.append(dialog);
+  start.hidden = false;
+  start.setAttribute('aria-haspopup', 'dialog');
+
+  start.addEventListener('click', event => {
+    dialog.classList.toggle('from-pointer', event.detail > 0);
+    dialog.showModal();
     video.play().catch(() => {
-      // If embedded playback is blocked, keep native controls and a file link.
-      cinema.querySelector('.playback-help').hidden = false;
+      if (dialog.open && video.paused) help.hidden = false;
     });
-    video.focus({preventScroll: true});
   });
-  video.addEventListener('playing', () => {
-    for (const other of players) {
-      if (other !== video && !other.paused) other.pause();
+  video.addEventListener('playing', () => { help.hidden = true; });
+  if (!document.fullscreenEnabled && !video.webkitEnterFullscreen) expand.hidden = true;
+  expand.addEventListener('click', async () => {
+    try {
+      if (document.fullscreenEnabled) await video.requestFullscreen();
+      else video.webkitEnterFullscreen();
+    } catch {
+      // Embedded browsers can disallow fullscreen. Keep native controls usable.
+      expand.hidden = true;
+      video.focus();
     }
-    cinema.querySelector('.playback-help').hidden = true;
   });
-  video.addEventListener('ended', () => {
-    if (document.fullscreenElement || video.webkitDisplayingFullscreen) return;
-    const focused = document.activeElement === video;
-    video.currentTime = 0;
-    showPoster();
-    if (focused) start.focus({preventScroll: true});
+  close.addEventListener('click', () => dialog.close());
+  let onBackdrop = false;
+  dialog.addEventListener('pointerdown', event => { onBackdrop = event.target === dialog; });
+  dialog.addEventListener('click', event => {
+    if (onBackdrop && event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('close', () => {
+    if (dialog.open) return;
+    video.pause();
+    if (video.currentTime) video.currentTime = 0;
+    help.hidden = true;
+    start.focus({preventScroll: true});
   });
 }
+document.querySelectorAll('.cinema[data-film]').forEach(setupFilm);

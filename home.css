@@ -247,3 +247,38 @@
   .home .meta-links .sep {display: none}
   .home .meta-links a {padding: 3px 0}
 }
+
+/* A single, quiet viewing surface above the notebook. */
+.cinema > img {display: block; width: 100%; height: 100%; object-fit: contain}
+html:has(.film-viewer[open]) {overflow: hidden; overscroll-behavior: none}
+.film-viewer {
+  position: fixed; inset: 0; margin: auto; padding: 0; border: 0;
+  width: min(980px, 88vw, calc((100vh - 108px) * 16 / 9));
+  width: min(980px, 88vw, calc((100dvh - 108px) * 16 / 9));
+  max-width: none; max-height: none; background: transparent; color: var(--paper);
+  overflow: visible; color-scheme: dark;
+}
+.film-viewer::backdrop {background: rgba(20,19,16,.83); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px)}
+.film-toolbar {height: 52px; display: flex; align-items: center; gap: 2px}
+.film-toolbar span {margin-right: auto; font: 500 16px/1.3 var(--sans); letter-spacing: -.02em}
+.film-toolbar button {
+  width: 44px; height: 44px; padding: 11px; background: transparent; color: inherit;
+  border: none; border-radius: 50%; cursor: pointer; line-height: 0;
+}
+.film-toolbar button:last-child {margin-right: -9px}
+.film-toolbar svg {width: 100%; height: 100%; stroke: currentColor; stroke-width: 1.75; fill: none; stroke-linecap: round; stroke-linejoin: round}
+.film-toolbar button:focus-visible {outline: 2px solid currentColor; outline-offset: -3px}
+.film-screen {position: relative; background: #080807; border-radius: 10px; overflow: hidden; box-shadow: 0 20px 60px #0005}
+.film-screen video {display: block; width: 100%; height: auto; aspect-ratio: 16/9; color-scheme: dark}
+.film-screen video:fullscreen {height: 100%; object-fit: contain}
+@media (max-width: 700px) and (orientation: portrait) {
+  .film-viewer {width: calc(100vw - 24px)}
+  .film-screen {border-radius: 6px}
+}
+@media (hover: hover) and (pointer: fine) {
+  .film-toolbar button:hover {background: #ffffff21}
+}
+@media (prefers-reduced-motion: no-preference) {
+  .film-viewer.from-pointer[open] {transition: opacity 250ms var(--ease-out), transform 250ms var(--ease-out)}
+  @starting-style { .film-viewer.from-pointer[open] {opacity: 0; transform: scale(.96)} }
+}
