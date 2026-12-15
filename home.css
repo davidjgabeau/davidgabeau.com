@@ -40,15 +40,17 @@
 .hello .contact-links a:is(:hover,:focus-visible),.home .site-header nav a:hover {color: var(--pencil) !important}
 
 .city-sketch {min-width: 0; width: min(100%,405px); justify-self: end; margin: 0; background: var(--paper)}
-.city-sketch img,.pencil-study img {display: block; width: 100%; height: auto; mix-blend-mode: multiply}
+.city-sketch img {display: block; width: 100%; height: auto; mix-blend-mode: multiply}
 .city-sketch figcaption,.pencil-study figcaption {text-align: center; letter-spacing: 0; line-height: 1.15}
 .city-sketch figcaption {font-size: 18px !important; transform: rotate(-3deg); margin-top: 4px}
 .home :is(.career-header,.editorial-section,.side-projects) {position: relative}
 .pencil-study {
   position: absolute; margin: 0; pointer-events: none; user-select: none;
-  width: min(125px,calc(var(--gutter) - 64px)); background: var(--paper); mix-blend-mode: multiply;
+  width: min(125px,calc(var(--gutter) - 64px));
 }
-.pencil-study img {opacity: .76}
+.pencil-study img {display: block; width: 100%; height: auto; opacity: .8}
+/* Exeter, the skyline and the ghost already have transparent backgrounds. */
+.pencil-study:not(.study-exeter) img {filter: url("#graphite")}
 .pencil-study figcaption {margin-top: 4px; font-size: 15px !important; text-wrap: balance}
 .study-silver-spring {left: 0; top: calc(100% + 74px); width: 96px; transform: rotate(-5deg)}
 .study-boston {left: 0; top: 38px; transform: rotate(4deg)}
