@@ -39,18 +39,22 @@ const indexSchema={'@context':'https://schema.org','@graph':[
  {'@type':'CollectionPage','@id':origin+'/writing#webpage',url:origin+'/writing',name:'Writing by David Gabeau',description:indexDescription,isPartOf:{'@id':siteId},author:{'@id':personId},mainEntity:{'@id':origin+'/writing#articles'}},
  {'@type':'ItemList','@id':origin+'/writing#articles',itemListElement:posts.map((p,i)=>({'@type':'ListItem',position:i+1,item:{'@type':'BlogPosting','@id':p.url+'#article',url:p.url,headline:p.title,datePublished:p.published,author:{'@id':personId}}}))}
 ]};
+const readerNav=homepage.match(/<header class="site-header">[\s\S]*?<\/header>/)[0]
+  .replace('class="site-header"','class="reader-nav"').replaceAll('href="#','href="/#')
+  .replace('href="/#writing"','href="/writing" aria-current="page"');
+const readerFooter=homepage.match(/<footer class="site-footer">[\s\S]*?<\/footer>/)[0].replace('class="site-footer"','class="reader-end"');
 await fs.writeFile('writing/index.html',`<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Writing — David Gabeau | Consumer AI, Social Networks &amp; Technology</title>
 <meta name="description" content="${escape(indexDescription)}"><meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="${origin}/writing">
-<meta property="og:type" content="website"><meta property="og:site_name" content="David Gabeau"><meta property="og:title" content="Writing by David Gabeau"><meta property="og:description" content="${escape(indexDescription)}"><meta property="og:url" content="${origin}/writing"><meta property="og:image" content="${origin}/images/social/home-animated-v3.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="alternate" type="application/atom+xml" title="David Gabeau — Essays" href="/feed.xml"><link rel="alternate" type="text/plain" title="Site guide" href="/llms.txt"><link rel="stylesheet" href="/style.css?v=20261009-paper"><link rel="stylesheet" href="/typography.css"><link rel="stylesheet" href="/discovery.css">
+<meta property="og:type" content="website"><meta property="og:site_name" content="David Gabeau"><meta property="og:title" content="Writing by David Gabeau"><meta property="og:description" content="${escape(indexDescription)}"><meta property="og:url" content="${origin}/writing"><meta property="og:image" content="${origin}/images/social/david-gabeau-sf.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="alternate" type="application/atom+xml" title="David Gabeau — Essays" href="/feed.xml"><link rel="alternate" type="text/plain" title="Site guide" href="/llms.txt"><link rel="stylesheet" href="/style.css?v=20261009-paper"><link rel="stylesheet" href="/typography.css"><link rel="stylesheet" href="/discovery.css"><meta name="color-scheme" content="light"><link rel="stylesheet" href="/reading.css?v=20261215">
 <script type="application/ld+json">${JSON.stringify(indexSchema,null,2)}</script></head>
-<body class="writing-post"><header><div class="container"><a class="header-name-link" href="/">David Gabeau</a></div></header>
-<main class="container writing-index"><a class="post-back" href="/">← About David</a><h1>Writing</h1><p class="index-intro">${indexDescription}</p>
+<body class="writing-post">${readerNav}
+<main class="container writing-index"><h1>Writing</h1><p class="index-intro">${indexDescription} <a href="mailto:davidgabeau92@gmail.com">Email David →</a></p>
 <ol class="essay-index">${posts.map(p=>`<li><time datetime="${p.published}">${p.published.slice(0,10)}</time><h2><a href="/writing/${p.slug}">${escape(p.title)}</a></h2><p>${escape(p.description)}</p></li>`).join('\n')}</ol>
 <p class="index-links"><a href="/feed.xml">Subscribe via RSS / Atom</a> · <a href="mailto:davidgabeau92@gmail.com">Say hi</a></p></main>
-<footer><div class="container"><a href="/">David Gabeau</a> · <a href="https://www.linkedin.com/in/dgabeau/">LinkedIn</a></div></footer></body></html>\n`);
+${readerFooter}</body></html>\n`);
 const feedUpdated=latest||posts[0].published;
 const atomDate=s=>s.includes('T')?s:s+'T00:00:00Z';
 await fs.writeFile('feed.xml',`<?xml version="1.0" encoding="UTF-8"?>

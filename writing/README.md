@@ -11,9 +11,8 @@ Each post is its own folder with an `index.html`, which gives it a clean URL:
 writing/<slug>/index.html   →   davidgabeau.com/writing/<slug>
 ```
 
-All styling lives in the shared `/style.css` under the `WRITING` section, so
-posts automatically get the site's fonts, color tokens, dark mode, and reading
-column. A post's `index.html` only carries content + the standard head/header/
+The shared writing styles in `/style.css`, `/typography.css` and `/reading.css`
+keep the reading column, navigation and paper palette consistent with the homepage. A post's `index.html` only carries content + the standard head/header/
 footer scaffold.
 
 ## Adding a new post
