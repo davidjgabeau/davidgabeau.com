@@ -59,20 +59,32 @@
 .study-exeter {left: 0; top: 144px; transform: rotate(-4deg)}
 @media (min-width: 1240px) {
   .home {--margin-art: min(140px,calc((100vw - var(--width)) / 2 - 34px))}
-  .study-silver-spring {left: auto; right: calc(100% + 22px); top: -38px; width: var(--margin-art)}
+  .study-silver-spring {left: auto; right: calc(100% + 22px); top: -16px; width: var(--margin-art)}
   .study-boston,.study-nyu {left: calc(100% + 16px); width: var(--margin-art)}
   .study-boston {top: 67px}
   .study-nyu {top: -136px}
   .study-exeter {left: calc(100% + 18px); top: 70px; width: var(--margin-art)}
 }
-.home .career,.home .editorial-section {padding: 41px 0 64px; margin: 0; border-top: 1px solid var(--line)}
-.home .career-header,.home .editorial-section {display: grid; grid-template-columns: var(--gutter) minmax(0,1fr); gap: 0}
-.home .career-header {border: 0; margin: 0 0 39px; padding: 0}
+.home .editorial-section {
+  display: grid; grid-template-columns: var(--gutter) minmax(0,1fr); gap: 0;
+  padding: 41px 0 64px; margin: 0; border-top: 1px solid var(--line);
+}
+.home .career {--axis: calc(var(--gutter) - 43px); padding: 6px 0 64px; margin: 0}
+.home .career-header {border: 0; margin: 0 0 48px; padding: 0}
 .home .section-label, .home .subsection-label {display: block; margin: 0; font: 400 11px/1.45 var(--mono) !important; letter-spacing: .095em !important; color: var(--muted) !important; text-transform: uppercase}
 .home .editorial-section > .section-label {padding-top: 10px}
-.home .career-heading {grid-column: 2; font: 400 clamp(29px,2.65vw,37px)/1.18 var(--serif) !important; letter-spacing: -.01em !important; max-width: none; text-wrap: balance}
-.home .career-pointer {color: var(--pencil); width: 46px; height: 51px; top: .55em; left: calc(100% + 4px); opacity: .82}
-.home .timeline {margin: 0; --axis: calc(var(--gutter) - 43px)}
+.home .career-heading {
+  display: flex; align-items: center; gap: clamp(18px,2vw,28px); max-width: none;
+  font: 400 clamp(46px,calc(var(--axis) * .355),61px)/1.02 var(--serif) !important;
+  letter-spacing: -.023em !important;
+}
+.home .career-heading::after {content: ""; flex: 1; height: 1px; background: var(--line)}
+/* The arrowhead sits 30px into the drawing. Keep it over the first timeline marker. */
+.home .career-pointer {
+  color: var(--pencil); width: 38px; height: 40px; opacity: .9;
+  left: calc(var(--axis) - 30px); top: 98%;
+}
+.home .timeline {margin: 0}
 .home .timeline-entry {
   position: relative; margin: 0; padding-bottom: 40px; display: grid;
   grid-template-columns: var(--gutter) minmax(0,1fr); gap: 0; max-width: none !important;
@@ -164,7 +176,8 @@
   .home {--edge: 5vw; --gutter: 165px}
   .home .intro {gap: 3%;grid-template-columns: 1.28fr 1fr}
   .home .career-pointer {display: none}
-  .home .timeline {--axis: 132px}
+  .home .career {--axis: 132px}
+  .home .career-header {margin-bottom: 34px}
   .home .career .skyline {width: 115px}
   .home .career .ghost {left: 3%}
   .home .timeline-entry .year {font-size: 12px !important}
@@ -190,7 +203,7 @@
   .city-sketch figcaption {margin-top: 0; font-size: 16px !important}
   .pencil-study {left: auto; right: 0; top: 0; width: 72px}
   .pencil-study figcaption {display: none}
-  .study-silver-spring {top: -20px}
+  .study-silver-spring {top: -3px}
   .study-boston {width: 47px; top: -25px}
   .study-nyu {width: 72px; top: 9px}
   .study-venice {top: 5px; width: 115px}
@@ -201,11 +214,11 @@
   .home #projects .products .bullet-list li > a {font-size: 21px}
   .project-with-film {display: block}
   .project-film {width: min(205px,73%); margin-top: 14px}
-  .home .career,.home .editorial-section {display: block; padding-block: 28px 44px}
+  .home .editorial-section {display: block; padding-block: 28px 44px}
+  .home .career {--axis: 5px; padding-block: 16px 44px}
   .home .career-header {display: block; margin: 0 0 29px}
   .home .editorial-section > .section-label,.home #writing .section-label {padding: 0; margin: 0 0 19px}
-  .home .career-heading {font-size: 30px !important}
-  .home .timeline {--axis: 5px}
+  .home .career-heading {font-size: clamp(40px,11.5vw,48px) !important; padding-right: 86px}
   .home .timeline-entry {grid-template-columns: minmax(0,1fr); padding: 0 0 33px 27px; gap: 9px}
   .home .timeline-entry:last-child {padding-bottom: 0}
   .home .timeline-entry .year {padding: 0; line-height: 16px !important}
