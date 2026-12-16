@@ -29,6 +29,7 @@
   "buildCommand": "npm run build:discovery && npm run check:discovery && node scripts/check-resume.mjs && node scripts/build-public.mjs && node scripts/check-camera-roll.mjs",
   "trailingSlash": false,
   "redirects": [
+    { "source": "/", "has": [{ "type": "host", "value": "www.davidgabeau.com" }], "destination": "https://davidgabeau.com/", "permanent": true },
     { "source": "/primitives/index.html", "destination": "/primitives", "permanent": true },
     { "source": "/zumi/voice/index.html", "destination": "/zumi/voice", "permanent": true },
     { "source": "/zumi/video-costs", "destination": "/zumi/continuity", "permanent": true },
@@ -74,6 +75,20 @@
     }
   ],
   "headers": [
+    {"source": "/primitives.md","headers": [{"key": "Content-Type","value": "text/markdown; charset=utf-8"},{"key": "X-Robots-Tag","value": "noindex"},{"key": "Link","value": "<https://davidgabeau.com/primitives>; rel=\"canonical\""}]},
+    {"source": "/zumi.md","headers": [{"key": "Content-Type","value": "text/markdown; charset=utf-8"},{"key": "X-Robots-Tag","value": "noindex"},{"key": "Link","value": "<https://davidgabeau.com/zumi>; rel=\"canonical\""}]},
+    {"source": "/zumi/voice.md","headers": [{"key": "Content-Type","value": "text/markdown; charset=utf-8"},{"key": "X-Robots-Tag","value": "noindex"},{"key": "Link","value": "<https://davidgabeau.com/zumi/voice>; rel=\"canonical\""}]},
+    {"source": "/zumi/memory.md","headers": [{"key": "Content-Type","value": "text/markdown; charset=utf-8"},{"key": "X-Robots-Tag","value": "noindex"},{"key": "Link","value": "<https://davidgabeau.com/zumi/memory>; rel=\"canonical\""}]},
+    {"source": "/zumi/continuity.md","headers": [{"key": "Content-Type","value": "text/markdown; charset=utf-8"},{"key": "X-Robots-Tag","value": "noindex"},{"key": "Link","value": "<https://davidgabeau.com/zumi/continuity>; rel=\"canonical\""}]},
+    {"source": "/README.md","headers": [{"key": "X-Robots-Tag","value": "noindex"}]},
+    {"source": "/writing/README.md","headers": [{"key": "X-Robots-Tag","value": "noindex"}]},
+    {"source": "/writing/:slug/images/SOURCES.md","headers": [{"key": "X-Robots-Tag","value": "noindex"}]},
+    {"source": "/resumes/manifest.json","headers": [{"key": "X-Robots-Tag","value": "noindex"}]},
+    {"source": "/llms.txt","headers": [{"key": "X-Robots-Tag","value": "noindex"}]},
+    {"source": "/api/sitemap","headers": [{"key": "X-Robots-Tag","value": "noindex"}]},
+    {"source": "/fonts/:path*","headers": [{"key": "Cache-Control","value": "public, max-age=2592000, stale-while-revalidate=86400"}]},
+    {"source": "/primitives/media/:font.woff2","headers": [{"key": "Cache-Control","value": "public, max-age=2592000, stale-while-revalidate=86400"}]},
+    {"source": "/zumi/media/:font.woff","headers": [{"key": "Cache-Control","value": "public, max-age=2592000, stale-while-revalidate=86400"}]},
     {
       "source": "/feed.xml",
       "headers": [
@@ -108,6 +123,7 @@
     {
       "source": "/writing/:slug.md",
       "headers": [
+        { "key": "Link", "value": "<https://davidgabeau.com/writing/:slug>; rel=\"canonical\"" },
         {
           "key": "Content-Type",
           "value": "text/markdown; charset=utf-8"

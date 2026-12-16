@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" as="image" href="/zumi/media/map.webp" fetchpriority="high">
 <title>Giving Zumi a life of its own | David Gabeau</title>
 <meta name="author" content="David Gabeau">
 <meta name="description" content="David Gabeau on building Zumi, an AI pet for teens. How the team at Tapestry designed voice calls, kept chats private and gave the pets a life together.">
@@ -63,7 +64,7 @@
 <p>We looked at 1.84 million anonymized messages. People asked for dating advice and shared celebrity gossip. But a lot of the gossip they wanted was about Zumi. Who had their pet been hanging out with while they were gone?</p>
 </div>
 <figure class="pair">
-<img src="/writing/zumi-learnings/images/home-screen.jpg" alt="Zumi’s home screen with a large Feed button and four activities" loading="lazy">
+<img fetchpriority="low" src="/writing/zumi-learnings/images/home-screen.jpg" alt="Zumi’s home screen with a large Feed button and four activities" loading="lazy">
 <img src="/zumi/media/closet.webp" alt="The closet where you could dress your Zumi and trade clothes" loading="lazy">
 <figcaption>The home screen and the closet in the original app.</figcaption>
 </figure>
@@ -112,7 +113,7 @@
 <p>I’d put too many choices on the home screen. We cut it down to one thing each morning. Hold the button to send Zumi to school. That unlocked the app and started work on the story you’d see in your feed. More people came back after we made the change.</p></div>
 <figure class="school">
 <div class="school-film">
-<video playsinline muted preload="none" width="960" height="540" poster="/zumi/media/school.jpg" src="/zumi/media/school.mp4" aria-label="Zumi wakes up, brushes its teeth, gets dressed, packs a bag and catches the school bus" controls></video>
+<video loading="lazy" playsinline muted preload="none" width="960" height="540" poster="/zumi/media/school.jpg" src="/zumi/media/school.mp4" aria-label="Zumi wakes up, brushes its teeth, gets dressed, packs a bag and catches the school bus" controls></video>
 <button class="sound" aria-label="Turn on school sounds" hidden><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#speaker-slash"></use></svg><span>Sound off</span></button>
 </div>
 <div class="school-controls" hidden><button class="hold"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#hand-tap"></use></svg><span>Hold to send Zumi to school</span></button><button class="auto"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#play"></use></svg><span>Play instead</span></button></div>
@@ -129,7 +130,7 @@
 <p>My Zumi could run into yours at a café. We could watch them talk, then jump in and speak as our pets. Engagement went up when we added meetups.</p>
 <p>People were happy to watch two pets chat over coffee when we used a less expensive model, MiniMax. They noticed the difference when they were the ones talking to Zumi. We kept MiniMax for meetups and used Claude or Gemini for private chats.</p>
 <a href="https://blog.usetapestry.dev/p/the-zumiverse-is-chattier-than-ever">See how the shared chats worked<svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#arrow-up-right"></use></svg></a></div>
-<figure class="cafe"><video src="/zumi/media/cafe.mp4" width="420" height="866" poster="/zumi/media/cafe.jpg" preload="none" muted playsinline controls aria-label="Original demo moving from the map into a café where Zumis meet"></video>
+<figure class="cafe"><video loading="lazy" src="/zumi/media/cafe.mp4" width="420" height="866" poster="/zumi/media/cafe.jpg" preload="none" muted playsinline controls aria-label="Original demo moving from the map into a café where Zumis meet"></video>
 <figcaption>From the park to the café in Zumi City.</figcaption></figure>
 </section>
 <section class="chapter" id="stories">
@@ -137,9 +138,9 @@
 <h2>Keep an eye on <em>the green one.</em></h2>
 <p>We turned meetups into little movies. If you and I watched the same one, we’d each be looking for a different pet. Watch what happens to the green one when it walks behind my pink wizard at the Candy Bank.</p></div>
 <figure class="reel">
-<div class="frames"><div><video preload="none" muted playsinline src="/zumi/media/pet.mp4" poster="/zumi/media/pet.jpg" aria-label="A pink Zumi wearing a wizard hat at home" controls></video><span>At home</span></div>
-<div><video preload="none" muted playsinline src="/zumi/media/town.mp4" poster="/zumi/media/town.jpg" aria-label="The same pink character in the park" controls></video><span>In the park</span></div>
-<div><video preload="none" muted playsinline src="/zumi/media/candy.mp4" poster="/zumi/media/candy.jpg" aria-label="In a generated episode the green ghost with horns turns pink as it passes behind the wizard" controls></video><span>At the Candy Bank</span></div></div>
+<div class="frames"><div><video loading="lazy" preload="none" muted playsinline src="/zumi/media/pet.mp4" poster="/zumi/media/pet.jpg" aria-label="A pink Zumi wearing a wizard hat at home" controls></video><span>At home</span></div>
+<div><video loading="lazy" preload="none" muted playsinline src="/zumi/media/town.mp4" poster="/zumi/media/town.jpg" aria-label="The same pink character in the park" controls></video><span>In the park</span></div>
+<div><video loading="lazy" preload="none" muted playsinline src="/zumi/media/candy.mp4" poster="/zumi/media/candy.jpg" aria-label="In a generated episode the green ghost with horns turns pink as it passes behind the wizard" controls></video><span>At the Candy Bank</span></div></div>
 <div class="playbar" hidden><button class="play"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#play"></use></svg><span>Play sequence</span></button><progress value="0" max="1" aria-label="Sequence progress"></progress><button class="end"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#skip-forward"></use></svg>See last frame</button></div>
 <figcaption>In the last clip, my Zumi still has its wizard hat. Its green friend has turned pink.</figcaption>
 </figure>

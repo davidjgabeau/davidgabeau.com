@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { essaySource } from './discovery-html.mjs';
 import TurndownService from 'turndown';
 const origin='https://davidgabeau.com';
 const td=new TurndownService({headingStyle:'atx',bulletListMarker:'-'});
@@ -37,7 +38,7 @@ for(const slug of await fs.readdir('writing')){
  assert(Date.parse(a.datePublished)<=Date.parse(a.dateModified));
  assert(sitemap.includes('<loc>'+url+'</loc>'));assert(feed.includes('<id>'+url+'</id>'));
  assert(index.includes(`href="/writing/${slug}"`));assert(guide.includes(url));
- const body=s.match(/<div class="article-body">([\s\S]*?)\n\s*<\/div>/)[1];
+ const body=essaySource(s);
  const expected=td.turndown(body.replace(/(href|src)="(\/[^\"]*)"/g,(_,attr,value)=>`${attr}="${origin}${value}"`));
  const md=await read(`writing/${slug}.md`);
  assert(md.includes('Canonical URL: '+url));assert(md.endsWith(expected+'\n'));

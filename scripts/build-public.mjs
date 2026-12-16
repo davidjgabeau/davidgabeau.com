@@ -1,6 +1,7 @@
 // Only this directory is served statically. Camera originals stay in a function bundle.
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { publishDiscovery } from './publish-discovery.mjs';
 const root = process.cwd(), output = path.join(root, 'public-site');
 await fs.rm(output, { recursive: true, force: true });
 await fs.mkdir(output, { recursive: true });
@@ -10,3 +11,4 @@ for (const item of await fs.readdir(root, { withFileTypes: true })) {
   await fs.cp(path.join(root, item.name), path.join(output, item.name), { recursive: true });
 }
 console.log('Prepared public site; camera roll originals are excluded from static hosting.');
+await publishDiscovery(output);

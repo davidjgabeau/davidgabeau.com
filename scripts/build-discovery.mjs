@@ -4,12 +4,19 @@ import fs from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import TurndownService from 'turndown';
 import { resumeMetadata } from '../lib/resume-page.js';
-const origin='https://davidgabeau.com';
+import { origin, essaySource, mediaFor } from './discovery-html.mjs';
 const personId=origin+'/#person';
 const siteId=origin+'/#website';
 const td=new TurndownService({headingStyle:'atx',bulletListMarker:'-'});
 const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+// Deployments may have no Git history or only a shallow checkout. Retain the
+// committed dates in that case instead of silently reverting to publication dates.
+const prior = await fs.readFile('sitemap.xml','utf8').catch(()=> '');
+const saved = new Map([...prior.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)].map(m=>[m[1],m[2]]));
+let fullHistory=false;
+try { fullHistory=execFileSync('git',['rev-parse','--is-shallow-repository'],{encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim()==='false'; } catch {}
 function modified(file){
+ if (!fullHistory) return null;
  // Real Git timestamps; never advance a date merely because the feed was fetched.
  try{return execFileSync('git',['log','-1','--format=%cI','--',file],{encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim()||null;}catch{return null;}
 }
@@ -22,10 +29,10 @@ for(const slug of await fs.readdir('writing')){
  const article=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
  if(article['@type']!=='BlogPosting')continue;
  const url=origin+'/writing/'+slug;
- const body=html.match(/<div class="article-body">([\s\S]*?)\n\s*<\/div>/)[1];
+ const body=essaySource(html);
  const bodyAbsolute=body.replace(/(href|src)="(\/[^\"]*)"/g,(_,attr,value)=>`${attr}="${origin}${value}"`);
  const markdown=td.turndown(bodyAbsolute);
- const mod=modified(file)||article.dateModified;
+ const mod=modified(file)||saved.get(url)||article.dateModified;
  const wordCount=markdown.replace(/\[[^\]]*\]\([^)]*\)/g,m=>m.slice(1,m.indexOf(']'))).split(/\s+/).filter(Boolean).length;
  posts.push({slug,file,url,title:article.headline,description:article.description,published:article.datePublished,modified:mod,wordCount,markdown});
  const text=`# ${article.headline}\n\nBy David Gabeau\n\nPublished: ${article.datePublished}\nCanonical URL: ${url}\nAuthor: ${origin}/\n\n${markdown}\n`;
@@ -61,11 +68,31 @@ await fs.writeFile('feed.xml',`<?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom"><id>${origin}/</id><title>David Gabeau | Essays</title><subtitle>${escape(indexDescription)}</subtitle><link href="${origin}/feed.xml" rel="self" type="application/atom+xml"/><link href="${origin}/writing"/><updated>${atomDate(feedUpdated)}</updated><author><name>David Gabeau</name><uri>${origin}/</uri></author>
 ${posts.map(p=>`<entry><id>${p.url}</id><title>${escape(p.title)}</title><link href="${p.url}"/><published>${atomDate(p.published)}</published><updated>${atomDate(p.modified)}</updated><summary>${escape(p.description)}</summary></entry>`).join('\n')}</feed>\n`);
 const profile=JSON.parse(homepage.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'].find(node=>node['@type']==='ProfilePage');
-const homeModified=modified('index.html')||profile.dateModified;
-const resumeModified=['lib/resume-data.json','lib/resume-page.js','resume.css','resumes/manifest.json'].map(modified).filter(Boolean).sort().at(-1)||resumeMetadata.modified;
-const filmModified=modified('ai-atlas-nyc/index.html')||'2026-12-15';
-const urls=[{url:origin+'/',modified:homeModified},{url:origin+'/primitives',modified:modified('primitives/index.html')||'2026-12-15'},{url:origin+'/zumi',modified:modified('zumi/index.html')||'2026-12-15'},...['voice','memory','continuity'].map(slug=>({url:origin+'/zumi/'+slug,modified:modified('zumi/'+slug+'/index.html')||'2026-12-15'})),{url:origin+'/ai-atlas-nyc',modified:filmModified},{url:resumeMetadata.url,modified:resumeModified},{url:origin+'/writing',modified:latest},...posts];
-const sitemap=`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(p=>`  <url><loc>${escape(p.url)}</loc>${p.modified?`<lastmod>${escape(p.modified)}</lastmod>`:''}</url>`).join('\n')}\n</urlset>\n`;
+const homeModified=modified('index.html')||saved.get(origin+'/')||profile.dateModified;
+const resumeModified=['lib/resume-data.json','resumes/manifest.json'].map(modified).filter(Boolean).sort().at(-1)||saved.get(resumeMetadata.url)||resumeMetadata.modified;
+const filmModified=modified('ai-atlas-nyc/index.html')||saved.get(origin+'/ai-atlas-nyc')||'2026-12-15';
+const urls=[{url:origin+'/',modified:homeModified},{url:origin+'/primitives',modified:modified('primitives/index.html')||saved.get(origin+'/primitives')||'2026-12-15'},{url:origin+'/zumi',modified:modified('zumi/index.html')||saved.get(origin+'/zumi')||'2026-12-15'},...['voice','memory','continuity'].map(slug=>({url:origin+'/zumi/'+slug,modified:modified('zumi/'+slug+'/index.html')||saved.get(origin+'/zumi/'+slug)||'2026-12-15'})),{url:origin+'/ai-atlas-nyc',modified:filmModified},{url:resumeMetadata.url,modified:resumeModified},{url:origin+'/writing',modified:latest},...posts];
+const entries = [];
+for (const {url,modified} of urls) {
+ const tags = [`<loc>${escape(url)}</loc>`,`<lastmod>${escape(modified)}</lastmod>`];
+ if (url !== resumeMetadata.url) {
+   const route = new URL(url).pathname.slice(1);
+   const html = route ? await fs.readFile(route+'/index.html','utf8') : homepage;
+   const {images,video} = mediaFor(html,url);
+   for (const src of images) tags.push(`<image:image><image:loc>${escape(src)}</image:loc></image:image>`);
+   if (video) {
+     const fields = {thumbnail_loc:video.thumbnailUrl,title:video.name,description:video.description,content_loc:video.contentUrl};
+     tags.push('<video:video>'+Object.entries(fields).map(([k,v])=>`<video:${k}>${escape(v)}</video:${k}>`).join('')+'</video:video>');
+   }
+ }
+ entries.push('  <url>'+tags.join('\n    ')+'</url>');
+}
+const sitemap=`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+${entries.join('\n')}
+</urlset>\n`;
 await fs.writeFile('sitemap.xml',sitemap);
 // Preserve the legacy API route, serving the exact same generated sitemap.
 await fs.writeFile('api/sitemap.js',`// Generated by scripts/build-discovery.mjs; dates derive from Git history.\nexport const config = { runtime: 'edge' };\nconst sitemap = ${JSON.stringify(sitemap)};\nexport default function handler() { return new Response(sitemap, { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=60' } }); }\n`);

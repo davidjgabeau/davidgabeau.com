@@ -181,6 +181,8 @@ function setupFilm(cinema) {
   dialog.querySelector('span').textContent = cinema.dataset.film;
   const [expand, close] = dialog.querySelectorAll('button');
   const poster = new Image();
+  poster.loading = 'lazy';
+  poster.decoding = 'async';
   poster.src = video.poster;
   poster.alt = '';
   video.replaceWith(poster);
