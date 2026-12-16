@@ -150,8 +150,12 @@ summary {cursor:pointer;font-weight:700;color:var(--ink)}
 details p {margin-top:14px}
 .endnote {padding-bottom:65px}
 .vista img {width:100%;aspect-ratio:2.65;object-fit:cover;object-position:50% 48%}
-footer {align-items:start;gap:50px 10%;padding:55px 0 30px}
-footer p {margin-top:12px;max-width:410px!important}
+footer {align-items:start;gap:32px 8%;padding:55px 0 30px;scroll-margin-top:62px}
+footer h2,footer p {grid-column:1/-1}
+footer .links h3 {color:var(--accent);font-size:18px;padding-bottom:12px;border-bottom:1px solid var(--ink)}
+footer .links a {font-size:17px;line-height:1.25;padding:14px 0;text-wrap:pretty}
+footer .links small {display:block;font-size:14px;font-weight:400;color:var(--quiet);margin-top:4px}
+footer .links .ph {color:var(--accent);flex:none}
 .links {display:grid;gap:9px;color:var(--ink)}
 .sign {grid-column:1/-1;border-top:1px solid var(--rule);padding:28px 0;font-size:14px}
 @media(max-width:900px){

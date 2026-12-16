@@ -112,6 +112,12 @@ body:has(dialog[open]){overflow:hidden}
 .totals strong{display:block;font-size:clamp(58px,6.3vw,92px);line-height:1.08;letter-spacing:-.065em;margin:20px 0 0}
 .totals span{color:#50504b}
 footer{min-height:110px;gap:18px}
+.reading{display:grid;grid-template-columns:1fr 1fr;gap:36px clamp(44px,8vw,130px);margin-top:40px}
+.reading h3{letter-spacing:0;font:600 16px/1.35 Graphik,sans-serif;color:var(--blue);border-bottom:1px solid var(--ink);padding-bottom:14px}
+.reading a{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 0;line-height:1.24;text-decoration:none;border-bottom:1px solid var(--line);text-wrap:pretty}
+.reading small{margin-top:5px}
+.reading svg{color:var(--blue)}
+@media(max-width:780px){.reading{grid-template-columns:1fr;margin-top:30px}}
 @media(hover:hover) and (pointer:fine){a:hover,summary:hover,#copy:hover{color:var(--blue);text-decoration:underline}.pill:hover{background:var(--blue)}.wall a:hover div{background:#dcded9}.browse button:hover,#close:hover{color:#cfcebf}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.wall div,.pill{transition:background-color 160ms var(--ease-out)}.pill:active{transform:scale(.98)}}
 @media(max-width:1020px){.wrap{width:91%}.hero{grid-template-columns:1fr 1fr;gap:4%}h1{font-size:clamp(54px,7vw,74px)}.card,#collection,#tray{width:87%}.cardfoot{padding:14px}.row{gap:5vw}.sounds{gap:8px}.wall{grid-template-columns:repeat(4,1fr)}}
