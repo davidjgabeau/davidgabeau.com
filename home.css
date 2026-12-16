@@ -107,6 +107,7 @@
 }
 .home .timeline-entry p a,.home .meta:not(.meta-links) a {color: var(--ink); text-decoration: underline; text-decoration-color: #c0bbb0; border: 0}
 .home .timeline-entry a:hover,.home #projects a:hover {color: var(--pencil); text-decoration-color: currentColor}
+.field-notes {display: flex; flex-wrap: wrap; column-gap: 24px}
 .field-note {display: inline-flex; gap: 7px; align-items: baseline; margin-top: 12px; color: #8f412d; font-size: 14px; line-height: 1.45; font-weight: 400}
 .field-note svg {width: 17px; height: 17px; flex-shrink: 0; align-self: flex-start; margin-top: 1px; stroke-width: 1.35}
 .field-note:hover {text-decoration: none}
