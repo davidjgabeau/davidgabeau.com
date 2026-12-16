@@ -1,5 +1,6 @@
 {
   "rewrites": [
+    { "source": "/sse", "destination": "/sse/index.html" },
     { "source": "/primitives", "destination": "/primitives/index.html" },
     { "source": "/zumi/voice", "destination": "/zumi/voice/index.html" },
     { "source": "/zumi/memory", "destination": "/zumi/memory/index.html" },
@@ -30,6 +31,7 @@
   "trailingSlash": false,
   "redirects": [
     { "source": "/", "has": [{ "type": "host", "value": "www.davidgabeau.com" }], "destination": "https://davidgabeau.com/", "permanent": true },
+    { "source": "/sse/index.html", "destination": "/sse", "permanent": true },
     { "source": "/primitives/index.html", "destination": "/primitives", "permanent": true },
     { "source": "/zumi/voice/index.html", "destination": "/zumi/voice", "permanent": true },
     { "source": "/zumi/video-costs", "destination": "/zumi/continuity", "permanent": true },
@@ -75,6 +77,7 @@
     }
   ],
   "headers": [
+    {"source": "/sse.md","headers": [{"key": "Content-Type","value": "text/markdown; charset=utf-8"},{"key": "X-Robots-Tag","value": "noindex"},{"key": "Link","value": "<https://davidgabeau.com/sse>; rel=\"canonical\""}]},
     {"source": "/primitives.md","headers": [{"key": "Content-Type","value": "text/markdown; charset=utf-8"},{"key": "X-Robots-Tag","value": "noindex"},{"key": "Link","value": "<https://davidgabeau.com/primitives>; rel=\"canonical\""}]},
     {"source": "/zumi.md","headers": [{"key": "Content-Type","value": "text/markdown; charset=utf-8"},{"key": "X-Robots-Tag","value": "noindex"},{"key": "Link","value": "<https://davidgabeau.com/zumi>; rel=\"canonical\""}]},
     {"source": "/zumi/voice.md","headers": [{"key": "Content-Type","value": "text/markdown; charset=utf-8"},{"key": "X-Robots-Tag","value": "noindex"},{"key": "Link","value": "<https://davidgabeau.com/zumi/voice>; rel=\"canonical\""}]},

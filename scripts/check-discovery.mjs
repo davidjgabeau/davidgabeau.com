@@ -51,7 +51,7 @@ for(const slug of await fs.readdir('writing')){
  }
  count++;
 }
-assert(count>=5);assert.equal((sitemap.match(/<url>/g)||[]).length,count+9);
+assert(count>=5);assert.equal((sitemap.match(/<url>/g)||[]).length,count+10);
 // Cover visible text, share metadata, escaped characters and interactive labels.
 const emDash = /\u2014|&(?:mdash|#0*8212|#x0*2014);?|\\u(?:2014|\{2014\})/i;
 for(const file of ['primitives/index.html','primitives/study.js','primitives/study.css','zumi/index.html','zumi/voice/index.html','zumi/memory/index.html','zumi/continuity/index.html',
@@ -63,13 +63,15 @@ for(const file of ['index.html','zumi/index.html','zumi/memory/index.html','zumi
  const value=await read(file);
  assert(!value.includes('/zumi/video-costs') && !/generation costs by|lower generation costs|90% lower AI/i.test(value), 'Retired public cost demo in '+file);
 }
-const primitives=await read('primitives/index.html');
-assert.equal(canonical(primitives),origin+'/primitives');
-assert.equal(jsonld(primitives)[0].author['@id'],origin+'/#person');
-assert(home.includes('href="/primitives"') && sitemap.includes('<loc>'+canonical(primitives)+'</loc>') && guide.includes(canonical(primitives)));
-await fs.access('.'+new URL(meta(primitives,'og:image')).pathname);
-for(const [,asset] of primitives.matchAll(/(?:src|poster|href)="(\/[^"#?]+)"/g)){
- if(path.extname(asset)) await fs.access('.'+asset);
+for (const slug of ['primitives','sse']) {
+ const page=await read(slug+'/index.html');
+ assert.equal(canonical(page),origin+'/'+slug);
+ assert.equal(jsonld(page)[0].author['@id'],origin+'/#person');
+ assert(home.includes('href="/'+slug+'"') && sitemap.includes('<loc>'+canonical(page)+'</loc>') && guide.includes(canonical(page)));
+ await fs.access('.'+new URL(meta(page,'og:image')).pathname);
+ for(const [,asset] of page.matchAll(/(?:src|poster|href)="(\/[^"#?]+)"/g)){
+  if(path.extname(asset)) await fs.access('.'+asset);
+ }
 }
 assert.match(home, /id="career-title"[^>]*><span[^>]*>Timeline<svg/);
 for (const link of ['https://www.tiktok.com/tag/zumichat','https://www.producthunt.com/products/zumigames','https://blog.usetapestry.dev/p/introducing-zumi-20']) assert(home.includes('href="'+link+'"'));

@@ -62,7 +62,7 @@ export function mediaFor(html, url) {
   const images = new Set();
   for (const img of all(scope,'img')) {
     const src = attr(img,'src');
-    if (!src || !attr(img,'alt') || !/^\/(images\/notebook|primitives\/media|writing\/[^/]+\/images|zumi\/media)\//.test(src)) continue;
+    if (!src || !attr(img,'alt') || !/^\/(images\/notebook|primitives\/media|sse\/media|writing\/[^/]+\/images|zumi\/media)\//.test(src)) continue;
     if (!/\.(webp|jpe?g|png)$/i.test(src) || src.endsWith('/primitives.png') || attr(img,'data-src')) continue;
     images.add(new URL(src,url).href);
   }

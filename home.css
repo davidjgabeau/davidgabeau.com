@@ -194,14 +194,19 @@
   .home .site-header nav a {font-size: 13px !important}
   .home .site-header nav a:last-child {display: none}
   .wordmark {font-size: 19px}
-  .home .intro {display: block; padding: 44px 0 32px}
+  .home .intro {display: block; padding: 40px 0 38px; position:relative; isolation:isolate}
   .hello h1 {font-size: clamp(58px,13.7vw,76px) !important}
   .hello .intro-copy {font-size: 18px; line-height: 1.48; margin-top: 18px}
   .hello .intro-location {font-size: 16px; margin-top: 15px}
   .hello .contact-links {margin-top: 12px}
 
-  .city-sketch {width: min(80%,265px); margin: 18px auto 0}
-  .city-sketch figcaption {margin-top: 0; font-size: 16px !important}
+  .city-sketch {
+    position:absolute; z-index:-1; pointer-events:none; margin:0;
+    width:min(78%,340px); right:calc(-1 * var(--edge)); bottom:0;
+    opacity:.2; mix-blend-mode:multiply; background:none;
+    mask-image:linear-gradient(to top, #000 8%, transparent 85%);
+  }
+  .city-sketch figcaption {display:none}
   .pencil-study {left: auto; right: 0; top: 0; width: 72px}
   .pencil-study figcaption {display: none}
   .study-silver-spring {top: -3px}
@@ -317,7 +322,8 @@ html:has(.film-viewer[open]) {overflow: hidden; overscroll-behavior: none}
  font:400 clamp(24px,3.1vw,31px)/1.12 var(--serif);letter-spacing:-.015em;text-decoration:none;color:var(--ink);
 }
 .primitives-study img {border-radius:4px}
-.zumi-study small {display:block;font:400 10px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.075em;color:var(--muted);margin-bottom:4px}
+.home #career p.wind-down {margin-top:.65em}
+.zumi-study span {text-wrap:balance}
 .zumi-study img {width:76px;height:auto;transform:rotate(-8deg);flex:none}
 .zumi-study i {display:inline-block;font:400 19px/1 var(--sans);color:#2d6557}
 @media(prefers-reduced-motion:no-preference){

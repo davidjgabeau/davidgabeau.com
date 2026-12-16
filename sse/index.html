@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How a memecoin kickstarted Tapestry | David Gabeau</title>
+<meta name="description" content="David Gabeau on building Solana Social Explorer, the community behind $SSE, and how a profile in one app became useful in another.">
+<meta name="author" content="David Gabeau">
+<link rel="canonical" href="https://davidgabeau.com/sse">
+<link rel="icon" href="/images/logo-sse.webp">
+<link rel="preload" as="image" href="/sse/media/coin.webp" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/geist-400-normal.woff2" crossorigin>
+<link rel="stylesheet" href="/sse/study.css">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="David Gabeau">
+<meta property="og:title" content="How a memecoin kickstarted Tapestry">
+<meta property="og:url" content="https://davidgabeau.com/sse">
+<meta property="og:description" content="The story of Solana Social Explorer, the community behind $SSE, and how a profile in one app became useful in another.">
+<meta property="og:image" content="https://davidgabeau.com/sse/media/share.jpg">
+<meta property="og:image:alt" content="A green Solana Social Explorer coin surrounded by a network of pixel characters">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@dgabeau">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"How a memecoin kickstarted Tapestry","datePublished":"2026-12-15","description":"David Gabeau on building Solana Social Explorer, the community behind $SSE, and how a profile in one app became useful in another.","author":{"@type":"Person","name":"David Gabeau","url":"https://davidgabeau.com/","@id":"https://davidgabeau.com/#person"},"image":"https://davidgabeau.com/sse/media/share.jpg","about":{"@type":"SoftwareApplication","name":"Solana Social Explorer","alternateName":"SSE","applicationCategory":"SocialNetworkingApplication","operatingSystem":"Web"}}
+</script>
+<script defer src="/sse/study.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to the story</a>
+<svg width="0" height="0" class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<g id="sprite" shape-rendering="crispEdges">
+<path fill="currentColor" d="M-16-24h8v8H8v-8h8v8H8v8h16V8h-8v8H8V8H-8v8h-8V8h-8V-8h16v-8h-8Z"/>
+<path fill="#0b261e" d="M-12-5h7v7h-7zM5-5h7v7H5z"/>
+</g>
+<g id="bud" shape-rendering="crispEdges"><path fill="currentColor" d="M-12-20h24v7h7v8h6v18h-7v6h-7v-6H4v6h-8v-6h-7v6h-7v-6h-7V-5h6v-8h7Z"/><path fill="#09201a" d="M-11-6h7v10h-7zM5-6h7v10H5z"/></g>
+<g id="bloom" shape-rendering="crispEdges"><path fill="currentColor" d="M-9-24H9v9h10v8h6V8h-8v8H8v8H-8v-8h-9V8h-8V-7h6v-8h10Z"/><path fill="#082119" d="M-14-8h6v7h-6zm17 0h6v7H3zM-9 4h12v5H-9z"/></g>
+</defs></svg>
+<header><div class="wrap rail"><a href="/" rel="author"><svg aria-hidden="true"><use href="/zumi/icons.svg#arrow-left"/></svg>David Gabeau</a>
+<a class="brand" href="#top" aria-label="Solana Social Explorer, back to top"><img src="/images/project-sse.png" width="26" height="26" alt="">SSE</a>
+<button id="copy" hidden><svg aria-hidden="true"><use href="/zumi/icons.svg#copy"/></svg><span aria-live="polite">Copy link</span></button></div><div class="progress"></div></header>
+<main id="main">
+<section class="hero wrap">
+<div class="lead">
+<div class="eyebrow"><img src="/images/logo-tapestry.png" width="21" height="21" alt="">Tapestry <b>/</b> Founder &amp; CEO <b>/</b> 2025</div>
+<h1>How a memecoin kickstarted <em>Tapestry.</em></h1>
+<p>When I pitched Tapestry to developers, I kept getting the same question. “Who else is on it?”</p>
+<p>So we built Solana Social Explorer. Then someone made a coin for it.</p>
+</div>
+<div class="art">
+<svg viewBox="0 0 560 520" aria-hidden="true">
+<g fill="none" stroke="#71ad8d" stroke-width="1.3">
+<ellipse cx="280" cy="260" rx="275" ry="140" transform="rotate(-35 280 260)"/>
+<ellipse cx="280" cy="260" rx="265" ry="146" transform="rotate(27 280 260)" stroke-dasharray="4 6"/>
+<ellipse cx="280" cy="260" rx="246" ry="208" transform="rotate(-60 280 260)" stroke-dasharray="2 5"/>
+</g>
+<g fill="#15bd6a"><circle cx="73" cy="279" r="6"/><circle cx="434" cy="73" r="5"/><circle cx="501" cy="340" r="6"/><circle cx="135" cy="456" r="5"/><circle cx="275" cy="24" r="4"/></g>
+<g transform="translate(105 108) rotate(-12)"><circle r="40" fill="#0a241a"/><use href="#sprite" color="#75fc9e"/></g>
+<g transform="translate(480 156) rotate(13)"><circle r="36" fill="#c9b9ff"/><use href="#bud" color="#fff" transform="scale(.85)"/></g>
+<g transform="translate(425 427) rotate(10)"><circle r="44" fill="#0a241a"/><use href="#bloom" color="#e0f450"/></g>
+<g transform="translate(65 376) rotate(-4)"><circle r="30" fill="#f8ba78"/><use href="#bud" color="#fff" transform="scale(.77)"/></g>
+</svg>
+<img src="/sse/media/coin.webp" width="1040" height="1040" alt="An illustrated Solana Social Explorer coin bearing the green Tapestry symbol" fetchpriority="high">
+</div>
+</section>
+<section class="wrap split" id="cold-start"><div>
+<div class="eyebrow">01 <b>/</b> The cold start</div>
+<h2>Someone had to go first.</h2>
+<p>Imagine opening a new app and finding the people you already follow there. That was the idea behind Tapestry. We built a way for apps to share profiles and connections, so you could bring your friends with you.</p>
+<p><a href="https://blog.usetapestry.dev/p/access-protocol-enhances-social-engagement">Access Protocol</a> was an early believer. They used Tapestry to let readers comment on creators’ posts. But most teams wanted to know how many people we could introduce them to. We had the same question for them.</p>
+<p>I realized we were asking developers to take a bet we could take ourselves.</p>
+</div>
+<figure class="map" data-stage="0">
+<div class="maphead">How the graph grew <span><button id="pause" hidden>Pause</button> <span id="count" aria-hidden="true"></span></span></div>
+<svg viewBox="0 0 480 330" role="img" aria-label="Tapestry connects Access Protocol, Solana Social Explorer, Opinions.fun and Lore through shared profiles.">
+<g fill="none" stroke-width="2">
+<path class="edge" d="M240 178Q165 170 90 68"/>
+<path class="edge s1" d="M240 178V68"/>
+<path class="edge s3" d="M240 178Q316 171 393 68M240 178L377 267"/>
+<path class="edge s2" d="M108 271L181 255L240 178L251 272L181 255M108 271L240 178"/>
+</g>
+<g class="signals" fill="#a3ffab">
+<circle r="5" class="signal" style="offset-path:path('M240 55 V178 Q316 171 393 68')"/>
+<circle r="5" class="signal" style="offset-path:path('M240 55 V178 L377 267');animation-delay:.7s"/>
+</g>
+<g class="app" transform="translate(90 55)"><rect x="-71" y="-20" width="142" height="40" rx="20"/><text y="5">Access Protocol</text></g>
+<g class="app s1" transform="translate(240 55)"><rect x="-48" y="-20" width="96" height="40" rx="20"/><text y="5">SSE</text></g>
+<g class="app s3" transform="translate(393 55)"><rect x="-65" y="-20" width="130" height="40" rx="20"/><text y="5">Opinions.fun</text></g>
+<g class="app s3" transform="translate(377 267)"><rect x="-48" y="-20" width="96" height="40" rx="20"/><text y="5">Lore</text></g>
+<g transform="translate(240 172)"><circle r="48" fill="#daee5e"/><image href="/images/project-tapestry.png" x="-15" y="-27" width="30" height="30"/><text y="22" fill="#102217">Tapestry</text></g>
+<g class="s2">
+<g transform="translate(103 272)"><circle r="26" fill="#14382d"/><use href="#sprite" color="#75fc9e" transform="scale(.7)"/></g>
+<g transform="translate(179 260)"><circle r="26" fill="#c9b9ff"/><use href="#bud" color="#fff" transform="scale(.7)"/></g>
+<g transform="translate(252 281)"><circle r="26" fill="#f8ba78"/><use href="#bloom" color="#fff" transform="scale(.7)"/></g>
+</g>
+</svg>
+<figcaption aria-live="polite">
+<p>Access was on Tapestry. Most teams were waiting for more people to join.</p>
+<p>We built Solana Social Explorer on Tapestry. You could give your wallet a name and follow a friend.</p>
+<p>A community member launched $SSE. People came to see the coin, claimed profiles and followed each other.</p>
+<p>Now the same profile could show up on a debate in Opinions.fun or when you joined a group on Lore.</p>
+</figcaption>
+<div class="steps" hidden><button aria-pressed="true">Graph</button><button aria-pressed="false">App</button><button aria-pressed="false">Coin</button><button aria-pressed="false">Teams</button></div>
+</figure></section>
+<section class="wrap split reverse" id="explorer"><div>
+<div class="eyebrow">02 <b>/</b> January 2025</div>
+<h2>Who’s behind that wallet?</h2>
+<p>A block explorer is a search engine for a blockchain. On Solana, you could look up a trade and see exactly when it happened, how much changed hands and a long string of letters and numbers.</p>
+<p>I wanted to know if it was someone I knew.</p>
+<p>We called our app <strong>Solana Social Explorer</strong>, or SSE. You could give your wallet a name and a photo. You could even follow a wallet before its owner signed up. The next time they made a trade, it showed up in your feed.</p>
+<a class="out" href="https://x.com/usetapestry/status/1877808922721157539">Our January beta update ↗</a>
+</div>
+<figure><video controls playsinline muted preload="none" width="1440" height="810" poster="/sse/media/following.webp" src="/sse/media/following.mp4" aria-label="Silent demo of following a wallet and finding it on your SSE profile"></video><figcaption>Following someone on SSE. From our original product demo.</figcaption></figure>
+</section>
+<section class="launch" id="launch"><div class="wrap split"><div>
+<div class="eyebrow">03 <b>/</b> February 2025</div>
+<h2>Then we got a ticker.</h2>
+<p>A member of our beta group launched a memecoin on Pump.fun and named it after our app. The ticker was $SSE. Suddenly, people all over Solana were looking up the same token in the app it was named after.</p>
+<p><a href="https://www.bitget.com/news/detail/12560604550056">BlockBeats reported</a> that $SSE passed a $50 million market cap in four hours. Our <a href="https://x.com/usetapestry/status/1887171055950655737">launch thread</a> drew more than 250 replies. At one point someone asked us to tweet again, so we wrote a three-line poem that spelled out SSE.</p>
+<p>We adopted the coin and built it into the explorer. You could pay your trading fees with it and get half off. And we invited everyone to <a href="https://x.com/usetapestry/status/1887231104794386803">talk to us live</a> about what we should build next.</p>
+</div>
+<figure class="post"><div class="handle"><img src="/images/logo-tapestry.png" width="40" height="40" alt=""><div>Tapestry<small>@usetapestry</small></div></div>
+<blockquote><b>S</b>haping connections that always last,<br><b>S</b>hifting forward, learning from the past,<br><b>E</b>levating ideas, building fast <span>♥ ♥ ♥</span></blockquote>
+<a class="out" href="https://x.com/usetapestry/status/1887029148662538411">Read the exchange on X ↗</a>
+</figure></div></section>
+<section class="wrap split" id="community"><div>
+<div class="eyebrow">04 <b>/</b> Building in public</div>
+<h2>Four requests.<br>One day.</h2>
+<p>My favorite part of that week was watching a stranger write a better product spec than I could have.</p>
+<p>On February 5, <a href="https://x.com/ZachZwei/status/1887344456028045799">@ZachZwei posted</a> two screenshots. He’d looked up the same token in two different explorers. He liked that he could trade right from ours. Then he gave us a to-do list.</p>
+<p>The next day, Nemo, who worked on product with me, quoted his post with <a href="https://x.com/nemoblackburn/status/1887655713444667836">the release notes</a>.</p>
+<p>By March, people wanted to make their own dashboards, posts and graphics. Our designers put <a href="https://x.com/usetapestry/status/1905679736648429582">the brand book</a> on Figma so anyone could use it.</p>
+</div>
+<div class="log" role="table" aria-label="Community requests and releases"><div class="row" role="row"><strong role="columnheader">Feb 5 · Requested</strong><strong role="columnheader">Feb 6 · Shipped</strong></div>
+<div class="row" role="row"><span role="cell">Who owns this token?</span><span role="cell">Holders tab</span></div>
+<div class="row" role="row"><span role="cell">Can I watch trades?</span><span role="cell">Live trade feed</span></div>
+<div class="row" role="row"><span role="cell">More than five trades?</span><span role="cell">Longer history</span></div>
+<div class="row" role="row"><span role="cell">Can it refresh itself?</span><span role="cell">Every second</span></div>
+</div></section>
+<section class="wrap split reverse" id="teams"><div>
+<div class="eyebrow">05 <b>/</b> Across apps</div>
+<h2>Our pitch became a demo.</h2>
+<p>We’d been talking to the team at Opinions.fun before the coin launched. Now we could introduce them to a whole community. We hosted conversations with founders, showed off their apps and helped Opinions.fun and Lore launch their integrations sooner.</p>
+<p>On <a href="https://blog.usetapestry.dev/p/tapestryxopinions-announcement">Opinions.fun</a>, you could take a side in a debate. You could see which of the people you followed on SSE agreed with you. Even a profile from Access could show up there.</p>
+<p>With Chances, we explored a version of the same idea for events. Imagine opening an invitation and seeing which of your friends were going.</p>
+</div>
+<figure><video controls playsinline muted preload="none" width="1280" height="720" poster="/sse/media/opinions.webp" src="/sse/media/opinions.mp4" aria-label="Silent demo of Tapestry profiles alongside opinions and votes on Opinions.fun"></video><figcaption>Our announcement film for Opinions.fun. The same people, in a different app.</figcaption></figure>
+</section>
+<section class="wrap split outcome" id="lore">
+<div><div class="eyebrow">06 <b>/</b> The payoff</div>
+<h2>You already had a profile.</h2>
+<p>If you joined an investment group on Lore with the wallet you used on SSE, your name, photo and bio could be there the first time you signed in.</p>
+<p>By August, <a href="https://blog.usetapestry.dev/p/tapestry-lore-investor-onboarding">we’d filled in more than 2,750 profiles on Lore</a>. About nine in ten new users got a head start from an existing profile somewhere on Tapestry.</p></div>
+<div class="stat"><div class="faces" aria-hidden="true"></div><strong>~90%</strong><p>of new Lore users had their profiles filled in automatically by Tapestry.</p></div>
+</section>
+<section class="wrap reflection" id="lesson"><div class="eyebrow">07 <b>/</b> Looking back</div>
+<h2>Who goes first?</h2>
+<p>I used to answer that question with a list of teams we were talking to. It took building SSE for me to realize the answer could be us.</p>
+<p>The coin brought us a community in a matter of hours. Over the next few months I learned how easy it was to mistake interest in the price of $SSE for interest in using SSE. I wish I’d asked a simpler question sooner. On a day when the price didn’t move, what would you open the explorer to do?</p>
+<p>For me, the best answer came from a different app. Someone could spend an afternoon following people on SSE, open Opinions.fun weeks later and find a friend on the other side of an argument.</p>
+<p>That was the whole reason we started Tapestry.</p></section>
+<section class="wrap archive" id="links"><h2>More on SSE</h2><div class="sources">
+<div><h3>From the team</h3><ul>
+<li><a href="https://blog.usetapestry.dev/p/solana-explorer">Why we built a Solana explorer</a></li>
+<li><a href="https://x.com/usetapestry/status/1887171055950655737">The launch thread on X</a></li>
+<li><a href="https://blog.usetapestry.dev/p/tokenized-community-design">Designing with the community</a></li>
+<li><a href="https://blog.usetapestry.dev/p/lessons-from-sse">What we learned from $SSE</a></li>
+<li><a href="https://github.com/Primitives-xyz/explorer">The open-source explorer on GitHub</a></li></ul></div>
+<div><h3>Coverage and partners</h3><ul>
+<li><a href="https://www.bitget.com/news/detail/12560604550056">BlockBeats on the first four hours</a></li>
+<li><a href="https://memecoindaily.io/what-is-solana-social-explorer-sse-and-why-is-this-meme-coin-going-up-so-much-today/">Memecoin Daily on launch day</a></li>
+<li><a href="https://coinmarketcap.com/currencies/solana-social-explorer/">CoinMarketCap price history</a></li>
+<li><a href="https://x.com/usetapestry/status/1902098130763764145">Our conversation with Lore</a></li>
+<li><a href="https://blog.usetapestry.dev/p/opinionsfun-x-tapestry-onchain-markets">How Opinions.fun used Tapestry</a></li></ul></div>
+</div></section>
+</main>
+<footer class="wrap"><a href="/">← David Gabeau</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

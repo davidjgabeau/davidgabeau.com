@@ -14,7 +14,7 @@ const json = node => JSON.stringify(node).replaceAll('<','\\u003c');
 const schema = node => '<script type="application/ld+json">'+json({'@context':'https://schema.org',...node})+'</script>';
 const read = file => fs.readFile(file,'utf8');
 const urlFor = route => origin+route;
-const studies = ['/zumi','/primitives'];
+const studies = ['/zumi','/primitives','/sse'];
 const demos = ['/zumi/voice','/zumi/memory','/zumi/continuity'];
 
 function breadcrumbs(url,name) {
@@ -179,5 +179,5 @@ export async function publishDiscovery(output) {
     guides.push(`- [${schemas[0].headline||schemas[0].name}](${url}.md) ([original](${url}))`);
   }
   for(const file of ['/llms.txt','/llms-full.txt'])await fs.appendFile(output+file,'\n## Case studies and demos in Markdown\n\n'+guides.join('\n')+'\n');
-  console.log('Validated '+pages.size+' canonical pages, authors, internal links, fragments, social images and five project reading copies.');
+  console.log('Validated '+pages.size+' canonical pages, authors, internal links, fragments, social images and '+guides.length+' project reading copies.');
 }
