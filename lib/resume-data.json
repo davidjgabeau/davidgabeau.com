@@ -377,9 +377,10 @@
         },
         {
           "id": "portfolio-products",
-          "text": "Built and led the Tapestry team behind Solana Social Explorer, which recorded $50M in trading volume in its first two months, and Primitives, where artists and collectors minted 500K NFTs. SSE coverage: Memecoin Daily; token profile: CoinMarketCap.",
+          "text": "Led the team behind Solana Social Explorer and Primitives. The explorer handled around $10M in trading volume in its first two months. Its community token reached a $50M market cap. Artists and collectors minted 500K NFTs on Primitives. SSE coverage from Memecoin Daily and price history on CoinMarketCap.",
           "emphasis": [
-            "$50M in trading volume",
+            "around $10M in trading volume",
+            "$50M market cap",
             "first two months",
             "500K NFTs"
           ],
