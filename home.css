@@ -121,7 +121,7 @@
 .company-intro {padding: 0 0 27px}
 .company-intro h3 {margin: -5px 0 10px; font: 400 40px/1.15 var(--serif) !important; letter-spacing: -.015em !important}
 .company-intro h3 a {display: inline-flex; align-items: center; gap: 12px; font: inherit}
-.company-intro h3 img {border-radius: 8px}
+.company-intro h3 img {object-fit: contain; padding: 2px}
 .company-intro h3 span {align-self: flex-start; margin: 6px 0 0 -6px; font: 400 18px var(--sans); color: var(--pencil)}
 .company-intro p {color: var(--secondary); font-size: 18px; line-height: 1.5}
 .company-intro .meta-links {display: block}
@@ -210,7 +210,7 @@
   .study-venice {top: 5px; width: 115px}
   .study-exeter {top: 4px; width: 83px}
   .company-intro h3 {font-size: 34px !important}
-  .company-intro h3 img {width: 29px; height: 29px; border-radius: 6px}
+  .company-intro h3 img {width: 29px; height: 29px}
   .company-intro p {font-size: 17px}
   .home #projects .products .bullet-list li > a {font-size: 21px}
   .project-with-film {display: block}
@@ -303,13 +303,8 @@ html:has(.film-viewer[open]) {overflow: hidden; overscroll-behavior: none}
   display: inline-flex; gap: .44em; align-items: center; max-width: 100%;
   vertical-align: top; line-height: 1.32; margin-bottom: 8px;
 }
-.project-mark {
-  flex: none; border-radius: 23%; object-fit: contain; background: white;
-  outline: 1px solid #221e1710; outline-offset: -1px;
-}
-.mark-primitives, .mark-ai-atlas {padding: 3px}
-.mark-sse {background: #000; padding: 2px}
-.mark-bramble {background: #fdfaf3}
+.project-mark {flex: none; object-fit: contain}
+.mark-primitives, .mark-sse {padding: 2px}
 @media (max-width: 700px) {
   .products .project-mark {width: 23px; height: 23px}
   .side-projects .project-mark {width: 21px; height: 21px}
