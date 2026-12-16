@@ -25,7 +25,7 @@ This guide summarizes the public website. Canonical HTML pages are the primary s
 - [Zumi voice comparison](https://davidgabeau.com/zumi/voice): Hear the difference 400 milliseconds made in an AI voice call.
 - [Zumi memory](https://davidgabeau.com/zumi/memory): Compare semantic search with retrieval filtered by whose memory it is.
 - [Zumi character consistency](https://davidgabeau.com/zumi/continuity): Step through an original generated video to see where a pet changes color.
-- [Primitives](https://davidgabeau.com/primitives): David Gabeau on the team, artists and collectors behind Primitives, from sharing photos with friends to Art Basel Miami Beach. The community minted over 500,000 NFTs.
+- [Primitives](https://davidgabeau.com/primitives): How artists found their first collectors on Primitives, why a $2 sale could feel worse than giving a piece away, and what David learned from over 500,000 free-to-mint NFTs.
 - [SSE](https://coinmarketcap.com/currencies/solana-social-explorer/): Open-source Solana trading platform built by Tapestry, with $50M in trading volume in its first two months.
 
 ## Side projects
