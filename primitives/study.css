@@ -65,6 +65,10 @@ nav a{font-size:18px}nav span{font-family:Px,sans-serif;font-weight:400;color:#6
 section[id]{scroll-margin-top:72px}
 .row,.chapter,.miami{padding-block:var(--sp);border-bottom:1px solid var(--line)}
 .chapter .row{padding:0;border:0}
+#pricing{align-items:start}
+#pricing h2{font-size:clamp(52px,5.9vw,84px);letter-spacing:-.055em;line-height:1}
+#pricing p:first-child{margin-top:0}
+#pricing .takeaway{font-size:clamp(23px,2vw,30px);line-height:1.22;letter-spacing:-.027em;font-weight:700;color:var(--ink);margin-block:28px}
 details p{font-size:17px;margin:6px 0 18px;line-height:1.45}
 .notes{margin-top:24px;border-bottom:1px solid var(--line)}
 .notes details{border-top:1px solid var(--line)}
