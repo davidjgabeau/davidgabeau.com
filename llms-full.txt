@@ -26,7 +26,7 @@ This guide summarizes the public website. Canonical HTML pages are the primary s
 - [Zumi memory](https://davidgabeau.com/zumi/memory): Compare semantic search with retrieval filtered by whose memory it is.
 - [Zumi character consistency](https://davidgabeau.com/zumi/continuity): Step through an original generated video to see where a pet changes color.
 - [Primitives](https://davidgabeau.com/primitives): How artists found their first collectors on Primitives, why a $2 sale could feel worse than giving a piece away, and what David learned from over 500,000 free-to-mint NFTs.
-- [Solana Social Explorer (SSE)](https://davidgabeau.com/sse): How a community memecoin brought people to a Solana block explorer and helped Tapestry attract developers.
+- [Solana Social Explorer (SSE)](https://davidgabeau.com/sse): The $SSE token reached a $50 million market cap in four hours. People traded around $10 million through the explorer in its first two months.
 
 ## Side projects
 

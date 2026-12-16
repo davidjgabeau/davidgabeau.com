@@ -3,10 +3,10 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url><loc>https://davidgabeau.com/</loc>
-    <lastmod>2026-12-15T23:57:38-08:00</lastmod>
+    <lastmod>2026-12-16T09:36:16-08:00</lastmod>
     <image:image><image:loc>https://davidgabeau.com/images/notebook/san-francisco.webp</image:loc></image:image></url>
   <url><loc>https://davidgabeau.com/sse</loc>
-    <lastmod>2026-12-15T23:57:38-08:00</lastmod>
+    <lastmod>2026-12-16T09:36:16-08:00</lastmod>
     <image:image><image:loc>https://davidgabeau.com/sse/media/coin.webp</image:loc></image:image></url>
   <url><loc>https://davidgabeau.com/primitives</loc>
     <lastmod>2026-12-15T19:10:54-08:00</lastmod>
@@ -54,7 +54,7 @@
     <lastmod>2026-12-15T12:42:11-08:00</lastmod>
     <video:video><video:thumbnail_loc>https://davidgabeau.com/films/ai-atlas-nyc.webp</video:thumbnail_loc><video:title>AI Atlas NYC | Who’s building AI in Williamsburg?</video:title><video:description>David Gabeau demonstrates how to find AI companies in Williamsburg, narrow the list by sector and request an introduction to a founder.</video:description><video:content_loc>https://davidgabeau.com/films/ai-atlas-nyc.mp4</video:content_loc></video:video></url>
   <url><loc>https://davidgabeau.com/resume</loc>
-    <lastmod>2026-12-15T14:25:18-08:00</lastmod></url>
+    <lastmod>2026-12-16T09:36:16-08:00</lastmod></url>
   <url><loc>https://davidgabeau.com/writing</loc>
     <lastmod>2026-12-15T13:56:19-08:00</lastmod></url>
   <url><loc>https://davidgabeau.com/writing/why-expressive-voice-models-laugh-at-nothing</loc>
