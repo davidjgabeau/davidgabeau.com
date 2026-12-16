@@ -71,7 +71,6 @@
 .home .section-label, .home .subsection-label {display: block; margin: 0; font: 400 11px/1.45 var(--mono) !important; letter-spacing: .095em !important; color: var(--muted) !important; text-transform: uppercase}
 .home .editorial-section > .section-label {padding-top: 10px}
 .home .career-heading {grid-column: 2; font: 400 clamp(29px,2.65vw,37px)/1.18 var(--serif) !important; letter-spacing: -.01em !important; max-width: none; text-wrap: balance}
-.home .career-last-word {font-style: italic}
 .home .career-pointer {color: var(--pencil); width: 46px; height: 51px; top: .55em; left: calc(100% + 4px); opacity: .82}
 .home .timeline {margin: 0; --axis: calc(var(--gutter) - 43px)}
 .home .timeline-entry {
@@ -308,6 +307,7 @@ html:has(.film-viewer[open]) {overflow: hidden; overscroll-behavior: none}
  display:flex;align-items:center;gap:16px;width:fit-content;margin-top:18px;border:0;
  font:400 clamp(24px,3.1vw,31px)/1.12 var(--serif);letter-spacing:-.015em;text-decoration:none;color:var(--ink);
 }
+.primitives-study img {border-radius:4px}
 .zumi-study small {display:block;font:400 10px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.075em;color:var(--muted);margin-bottom:4px}
 .zumi-study img {width:76px;height:auto;transform:rotate(-8deg);flex:none}
 .zumi-study i {display:inline-block;font:400 19px/1 var(--sans);color:#2d6557}
@@ -317,4 +317,4 @@ html:has(.film-viewer[open]) {overflow: hidden; overscroll-behavior: none}
  .zumi-study:hover i {transform:translateX(5px)}
 }
 @media(max-width:480px){.zumi-study img {width:58px}}
-.home #projects .zumi-links {margin-top:12px}
+.home #projects .zumi-study + .meta-links {margin-top:12px}

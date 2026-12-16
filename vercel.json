@@ -1,5 +1,6 @@
 {
   "rewrites": [
+    { "source": "/primitives", "destination": "/primitives/index.html" },
     { "source": "/zumi/voice", "destination": "/zumi/voice/index.html" },
     { "source": "/zumi/memory", "destination": "/zumi/memory/index.html" },
     { "source": "/zumi/continuity", "destination": "/zumi/continuity/index.html" },
@@ -28,6 +29,7 @@
   "buildCommand": "npm run build:discovery && npm run check:discovery && node scripts/check-resume.mjs && node scripts/build-public.mjs && node scripts/check-camera-roll.mjs",
   "trailingSlash": false,
   "redirects": [
+    { "source": "/primitives/index.html", "destination": "/primitives", "permanent": true },
     { "source": "/zumi/voice/index.html", "destination": "/zumi/voice", "permanent": true },
     { "source": "/zumi/video-costs", "destination": "/zumi/continuity", "permanent": true },
     { "source": "/zumi/video-costs/index.html", "destination": "/zumi/continuity", "permanent": true },

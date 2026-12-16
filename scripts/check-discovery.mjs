@@ -50,10 +50,10 @@ for(const slug of await fs.readdir('writing')){
  }
  count++;
 }
-assert(count>=5);assert.equal((sitemap.match(/<url>/g)||[]).length,count+8);
+assert(count>=5);assert.equal((sitemap.match(/<url>/g)||[]).length,count+9);
 // Cover visible text, share metadata, escaped characters and interactive labels.
 const emDash = /\u2014|&(?:mdash|#0*8212|#x0*2014);?|\\u(?:2014|\{2014\})/i;
-for(const file of ['zumi/index.html','zumi/voice/index.html','zumi/memory/index.html','zumi/continuity/index.html',
+for(const file of ['primitives/index.html','primitives/study.js','primitives/study.css','zumi/index.html','zumi/voice/index.html','zumi/memory/index.html','zumi/continuity/index.html',
  'zumi/story.js','zumi/labs.js','zumi/story.css','zumi/labs.css',
  'writing/zumi-learnings/index.html','writing/why-expressive-voice-models-laugh-at-nothing/index.html']){
  assert.doesNotMatch(await read(file),emDash,'Em dash in '+file);
@@ -62,6 +62,16 @@ for(const file of ['index.html','zumi/index.html','zumi/memory/index.html','zumi
  const value=await read(file);
  assert(!value.includes('/zumi/video-costs') && !/generation costs by|lower generation costs|90% lower AI/i.test(value), 'Retired public cost demo in '+file);
 }
+const primitives=await read('primitives/index.html');
+assert.equal(canonical(primitives),origin+'/primitives');
+assert.equal(jsonld(primitives)[0].author['@id'],origin+'/#person');
+assert(home.includes('href="/primitives"') && sitemap.includes('<loc>'+canonical(primitives)+'</loc>') && guide.includes(canonical(primitives)));
+await fs.access('.'+new URL(meta(primitives,'og:image')).pathname);
+for(const [,asset] of primitives.matchAll(/(?:src|poster|href)="(\/[^"#?]+)"/g)){
+ if(path.extname(asset)) await fs.access('.'+asset);
+}
+assert.match(home, /id="career-title"[^>]*><span[^>]*>Timeline<svg/);
+for (const link of ['https://www.tiktok.com/tag/zumichat','https://www.producthunt.com/products/zumigames','https://blog.usetapestry.dev/p/introducing-zumi-20']) assert(home.includes('href="'+link+'"'));
 const study=await read('zumi/index.html');
 assert.equal(canonical(study),origin+'/zumi');
 for(const slug of ['voice','memory','continuity']){
@@ -69,7 +79,7 @@ for(const slug of ['voice','memory','continuity']){
  assert.equal(canonical(demo),origin+route);
  assert.equal(meta(demo,'og:url'),canonical(demo));
  assert.equal(jsonld(demo)[0].author['@id'],person['@id']);
- assert(home.includes('href="'+route+'"') && study.includes('href="'+route+'"'));
+ assert(study.includes('href="'+route+'"'));
  assert(sitemap.includes('<loc>'+canonical(demo)+'</loc>') && guide.includes(canonical(demo)));
  await fs.access('.'+new URL(meta(demo,'og:image')).pathname);
 }
