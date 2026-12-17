@@ -1,0 +1,19 @@
+.article-meta a.watch-essay {
+  display:inline-flex;align-items:center;gap:.32em;vertical-align:middle;
+  color:var(--gold,#9b4028) !important;white-space:nowrap;min-height:24px;
+  font:inherit;letter-spacing:inherit;text-transform:inherit;
+  text-decoration:none;border:0;background:none;
+}
+.watch-essay svg {width:1em;height:1em;flex:none}
+.watch-essay .film-time {font-variant-numeric:tabular-nums}
+.watch-essay:hover span:first-of-type {text-decoration:underline;text-underline-offset:3px}
+.watch-essay:focus-visible {outline:2px solid currentColor;outline-offset:3px}
+.article-header .essay-screen {
+  margin-top:16px;width:100%;min-width:0;text-align:right;
+}
+.essay-screen iframe {display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:6px;background:#191919}
+.article-header .essay-screen a {display:inline-block;font:400 12px/1.6 var(--sans,sans-serif) !important;margin-top:6px;color:var(--muted,#62584b) !important}
+@media (max-width:540px) {
+  .article-meta .watch-essay {flex-basis:100%;min-height:30px}
+  .article-meta .watch-essay svg {margin-left:-.15em}
+}
