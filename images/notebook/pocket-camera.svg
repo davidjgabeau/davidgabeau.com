@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 255" fill="none">
+ <defs>
+  <linearGradient id="shell" x2=".2" y2="1">
+   <stop stop-color="#fffef4"/><stop offset=".25" stop-color="#f6f0dc"/><stop offset=".9" stop-color="#ded6c1"/><stop offset="1" stop-color="#b2a88e"/>
+  </linearGradient>
+  <linearGradient id="glass" x1=".15" x2=".7" y2="1">
+   <stop stop-color="#7d9e9b"/><stop offset=".22" stop-color="#324847"/><stop offset=".52" stop-color="#0d1718"/><stop offset=".9" stop-color="#314943"/>
+  </linearGradient>
+  <linearGradient id="edge" x1=".18" y1=".1" x2=".7" y2="1">
+   <stop stop-color="#686965"/><stop offset=".33" stop-color="#1d211f"/><stop offset=".72" stop-color="#151713"/><stop offset="1" stop-color="#50514a"/>
+  </linearGradient>
+  <linearGradient id="trim" x1="0" x2="1" y2="0">
+   <stop stop-color="#212521"/><stop offset=".06" stop-color="#494b44"/><stop offset=".55" stop-color="#343632"/><stop offset=".95" stop-color="#282c28"/><stop offset="1" stop-color="#161815"/>
+  </linearGradient>
+  <radialGradient id="key" cx=".38" cy=".28" r=".7">
+   <stop stop-color="#ff8c53"/><stop offset=".68" stop-color="#e7542b"/><stop offset="1" stop-color="#ae3314"/>
+  </radialGradient>
+  <pattern id="prism" width="4" height="4" patternUnits="userSpaceOnUse">
+   <path fill="#d4d1c5" d="M0 0H4V4H0Z"/><path fill="#fffefa" d="M0 0H4L0 4Z"/><path stroke="#87867a" stroke-width=".5" d="M0 0H4V4"/>
+  </pattern>
+  <pattern id="grip" width="3" height="4" patternUnits="userSpaceOnUse">
+   <path stroke="#e7dfcb" stroke-opacity=".15" d="M1 0V4"/>
+  </pattern>
+  <path id="ring" d="M105 132a55 55 0 1 1 110 0"/>
+  <path id="base" d="M104 132a56 56 0 0 0 112 0"/>
+ </defs>
+ <rect x="56" y="23" width="41" height="15" rx="5" fill="#792f1a"/>
+ <rect x="57" y="22" width="39" height="9" rx="4" fill="url(#key)"/>
+ <path d="M24 90H12V69H24M296 90h12V69h-12" stroke="#79786b" stroke-width="6" stroke-linejoin="round"/>
+ <rect x="18" y="32" width="284" height="206" rx="24" fill="#161915"/>
+ <rect x="18" y="29" width="284" height="192" rx="22" fill="url(#shell)" stroke="#948e7c"/>
+ <path d="M21 61V50Q22 32 42 32H277Q298 32 299 51" stroke="#fffef7" stroke-width="3"/>
+ <rect x="18" y="90" width="284" height="124" rx="15" fill="url(#trim)"/>
+ <rect x="19" y="94" width="282" height="115" rx="14" fill="url(#grip)"/>
+ <path d="M19 197Q21 215 41 215H279Q299 215 301 197V215Q300 231 281 231H38Q20 231 19 215Z" fill="#282924"/>
+ <rect x="43" y="215" width="234" height="11" rx="5" fill="#50504a"/>
+ <rect x="44" y="215" width="232" height="8" rx="4" fill="#0d0f0d"/>
+ <path d="M53 222H267" stroke="#9c998c" stroke-opacity=".6"/>
+ <rect x="37" y="44" width="79" height="35" rx="7" fill="#63635b"/>
+ <rect x="40" y="47" width="73" height="29" rx="5" fill="url(#prism)"/>
+ <path d="M45 60H108" stroke="#fff" stroke-width="3" opacity=".84"/>
+ <rect x="232" y="41" width="50" height="40" rx="9" fill="#c3beae"/>
+ <rect x="233" y="43" width="48" height="36" rx="8" fill="url(#edge)"/>
+ <rect x="239" y="48" width="36" height="26" rx="6" fill="#0d1212"/>
+ <rect x="242" y="50" width="30" height="21" rx="4" fill="url(#glass)"/>
+ <path d="M244 55Q244 52 248 52H260" stroke="#ebfff4" opacity=".55" stroke-linecap="round"/>
+ <circle cx="208" cy="59" r="8" fill="#847f73"/><circle cx="208" cy="59" r="6" fill="#242c2a"/><circle cx="206" cy="57" r="1.6" fill="#99b1aa"/>
+ <path d="M134 32V90M141 32V90M148 32V90M155 32V90" stroke-width="7" stroke="#ba4c31"/>
+ <path d="M141 32V90" stroke-width="7" stroke="#e68d49"/><path d="M148 32V90" stroke-width="7" stroke="#dbba67"/><path d="M155 32V90" stroke-width="7" stroke="#4e726a"/>
+ <circle cx="62" cy="132" r="20" fill="#161a18"/><circle cx="62" cy="130" r="18" fill="#8f8c7e"/><circle cx="62" cy="130" r="16" fill="url(#key)"/><path d="M50 127A13 13 0 0 1 64 117" stroke="#ffb57a" stroke-width="1.5" stroke-linecap="round"/>
+ <g font-family="Georgia,serif" font-style="italic" fill="#f9f3e3"><text x="237" y="146" font-size="29" letter-spacing="-2">d.g.</text></g>
+ <g fill="#d8d3c2" font-size="7" font-family="monospace" letter-spacing="1.2"><text x="237" y="161">NO. 11</text></g>
+ <circle cx="161" cy="137" r="73" fill="#070907" opacity=".4"/>
+ <circle cx="160" cy="132" r="72" fill="url(#edge)" stroke="#171914" stroke-width="2"/>
+ <circle cx="160" cy="132" r="68" stroke="#96978d" stroke-width="4" stroke-opacity=".58" stroke-dasharray="1 2.5"/>
+ <circle cx="160" cy="132" r="64" fill="#20231f" stroke="#64665e"/>
+ <g fill="#dcd7c5" font-size="7" text-anchor="middle" font-family="monospace" letter-spacing="1.9">
+  <text><textPath href="#ring" startOffset="50%">GABEAU OPTICS</textPath></text>
+  <text><textPath href="#base" startOffset="50%">1:2.8 · 35mm</textPath></text>
+ </g>
+ <circle cx="160" cy="132" r="49" stroke="#87897d" fill="#161916"/>
+ <circle cx="160" cy="132" r="45" stroke="#55554f"/><circle cx="160" cy="132" r="41" stroke="#41453f"/>
+ <circle cx="160" cy="132" r="37" fill="url(#glass)" stroke="#080e0c" stroke-width="3"/>
+ <circle cx="160" cy="132" r="25" fill="#0c1515" stroke="#5e746a" stroke-opacity=".6"/>
+ <circle cx="160" cy="132" r="15" fill="#070b0b"/>
+ <path d="M133 127Q138 102 163 104Q143 116 143 130Z" fill="#d8fcf1" opacity=".24"/>
+ <ellipse cx="147" cy="118" rx="8" ry="5" transform="rotate(-42 147 118)" fill="#f2fff8" opacity=".75"/>
+ <path d="M186 139Q181 158 163 159" stroke="#a0bfac" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
+ <circle cx="169" cy="143" r="4" fill="#95b39d" opacity=".4"/>
+</svg>

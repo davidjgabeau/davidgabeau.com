@@ -1,0 +1,99 @@
+/* The invitation and the protected strip occupy the same space. */
+.camera-stage { position:relative; isolation:isolate; display:grid; grid-template-columns:minmax(0,1fr); margin-top:18px }
+.camera-stage > * { grid-area:1 / 1; align-self:center; min-width:0 }
+.camera-roll[data-camera-state="locked"] .camera-track {visibility:hidden}
+.camera-roll[data-camera-state="locked"] .scroll-controls {display:none}
+.camera-veil {
+  position:relative; z-index:2; display:grid; grid-template-columns:1fr 1fr;
+  align-items:center; overflow:hidden; padding:24px 6% 24px 3%; min-height:384px;
+  background:radial-gradient(ellipse at 64% 38%,#faf7ee,transparent 72%),#efeadd;
+  border-radius:3px; box-shadow:inset 0 0 0 1px #7353260b;
+}
+.camera-veil::before {
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:.22;
+  background:url("data:image/svg+xml,%3Csvg viewBox='0 0 145 145' width='145' height='145' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.81' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.52' d='M0 0H145V145H0z'/%3E%3C/svg%3E");
+  mix-blend-mode:multiply;
+}
+.instant-scene {position:relative;width:100%;max-width:460px;aspect-ratio:460/320;justify-self:center}
+.wrist-strap {position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 1px #38240644)}
+.wrist-strap use {stroke:#e5a783}
+.shutter {
+  position:absolute; left:16%; top:15%; width:62%; border:0; padding:0; background:none;
+  transform:rotate(-9deg); cursor:pointer; touch-action:manipulation;
+  filter:drop-shadow(0 3px 2px #39291436) drop-shadow(1px 13px 10px #4934162e);
+}
+.shutter img {display:block;width:100%;height:auto}
+.shutter:focus-visible {outline:2px solid var(--pencil);outline-offset:6px;border-radius:10%}
+.bulb,.lens-light {position:absolute;pointer-events:none;border-radius:50%}
+.bulb {width:43%;aspect-ratio:1;left:2%;top:-3%;background:radial-gradient(closest-side,#fff 16%,#fffbde9c 45%,transparent);opacity:0}
+.lens-light {left:45%;top:46%;width:10%;aspect-ratio:1;background:radial-gradient(#b8eee3a8,transparent 68%);opacity:0}
+.camera-veil:focus-within .lens-light {opacity:.8}
+.instant-print {
+  position:absolute; width:41%; aspect-ratio:5/6; top:9%;right:7%;z-index:-1;
+  transform:rotate(13deg);background:#fffef8; padding:2.1%;pointer-events:none;
+  box-shadow:0 1px 2px #372a1b35,0 9px 15px #42361e20,inset 0 0 0 1px #594b300f;
+}
+.instant-scene {isolation:isolate}
+.instant-print::before {content:"";position:absolute;inset:4.27% 5.12% auto;aspect-ratio:1;background:#f2eee4;z-index:-1}
+.instant-print img {display:block;object-fit:contain;width:100%;aspect-ratio:1;height:auto;background:transparent;padding:3%;mix-blend-mode:multiply}
+.instant-print span {display:block;font:italic 400 clamp(16px,1.8vw,23px)/1 var(--serif);text-align:center;color:#423b30;margin-top:7%}
+#shutter-note {position:absolute;left:34%;top:91%;font:italic 19px/1.1 var(--serif);color:#86442d;transform:rotate(-5deg);white-space:nowrap;pointer-events:none}
+#shutter-note svg {position:absolute;left:calc(100% + 5px);width:38px;bottom:28%}
+.has-print .instant-print {z-index:1;transform:translate(5%,15%) rotate(8deg)}
+.has-print .shutter {transform:translate(-15%,-5%) rotate(-13deg)}
+.has-print #shutter-note {opacity:0}
+.camera-invitation {position:relative;width:min(100%,365px);justify-self:center;padding:28px 0 40px}
+.camera-eyebrow {font:11px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:#80503a;margin:0 0 18px}
+.camera-eyebrow span {margin:0 .45em;color:#ab8064}
+.home .camera-invitation h2 {font:400 clamp(44px,4.5vw,58px)/1.02 var(--serif)!important;letter-spacing:-.028em!important;margin:0 0 15px}
+.camera-invitation em {font-style:italic}
+.camera-gate-copy {font:16px/1.5 var(--sans);color:var(--secondary);max-width:34ch!important}
+.camera-form {margin-top:20px;position:relative}
+.camera-input-row {display:flex;align-items:center;gap:10px;border-bottom:1px solid #978f7f;padding-bottom:6px}
+.camera-input-row:focus-within {border-color:var(--direction-ink);box-shadow:0 1px var(--direction-ink)}
+.camera-input-row input {font:400 18px/1.4 var(--sans);min-width:0;width:100%;background:transparent;border:0;border-radius:0;outline:none;box-shadow:none;color:var(--ink);height:46px;padding:0}
+.camera-input-row input::placeholder {color:#726c61;opacity:1;font-size:16px}
+.camera-input-row button {
+  display:grid;place-items:center;flex:none;width:46px;height:46px;padding:0;border:none;
+  color:white;background:#275448;border-radius:50%;cursor:pointer;
+}
+.camera-input-row button:disabled {cursor:wait;opacity:.65}
+.camera-input-row button svg.direction {width:23px;height:23px}
+.camera-error {position:absolute;top:calc(100% + 10px);left:0;color:#8c3b24;font:14px/1.35 var(--sans)}
+.save-print {display:inline-flex;align-items:center;position:absolute;bottom:-33px;min-height:42px;font:500 14px/1.35 var(--sans);color:#285849;text-decoration:underline;text-decoration-color:#789589}
+.save-print[hidden],.camera-close[hidden] {display:none}
+.camera-close {font:12px var(--sans);min-height:44px;padding:0 4px;border:none;background:none;margin-left:auto;color:var(--secondary);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.camera-roll[data-camera-state="open"] .handnote {margin-left:0}
+.camera-roll[data-camera-state="open"] .camera-veil {opacity:0;pointer-events:none;visibility:hidden}
+@media(max-width:900px) {
+  .camera-veil {gap:4%;padding:24px 5% 36px 2%}
+  .camera-invitation {max-width:320px}
+  #shutter-note {font-size:17px}
+}
+@media(max-width:700px){
+  .camera-veil {grid-template-columns:minmax(0,1fr);gap:0;padding:12px 7% 42px}
+  .instant-scene {width:min(100%,290px)}
+  .camera-invitation {padding:25px 0 46px}
+  .save-print {bottom:-27px}
+  .camera-eyebrow {display:none}
+  .home .camera-invitation h2 {font-size:clamp(34px,10vw,43px)!important;margin-bottom:10px}
+  .camera-gate-copy {font-size:15px}
+  .camera-form {margin-top:13px}
+  .camera-error {font-size:13px}
+  .instant-print span {font-size:clamp(13px,3.85vw,16px)}
+  #shutter-note {font-size:16px;top:90%}
+  .camera-roll[data-camera-state="open"] .camera-heading .handnote {display:none}
+  .camera-roll[data-camera-state="open"] .scroll-controls {margin-left:0}
+  .camera-roll[data-camera-state="open"] .camera-veil {display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+  .shutter,.lens-light,#shutter-note {transition:transform 250ms var(--ease-out),opacity 200ms ease}
+  .camera-input-row button {transition:transform 150ms var(--ease-out),background-color 150ms ease}
+  .camera-input-row button:active {transform:scale(.94)}
+  .camera-veil {transition:opacity 250ms var(--ease-out),visibility 250ms}
+  @media(hover:hover) and (pointer:fine) {
+    .shutter:hover {transform:rotate(-5deg) translateY(-3%)}
+    .has-print .shutter:hover {transform:translate(-15%,-8%) rotate(-10deg)}
+    .camera-input-row button:hover {background:#1d4137;transform:translateX(2px)}
+  }
+}

@@ -1,7 +1,9 @@
 # Camera roll
 
-The homepage shows a blurred, flattened preview until a visitor enters David's
-phone number. This is a familiarity check, not proof of friendship or identity.
+The homepage shows an illustrated instant camera until a visitor enters David’s
+phone number. Tapping the camera or submitting a wrong number produces a
+downloadable PNG from the public city sketches. The browser makes the print
+locally without using the submitted number or any photos from the roll. This is a familiarity check, not proof of friendship or identity.
 The accepted number follows `person.phone` in `lib/resume-data.json`.
 
 `api/camera-roll.js` checks the number on the server and issues a signed,
@@ -14,7 +16,7 @@ The original photos and sketches live in `private/camera-roll/` and are bundled
 only with `api/camera-photo.js`. `scripts/build-public.mjs` stages the static
 website into `public-site/`, excluding the private directory and API source.
 Do not restore `outputDirectory` to `.` or copy the originals back into images.
-The blurred `images/notebook/camera-preview.webp` is deliberately public.
+The legacy blurred preview is public and no longer displayed.
 
 To change the selection, update the files, the whitelist in the photo endpoint,
 and the homepage's `data-src` attributes. Both originals and sketches are fetched

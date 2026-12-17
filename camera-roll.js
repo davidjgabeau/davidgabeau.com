@@ -13,7 +13,105 @@ if (roll) {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   let pending = false;
 
+  // Souvenirs come only from the public drawings, never from the locked roll.
+  const editions = [
+    ['san-francisco', 'San Francisco'],
+    ['nyc', 'New York'],
+    ['boston', 'Boston'],
+    ['nyu', 'Washington Square'],
+    ['venice', 'Venice Beach'],
+    ['silver-spring', 'Silver Spring']
+  ];
+  const shutter = veil.querySelector('.shutter');
+  const print = veil.querySelector('.instant-print');
+  const save = veil.querySelector('.save-print');
+  const bulb = shutter.querySelector('.bulb');
+  const glint = shutter.querySelector('.lens-light');
+  const ease = getComputedStyle(roll).getPropertyValue('--ease-out').trim();
+  let edition = 0;
+  let generation = 0;
+
+  function flash() {
+    if (reduced.matches) return;
+    bulb.getAnimations().forEach(animation => animation.cancel());
+    bulb.animate([{ opacity: 0 }, { opacity: .95, offset: .18 }, { opacity: 0 }], { duration: 250 });
+    shutter.animate([{ scale: '1' }, { scale: '.94', offset: .25 }, { scale: '1' }], { duration: 250, easing: ease });
+  }
+
+  function resetPrint() {
+    generation++;
+    save.hidden = true;
+    if (save.href) URL.revokeObjectURL(save.href);
+    save.removeAttribute('href');
+    veil.classList.remove('has-print');
+    print.getAnimations().forEach(animation => animation.cancel());
+  }
+
+  async function makePrint() {
+    const id = ++generation;
+    const index = edition++ % editions.length;
+    const [slug, place] = editions[index];
+    const picture = new Image();
+    picture.src = '/images/notebook/' + slug + '.webp';
+    flash();
+    save.hidden = true;
+    if (save.href) URL.revokeObjectURL(save.href);
+    save.removeAttribute('href');
+    try {
+      await picture.decode();
+      if (generation !== id) return;
+      print.querySelector('img').src = picture.src;
+      print.querySelector('span').textContent = place;
+      veil.classList.add('has-print');
+      status.textContent = 'Your souvenir print of ' + place + ' is ready.';
+      print.getAnimations().forEach(animation => animation.cancel());
+      if (!reduced.matches) {
+        print.animate([
+          { transform: 'translate(-45%,-14%) rotate(-9deg) scale(.92)', opacity: 0 },
+          { transform: 'translate(-34%,31%) rotate(-5deg)', opacity: 1, offset: .45 },
+          { transform: 'translate(5%,15%) rotate(8deg)', opacity: 1 }
+        ], { duration: 500, easing: ease });
+      }
+      // Render the paper border and caption into the keepsake itself.
+      const sheet = document.createElement('canvas');
+      sheet.width = 1200;
+      sheet.height = 1440;
+      const pen = sheet.getContext('2d');
+      pen.fillStyle = '#fffef8';
+      pen.fillRect(0, 0, 1200, 1440);
+      pen.fillStyle = '#f2eee4';
+      pen.fillRect(64, 64, 1072, 1072);
+      const scale = 1030 / Math.max(picture.naturalWidth, picture.naturalHeight);
+      const w = picture.naturalWidth * scale, h = picture.naturalHeight * scale;
+      pen.globalCompositeOperation = 'multiply';
+      pen.drawImage(picture, 600 - w / 2, 600 - h / 2, w, h);
+      pen.globalCompositeOperation = 'source-over';
+      pen.fillStyle = '#37362f';
+      pen.textAlign = 'center';
+      pen.font = 'italic 104px "Instrument Serif", Georgia, serif';
+      pen.fillText(place, 600, 1280, 1050);
+      pen.fillStyle = '#8c4c38';
+      pen.font = '25px "Geist Mono", monospace';
+      pen.fillText('DAVID GABEAU   /   NO. 0' + (index + 1), 600, 1360);
+      sheet.toBlob(blob => {
+        if (generation !== id || !blob) return;
+        save.href = URL.createObjectURL(blob);
+        save.download = 'david-gabeau-' + slug + '.png';
+        save.textContent = 'Save the ' + place + ' print';
+        save.hidden = false;
+      });
+    } catch {
+      if (generation === id) status.textContent = 'The print didn’t develop. Tap the camera to try again.';
+    }
+  }
+
+  shutter.addEventListener('click', () => {
+    if (!pending) makePrint();
+  });
+
   async function openRoll(celebrate = false) {
+    resetPrint();
+    if (celebrate) flash();
     const images = [...track.querySelectorAll('img[data-src]')];
     for (const image of images) image.src = image.dataset.src;
     // Decode the first pair before lifting the veil; the rest retain lazy loading.
@@ -46,6 +144,9 @@ if (roll) {
   }
 
   function lockRoll() {
+    resetPrint();
+    error.textContent = '';
+    input.removeAttribute('aria-invalid');
     roll.dataset.cameraState = 'locked';
     track.inert = true;
     track.setAttribute('aria-hidden', 'true');
@@ -62,6 +163,10 @@ if (roll) {
   }
 
   input.addEventListener('input', () => {
+    if (!reduced.matches) {
+      const angle = input.value.length * Math.PI / 6;
+      glint.style.transform = 'translate(' + 48 * Math.cos(angle) + '%, ' + 48 * Math.sin(angle) + '%)';
+    }
     input.removeAttribute('aria-invalid');
     error.textContent = '';
   });
@@ -77,6 +182,7 @@ if (roll) {
     }
     pending = true;
     submit.disabled = true;
+    input.readOnly = true;
     form.setAttribute('aria-busy', 'true');
     submit.setAttribute('aria-label', 'Opening camera roll');
     status.textContent = 'Opening the camera roll.';
@@ -89,9 +195,16 @@ if (roll) {
       const result = await response.json();
       if (!response.ok || !result.authenticated) {
         error.textContent = result.error || 'Couldn’t open the roll. Please try again.';
-        if (response.status === 401) input.setAttribute('aria-invalid', 'true');
         status.textContent = '';
-        input.focus({ preventScroll: true });
+        if (response.status === 401) {
+          error.textContent = 'Wrong number. This one’s yours anyway.';
+          input.setAttribute('aria-invalid', 'true');
+          input.value = '';
+          makePrint();
+          if (window.matchMedia('(pointer: coarse)').matches) input.blur();
+        } else {
+          input.focus({ preventScroll: true });
+        }
       } else {
         input.value = '';
         await openRoll(true);
@@ -102,6 +215,7 @@ if (roll) {
     } finally {
       pending = false;
       submit.disabled = false;
+      input.readOnly = false;
       form.removeAttribute('aria-busy');
       submit.setAttribute('aria-label', 'Open camera roll');
     }
