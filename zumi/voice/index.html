@@ -28,6 +28,7 @@
 {"@context": "https://schema.org", "@type": "WebPage", "url": "https://davidgabeau.com/zumi/voice", "name": "Can you hear 400 ms?", "description": "Hear the same call with two different pauses. David Gabeau explains how his team cut the wait for Zumi’s reply by 400 milliseconds.", "image": "https://davidgabeau.com/zumi/media/voice.jpg", "isPartOf": {"@id": "https://davidgabeau.com/zumi#article"}, "author": {"@type": "Person", "name": "David Gabeau", "@id": "https://davidgabeau.com/#person", "url": "https://davidgabeau.com/"}}
 </script>
 <script src="/zumi/labs.js" defer></script>
+<link rel="stylesheet" href="/links.css?v=20261216">
 </head>
 <body class="lab">
 <header class="rail"><a href="/zumi#voice"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#arrow-left"></use></svg> Case study</a><a href="/zumi" class="wordmark"><img src="/zumi/media/zumi.svg" width="73" height="24" alt="Zumi"></a><button id="share" aria-live="polite"><svg aria-hidden="true" class="ph" width="20" height="20"><use href="/zumi/icons.svg#copy"></use></svg><span>Copy link</span></button></header>
@@ -51,7 +52,7 @@
 <figcaption>We measured a 400 ms improvement in the app. These calls use synthetic voices and example timings.</figcaption></figure>
  </section>
  <section class="findings">
-  <div><h2>When was it Zumi’s turn?</h2><p>A transcript could look perfect and the call could still feel awful. We used voice activity detection on the server to decide when you’d finished speaking. The default was half a second of quiet. A shorter wait risks cutting you off mid-thought. Wait too long and you start over.</p><a class="more-voice" href="/writing/why-expressive-voice-models-laugh-at-nothing">Why voice models laugh at nothing ↗</a></div>
+  <div><h2>When was it Zumi’s turn?</h2><p>A transcript could look perfect and the call could still feel awful. We used voice activity detection on the server to decide when you’d finished speaking. The default was half a second of quiet. A shorter wait risks cutting you off mid-thought. Wait too long and you start over.</p><a class="more-voice" href="/writing/why-expressive-voice-models-laugh-at-nothing">Why voice models laugh at nothing<svg class="direction up-right" width="18" height="18" aria-hidden="true" focusable="false"><use href="/zumi/icons.svg#arrow-up-right"></use></svg></a></div>
   <div><h2>Where the time went</h2><p>I cared about the gap between your last word and Zumi’s first. Once the server detected a pause, the model could start answering. We streamed the audio in small chunks so your phone could play the first word while Zumi was still working on the rest.</p></div>
  </section>
  <section class="cut-in">

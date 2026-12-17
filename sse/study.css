@@ -94,7 +94,7 @@ blockquote span{color:#ff876f;white-space:nowrap}
 .sources{align-items:start}
 h3{border-bottom:1px solid var(--ink);padding-bottom:16px}
 .sources a{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--hair);padding:17px 0;line-height:1.4;letter-spacing:-.02em}
-.sources a:after{content:"↗";color:var(--green)}
+.sources a .direction{color:var(--green)}
 footer{border-top:1px solid var(--hair);padding:28px 0 48px}
 @media(prefers-reduced-motion:no-preference){
  .art img{animation:float 4.5s ease-in-out both}

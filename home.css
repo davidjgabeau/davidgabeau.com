@@ -4,7 +4,7 @@
   --edge: clamp(22px, 6.5vw, 92px);
   --gutter: clamp(144px, 17vw, 214px);
   --pencil: #ac492e;
-  --line: #d7d3c9;
+  --line: var(--paper-rule, #e5e1d9);
   --secondary: #4d504d;
   --ink: #22221e;
   --muted: #6b685e;
@@ -20,12 +20,12 @@
   padding-inline: 0;
 }
 .home .site-header {padding-block: 25px 22px; gap: 16px; flex-wrap: nowrap}
-.wordmark {font-size: 22px; line-height: 1.25; letter-spacing: -.8px; white-space: nowrap}
+.wordmark {white-space: nowrap}
 .wordmark:hover {text-decoration: none}
 .home .site-header nav {gap: clamp(22px, 3vw, 38px); align-items: center; flex-wrap: nowrap}
 .home .site-header nav a {display: inline-flex; align-items: center; min-height: 40px; color: var(--secondary) !important; font-size: 14px !important}
 .home .site-header nav a::after {bottom: 6px}
-.home .site-header nav a span {margin-left: 4px; color: var(--pencil)}
+
 .home .intro {
   display: grid; grid-template-columns: 1.16fr 1fr; align-items: center;
   gap: 5%; width: auto; margin: 0; min-height: 0; padding: clamp(48px,5vw,72px) 0 clamp(42px,4.2vw,64px);
@@ -74,11 +74,11 @@
 .home .section-label, .home .subsection-label {display: block; margin: 0; font: 400 11px/1.45 var(--mono) !important; letter-spacing: .095em !important; color: var(--muted) !important; text-transform: uppercase}
 .home .editorial-section > .section-label {padding-top: 10px}
 .home .career-heading {
-  display: flex; align-items: center; gap: clamp(18px,2vw,28px); max-width: none;
+  max-width: none;
   font: 400 clamp(46px,calc(var(--axis) * .355),61px)/1.02 var(--serif) !important;
   letter-spacing: -.023em !important;
 }
-.home .career-heading::after {content: ""; flex: 1; height: 1px; background: var(--line)}
+
 /* The arrowhead sits 30px into the drawing. Keep it over the first timeline marker. */
 .home .career-pointer {
   color: var(--pencil); width: 38px; height: 40px; opacity: .9;
@@ -109,7 +109,6 @@
 .home .timeline-entry a:hover,.home #projects a:hover {color: var(--pencil); text-decoration-color: currentColor}
 .field-notes {display: flex; flex-wrap: wrap; column-gap: 24px}
 .field-note {display: inline-flex; gap: 7px; align-items: baseline; margin-top: 12px; color: #8f412d; font-size: 14px; line-height: 1.45; font-weight: 400}
-.field-note svg {width: 17px; height: 17px; flex-shrink: 0; align-self: flex-start; margin-top: 1px; stroke-width: 1.35}
 .field-note:hover {text-decoration: none}
 .field-note:hover span {text-decoration: underline; text-underline-offset: 3px}
 .home .career .skyline {left: -1%; right: auto; top: 39px; bottom: auto; width: min(132px, calc(var(--gutter) - 71px)); opacity: .64}
@@ -118,13 +117,13 @@
 .section-body {min-width: 0}
 .home #projects .section-body {max-width: 735px}
 
-.company-intro {padding: 0 0 27px}
+.company-intro {padding: 0 0 12px}
 .company-intro h3 {margin: -5px 0 10px; font: 400 40px/1.15 var(--serif) !important; letter-spacing: -.015em !important}
 .company-intro h3 a {display: inline-flex; align-items: center; gap: 12px; font: inherit}
 .company-intro h3 img {object-fit: contain; padding: 2px}
-.company-intro h3 span {align-self: flex-start; margin: 6px 0 0 -6px; font: 400 18px var(--sans); color: var(--pencil)}
+.company-intro h3 a svg.direction {align-self: flex-start; width: .56em; height: .56em; margin: .11em 0 0 -.17em; color: var(--direction-ink)}
 .company-intro p {color: var(--secondary); font-size: 18px; line-height: 1.5}
-.company-intro .meta-links {display: block}
+
 .home #projects .products .subsection-label {color: var(--pencil) !important}
 .home #projects .products {padding-bottom: 38px}
 .home #projects .products .bullet-list li > a {font-size: 23px}
@@ -152,15 +151,34 @@
 .playback-help {position: absolute; inset: 6px 6px auto; color: white; background: #0a171fef; padding: 12px; font-size: 14px}
 .playback-help a {text-decoration: underline}
 .cinema:focus-within {outline: 2px solid var(--pencil); outline-offset: 5px}
-.home #projects .project-subsection {margin: 0; padding: 28px 0; border-top: 1px solid var(--line)}
+.home #projects .project-subsection {margin: 0; padding: 28px 0; border-top: 0}
 .home #projects .project-subsection.side-projects {padding-bottom: 0}
 .home #projects .subsection-label {margin-bottom: 18px}
 .home .bullet-list li,.home .writing-list li {max-width: none !important; margin: 0}
 .home .bullet-list li + li {margin-top: 27px}
 .home .bullet-list li > a {display: inline-block; font-size: 21px; letter-spacing: -.025em; margin-bottom: 5px}
-.home .meta-links {font-size: 14px !important; margin-top: 9px; line-height: 1.85}
-.home .meta-links a {font-weight: 400; text-decoration-color: #c4beb1}
-.meta-links .sep {color: #a6a094; padding: 0 4px}
+.home #projects .meta-links {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 2px 20px;
+  font-size: 14px !important; margin-top: 9px; line-height: 1.55;
+}
+.home .meta-links a {
+  display: inline-block; padding-block: 4px;
+  color: #39584e; font-weight: 400;
+  text-decoration: underline; text-decoration-color: rgb(45 101 87 / 35%);
+  text-underline-offset: .27em !important;
+}
+.home .project-name svg.direction {
+  align-self: flex-start; width: .76em; height: .76em;
+  margin: .14em 0 0 -.3em; color: var(--direction-ink);
+}
+.home #projects :is(.project-name,.company-intro h3 a):is(:hover,:focus-visible) {
+  color: var(--link-ink); text-decoration: none;
+}
+.home .writing-list li {border-color: rgb(75 59 34 / 10%)}
+.home .writing-list li:last-child {border-bottom: 0}
+.home .scribble-link svg {stroke-width: 1.45; bottom: -6px; width: 102%; left: -1%}
+.home .field-note svg.direction {margin: 0; width: 16px; height: 16px; align-self: flex-start; margin-top: 2px}
+
 .home #writing {padding-bottom: 10px; margin: 0}
 .home #writing .section-label {padding-top: 7px}
 .home .writing-list li {font-size: 18px; padding: 19px 0; letter-spacing: -.016em}
@@ -193,7 +211,6 @@
   .home .site-header nav {gap: clamp(14px,4vw,22px)}
   .home .site-header nav a {font-size: 13px !important}
   .home .site-header nav a:last-child {display: none}
-  .wordmark {font-size: 19px}
   .home .intro {display: block; padding: 40px 0 38px; position:relative; isolation:isolate}
   .hello h1 {font-size: clamp(58px,13.7vw,76px) !important}
   .hello .intro-copy {font-size: 18px; line-height: 1.48; margin-top: 18px}
@@ -247,7 +264,6 @@
 @media (max-width: 369px) {
   .home .site-header nav {gap: 11px}
   .home .site-header nav a {font-size: 12px !important}
-  .wordmark {font-size: 17px}
 }
 
 /* Standalone player. */
@@ -260,9 +276,11 @@
 @media (max-width: 760px) {
   .film-title {margin: 30px 0 20px}
   .film-credit,.film-credit a,.film-title a {font-size: 13px}
-  .home .meta-links {display: flex !important; flex-wrap: wrap; gap: 4px 16px}
-  .home .meta-links .sep {display: none}
-  .home .meta-links a {padding: 3px 0}
+  .home #projects .meta-links {gap: 3px 16px}
+  .home #projects .company-intro .meta-links {
+    display: grid; grid-template-columns: max-content minmax(0,1fr);
+    justify-items: start; column-gap: 22px;
+  }
 }
 
 /* A single, quiet viewing surface above the notebook. */
@@ -325,11 +343,11 @@ html:has(.film-viewer[open]) {overflow: hidden; overscroll-behavior: none}
 .home #career p.wind-down {margin-top:.65em}
 .zumi-study span {text-wrap:balance}
 .zumi-study img {width:76px;height:auto;transform:rotate(-8deg);flex:none}
-.zumi-study i {display:inline-block;font:400 19px/1 var(--sans);color:#2d6557}
+.zumi-study .study-tail {white-space: nowrap}
+.zumi-study .study-tail svg.direction {width:.72em;height:.72em;margin-left:.23em;vertical-align:-.015em;color:#2d6557}
 @media(prefers-reduced-motion:no-preference){
- .zumi-study img,.zumi-study i {transition:transform .25s cubic-bezier(.23,1,.32,1)}
+ .zumi-study img {transition:transform .25s cubic-bezier(.23,1,.32,1)}
  .zumi-study:hover img {transform:rotate(3deg) translateY(-4px)}
- .zumi-study:hover i {transform:translateX(5px)}
 }
 @media(max-width:480px){.zumi-study img {width:58px}}
 .home #projects .zumi-study + .meta-links {margin-top:12px}

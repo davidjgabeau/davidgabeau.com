@@ -29,7 +29,7 @@ if (roll) {
     veil.inert = true;
     veil.setAttribute('aria-hidden', 'true');
     close.hidden = false;
-    hint.textContent = 'you’re among friends ↘';
+    hint.firstChild.nodeValue = 'you’re among friends ';
     status.textContent = celebrate ? 'Camera roll unlocked. Make yourself at home. Eleven photographs to explore.' : 'Camera roll open. Eleven photographs to explore.';
     roll.dispatchEvent(new Event('camera:unlocked'));
     if (celebrate) {
@@ -54,7 +54,7 @@ if (roll) {
     veil.inert = false;
     veil.removeAttribute('aria-hidden');
     close.hidden = true;
-    hint.innerHTML = 'a closer look <span aria-hidden="true">↘</span>';
+    hint.firstChild.nodeValue = 'a closer look ';
     track.querySelectorAll('img').forEach(image => image.removeAttribute('src'));
     input.value = '';
     input.focus({ preventScroll: true });
