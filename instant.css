@@ -4,7 +4,7 @@
 .camera-roll[data-camera-state="locked"] .camera-track {visibility:hidden}
 .camera-roll[data-camera-state="locked"] .scroll-controls {display:none}
 .camera-veil {
-  position:relative; z-index:2; display:grid; grid-template-columns:1fr 1fr;
+  position:relative; z-index:2; display:grid; grid-template-columns:1fr 1fr;column-gap:4%;
   align-items:center; overflow:hidden; padding:24px 6% 24px 3%; min-height:384px;
   background:radial-gradient(ellipse at 64% 38%,#faf7ee,transparent 72%),#efeadd;
   border-radius:3px; box-shadow:inset 0 0 0 1px #7353260b;
@@ -19,7 +19,7 @@
 .wrist-strap use {stroke:#e5a783}
 .shutter {
   position:absolute; left:16%; top:15%; width:62%; border:0; padding:0; background:none;
-  transform:rotate(-9deg); cursor:pointer; touch-action:manipulation;
+  transform:translate(-14%,-5%) rotate(-10deg); cursor:pointer; touch-action:manipulation;
   filter:drop-shadow(0 3px 2px #39291436) drop-shadow(1px 13px 10px #4934162e);
 }
 .shutter img {display:block;width:100%;height:auto}
@@ -29,17 +29,19 @@
 .lens-light {left:45%;top:46%;width:10%;aspect-ratio:1;background:radial-gradient(#b8eee3a8,transparent 68%);opacity:0}
 .camera-veil:focus-within .lens-light {opacity:.8}
 .instant-print {
-  position:absolute; width:41%; aspect-ratio:5/6; top:9%;right:7%;z-index:-1;
-  transform:rotate(13deg);background:#fffef8; padding:2.1%;pointer-events:none;
+  position:absolute; width:45%; aspect-ratio:5/6; top:8%;right:4%;z-index:1;
+  transform:rotate(8deg);background:#fffef8; padding:2.1%;pointer-events:none;
   box-shadow:0 1px 2px #372a1b35,0 9px 15px #42361e20,inset 0 0 0 1px #594b300f;
 }
 .instant-scene {isolation:isolate}
-.instant-print::before {content:"";position:absolute;inset:4.27% 5.12% auto;aspect-ratio:1;background:#f2eee4;z-index:-1}
+.bay-film {display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#f2eee4}
+.camera-veil:not(.has-print) .instant-print img,.has-print .bay-film {display:none}
+.has-print .instant-print::before {content:"";position:absolute;inset:3.89% 4.67% auto;aspect-ratio:1;background:#f2eee4;z-index:-1}
 .instant-print img {display:block;object-fit:contain;width:100%;aspect-ratio:1;height:auto;background:transparent;padding:3%;mix-blend-mode:multiply}
 .instant-print span {display:block;font:italic 400 clamp(16px,1.8vw,23px)/1 var(--serif);text-align:center;color:#423b30;margin-top:7%}
-#shutter-note {position:absolute;left:34%;top:91%;font:italic 19px/1.1 var(--serif);color:#86442d;transform:rotate(-5deg);white-space:nowrap;pointer-events:none}
-#shutter-note svg {position:absolute;left:calc(100% + 5px);width:38px;bottom:28%}
-.has-print .instant-print {z-index:1;transform:translate(5%,15%) rotate(8deg)}
+#shutter-note {position:absolute;left:34%;top:90%;font:italic 19px/1.1 var(--serif);color:#86442d;transform:rotate(-5deg);white-space:nowrap;pointer-events:none}
+#shutter-note svg {position:absolute;right:100%;width:1.35em;bottom:75%;transform:scaleX(-1) rotate(-33deg)}
+.has-print .instant-print {width:41%;top:9%;right:7%;transform:translate(5%,15%) rotate(8deg)}
 .has-print .shutter {transform:translate(-15%,-5%) rotate(-13deg)}
 .has-print #shutter-note {opacity:0}
 .camera-invitation {position:relative;width:min(100%,365px);justify-self:center;padding:28px 0 40px}
@@ -89,7 +91,7 @@
   .camera-input-row button:active {transform:scale(.94)}
   .camera-veil {transition:opacity 250ms var(--ease-out),visibility 250ms}
   @media(hover:hover) and (pointer:fine) {
-    .shutter:hover {transform:rotate(-5deg) translateY(-3%)}
+    .shutter:hover {transform:translate(-14%,-8%) rotate(-7deg)}
     .has-print .shutter:hover {transform:translate(-15%,-8%) rotate(-10deg)}
     .camera-input-row button:hover {background:#1d4137;transform:translateX(2px)}
   }

@@ -31,6 +31,30 @@ if (roll) {
   let edition = 0;
   let generation = 0;
 
+  // Play one short scene as the invitation comes into view. The poster
+  // stays in place if the browser limits data, motion or inline playback.
+  const film = print.querySelector('.bay-film');
+  let inView = false;
+  function syncFilm() {
+    if (!inView || document.hidden || reduced.matches || navigator.connection?.saveData ||
+        roll.dataset.cameraState !== 'locked' || veil.classList.contains('has-print')) {
+      film.pause();
+      return;
+    }
+    if (!film.src) film.src = film.dataset.src;
+    film.muted = true;
+    film.play().catch(() => {});
+  }
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.intersectionRatio >= .35;
+      syncFilm();
+    }, { threshold: .35 });
+    observer.observe(veil.querySelector('.instant-scene'));
+    document.addEventListener('visibilitychange', syncFilm);
+    reduced.addEventListener('change', syncFilm);
+  }
+
   function flash() {
     if (reduced.matches) return;
     bulb.getAnimations().forEach(animation => animation.cancel());
@@ -44,6 +68,7 @@ if (roll) {
     if (save.href) URL.revokeObjectURL(save.href);
     save.removeAttribute('href');
     veil.classList.remove('has-print');
+    print.querySelector('span').textContent = editions[0][1];
     print.getAnimations().forEach(animation => animation.cancel());
   }
 
@@ -62,6 +87,7 @@ if (roll) {
       if (generation !== id) return;
       print.querySelector('img').src = picture.src;
       print.querySelector('span').textContent = place;
+      film.pause();
       veil.classList.add('has-print');
       status.textContent = 'Your souvenir print of ' + place + ' is ready.';
       print.getAnimations().forEach(animation => animation.cancel());
@@ -75,10 +101,10 @@ if (roll) {
       // Render the paper border and caption into the keepsake itself.
       const sheet = document.createElement('canvas');
       sheet.width = 1200;
-      sheet.height = 1440;
+      sheet.height = 1600;
       const pen = sheet.getContext('2d');
       pen.fillStyle = '#fffef8';
-      pen.fillRect(0, 0, 1200, 1440);
+      pen.fillRect(0, 0, sheet.width, sheet.height);
       pen.fillStyle = '#f2eee4';
       pen.fillRect(64, 64, 1072, 1072);
       const scale = 1030 / Math.max(picture.naturalWidth, picture.naturalHeight);
@@ -88,11 +114,14 @@ if (roll) {
       pen.globalCompositeOperation = 'source-over';
       pen.fillStyle = '#37362f';
       pen.textAlign = 'center';
-      pen.font = 'italic 104px "Instrument Serif", Georgia, serif';
-      pen.fillText(place, 600, 1280, 1050);
+      pen.font = 'italic 96px "Instrument Serif", Georgia, serif';
+      pen.fillText(place, 600, 1250, 1050);
+      pen.font = '50px "Geist", sans-serif';
+      pen.fillText('Thanks for being my friend.', 600, 1354, 1040);
+      pen.fillText('If it’s been a minute, text me.', 600, 1419, 1040);
       pen.fillStyle = '#8c4c38';
       pen.font = '25px "Geist Mono", monospace';
-      pen.fillText('DAVID GABEAU   /   NO. 0' + (index + 1), 600, 1360);
+      pen.fillText('DAVID GABEAU   /   NO. 0' + (index + 1), 600, 1520);
       sheet.toBlob(blob => {
         if (generation !== id || !blob) return;
         save.href = URL.createObjectURL(blob);
@@ -110,6 +139,7 @@ if (roll) {
   });
 
   async function openRoll(celebrate = false) {
+    film.pause();
     resetPrint();
     if (celebrate) flash();
     const images = [...track.querySelectorAll('img[data-src]')];
@@ -148,6 +178,7 @@ if (roll) {
     error.textContent = '';
     input.removeAttribute('aria-invalid');
     roll.dataset.cameraState = 'locked';
+    syncFilm();
     track.inert = true;
     track.setAttribute('aria-hidden', 'true');
     controls.inert = true;

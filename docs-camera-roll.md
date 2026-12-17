@@ -2,7 +2,9 @@
 
 The homepage shows an illustrated instant camera until a visitor enters David’s
 phone number. Tapping the camera or submitting a wrong number produces a
-downloadable PNG from the public city sketches. The browser makes the print
+downloadable PNG from the public city sketches, with a note beneath the city.
+The public San Francisco film plays once when the camera comes into view.
+Reduced motion and data-saving modes use the still frame. The browser makes the print
 locally without using the submitted number or any photos from the roll. This is a familiarity check, not proof of friendship or identity.
 The accepted number follows `person.phone` in `lib/resume-data.json`.
 
