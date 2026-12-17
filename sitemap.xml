@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url><loc>https://davidgabeau.com/</loc>
-    <lastmod>2026-12-16T23:00:53-08:00</lastmod>
+    <lastmod>2026-12-17T08:26:59-08:00</lastmod>
     <image:image><image:loc>https://davidgabeau.com/images/notebook/san-francisco.webp</image:loc></image:image></url>
   <url><loc>https://davidgabeau.com/sse</loc>
     <lastmod>2026-12-16T22:46:28-08:00</lastmod>
@@ -56,23 +56,23 @@
   <url><loc>https://davidgabeau.com/resume</loc>
     <lastmod>2026-12-16T09:36:16-08:00</lastmod></url>
   <url><loc>https://davidgabeau.com/writing</loc>
-    <lastmod>2026-12-16T22:46:28-08:00</lastmod></url>
+    <lastmod>2026-12-17T08:26:59-08:00</lastmod></url>
   <url><loc>https://davidgabeau.com/writing/why-expressive-voice-models-laugh-at-nothing</loc>
-    <lastmod>2026-12-16T22:46:28-08:00</lastmod></url>
+    <lastmod>2026-12-17T08:26:59-08:00</lastmod></url>
   <url><loc>https://davidgabeau.com/writing/what-agents-can-learn-from-working-together</loc>
-    <lastmod>2026-12-16T22:46:28-08:00</lastmod>
+    <lastmod>2026-12-17T08:26:59-08:00</lastmod>
     <image:image><image:loc>https://davidgabeau.com/writing/what-agents-can-learn-from-working-together/images/software-world-overview.webp</image:loc></image:image>
     <image:image><image:loc>https://davidgabeau.com/writing/what-agents-can-learn-from-working-together/images/communication-experiment.webp</image:loc></image:image>
     <image:image><image:loc>https://davidgabeau.com/writing/what-agents-can-learn-from-working-together/images/task-discovery.webp</image:loc></image:image></url>
   <url><loc>https://davidgabeau.com/writing/serendipities-in-san-francisco</loc>
-    <lastmod>2026-12-16T22:46:28-08:00</lastmod>
+    <lastmod>2026-12-17T08:26:59-08:00</lastmod>
     <image:image><image:loc>https://davidgabeau.com/writing/serendipities-in-san-francisco/images/conduit-research.jpg</image:loc></image:image>
     <image:image><image:loc>https://davidgabeau.com/writing/serendipities-in-san-francisco/images/one-way-summit.jpg</image:loc></image:image>
     <image:image><image:loc>https://davidgabeau.com/writing/serendipities-in-san-francisco/images/sf-compute.jpg</image:loc></image:image></url>
   <url><loc>https://davidgabeau.com/writing/building-cosign</loc>
-    <lastmod>2026-12-16T22:46:28-08:00</lastmod></url>
+    <lastmod>2026-12-17T08:26:59-08:00</lastmod></url>
   <url><loc>https://davidgabeau.com/writing/zumi-learnings</loc>
-    <lastmod>2026-12-16T22:46:28-08:00</lastmod>
+    <lastmod>2026-12-17T08:26:59-08:00</lastmod>
     <image:image><image:loc>https://davidgabeau.com/writing/zumi-learnings/images/characters.jpg</image:loc></image:image>
     <image:image><image:loc>https://davidgabeau.com/writing/zumi-learnings/images/home-screen.jpg</image:loc></image:image>
     <image:image><image:loc>https://davidgabeau.com/writing/zumi-learnings/images/product-world.jpg</image:loc></image:image>
@@ -80,7 +80,7 @@
     <image:image><image:loc>https://davidgabeau.com/writing/zumi-learnings/images/holiday-story.jpg</image:loc></image:image>
     <image:image><image:loc>https://davidgabeau.com/writing/zumi-learnings/images/tiktok.jpg</image:loc></image:image></url>
   <url><loc>https://davidgabeau.com/writing/crypto-broadband-moment</loc>
-    <lastmod>2026-12-16T22:46:28-08:00</lastmod></url>
+    <lastmod>2026-12-17T08:26:59-08:00</lastmod></url>
   <url><loc>https://davidgabeau.com/writing/pearl</loc>
-    <lastmod>2026-12-16T22:46:28-08:00</lastmod></url>
+    <lastmod>2026-12-17T08:26:59-08:00</lastmod></url>
 </urlset>
