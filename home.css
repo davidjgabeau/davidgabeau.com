@@ -10,6 +10,12 @@
   --muted: #6b685e;
   --blue: #a6482d;
   --paper: #faf9f5;
+  /* Shared roles for the timeline, projects and reading list. */
+  --section-size: clamp(2.75rem, 4.3vw, 3.375rem);
+  --entry-size: 1.3125rem;
+  --copy-size: 1.0625rem;
+  --date-size: .8125rem;
+  --entry-gap: 40px;
   --ease-out: cubic-bezier(.23,1,.32,1);
   -webkit-text-size-adjust: 100%;
 }
@@ -67,16 +73,20 @@
 }
 .home .editorial-section {
   display: grid; grid-template-columns: var(--gutter) minmax(0,1fr); gap: 0;
-  padding: 41px 0 64px; margin: 0; border-top: 1px solid var(--line);
+  padding: 48px 0 64px; margin: 0; border-top: 1px solid var(--line);
 }
 .home .career {--axis: calc(var(--gutter) - 43px); padding: 6px 0 64px; margin: 0}
 .home .career-header {border: 0; margin: 0 0 48px; padding: 0}
-.home .section-label, .home .subsection-label {display: block; margin: 0; font: 400 11px/1.45 var(--mono) !important; letter-spacing: .095em !important; color: var(--muted) !important; text-transform: uppercase}
-.home .editorial-section > .section-label {padding-top: 10px}
-.home .career-heading {
-  max-width: none;
-  font: 400 clamp(46px,calc(var(--axis) * .355),61px)/1.02 var(--serif) !important;
-  letter-spacing: -.023em !important;
+.home .career-heading,
+.home .editorial-section > .section-label {
+  display: block; margin: 0; max-width: none;
+  font: 400 var(--section-size)/1.05 var(--serif) !important;
+  letter-spacing: -.022em !important; color: var(--ink) !important; text-transform: none;
+}
+.home .editorial-section > .section-label {align-self: start; padding: 0}
+.home .subsection-label, .home .camera-heading .section-label {
+  display: block; margin: 0; font: 400 .75rem/1.5 var(--mono) !important;
+  letter-spacing: .075em !important; color: var(--muted) !important; text-transform: uppercase;
 }
 
 /* The arrowhead sits 30px into the drawing. Keep it over the first timeline marker. */
@@ -86,7 +96,7 @@
 }
 .home .timeline {margin: 0}
 .home .timeline-entry {
-  position: relative; margin: 0; padding-bottom: 40px; display: grid;
+  position: relative; margin: 0; padding-bottom: var(--entry-gap); display: grid;
   grid-template-columns: var(--gutter) minmax(0,1fr); gap: 0; max-width: none !important;
 }
 .home .timeline-entry:last-child {padding-bottom: 0}
@@ -97,18 +107,27 @@
   transform: translate(-4px,-50%); box-shadow: 0 0 0 4px var(--paper);
 }
 .timeline-entry.current::after {background: var(--pencil); border-color: var(--pencil); box-shadow: 0 0 0 4px var(--paper),0 0 0 5px #c5765e55}
-.home .timeline-entry .year {padding-top: 8px; text-transform: none; letter-spacing: .015em !important; font-size: 13px !important}
+.home .timeline-entry .year {padding-top: 5px; text-transform: none}
 .home .current .year {color: var(--pencil) !important}
-.home .timeline-role {margin: 0 0 8px; gap: 11px; font-size: 21px !important; letter-spacing: -.025em !important; line-height: 1.36 !important}
-.timeline-role > span > span {font-size: .88em; color: var(--muted); font-weight: 400; letter-spacing: -.015em}
-.home .timeline-icon {margin-top: 2px; border-radius: 5px}
-.home .timeline-entry p,.home #projects .project-subsection .meta:not(.meta-links) {
-  font-size: 16.5px; line-height: 1.62; color: var(--secondary); max-width: 67ch !important; letter-spacing: -.006em; text-wrap: pretty;
+.home .timeline-role, .home #projects .project-name {
+  display: flex; align-items: flex-start; gap: .48em; margin: 0 0 8px;
+  font: 500 var(--entry-size)/1.35 var(--sans) !important; letter-spacing: -.02em !important;
+}
+.home #projects .project-name {width: fit-content; max-width: 100%}
+.home .timeline-icon, .home .project-mark {
+  flex: none; width: 1.125em; height: 1.125em; margin-top: .1125em; object-fit: contain;
+}
+.home .timeline-icon {border-radius: 5px}
+.timeline-role > span > span {display: inline-block; font-size: .88em; color: var(--muted); font-weight: 400; letter-spacing: -.015em}
+.home .timeline-entry p, .home #projects .meta:not(.meta-links) {
+  font-size: var(--copy-size); line-height: 1.6; color: var(--secondary);
+  max-width: 62ch !important; letter-spacing: normal; text-wrap: pretty;
 }
 .home .timeline-entry p a,.home .meta:not(.meta-links) a {color: var(--ink); text-decoration: underline; text-decoration-color: #c0bbb0; border: 0}
 .home .timeline-entry a:hover,.home #projects a:hover {color: var(--pencil); text-decoration-color: currentColor}
 .field-notes {display: flex; flex-wrap: wrap; column-gap: 24px}
 .field-note {display: inline-flex; gap: 7px; align-items: baseline; margin-top: 12px; color: #8f412d; font-size: 14px; line-height: 1.45; font-weight: 400}
+.field-note span, .home .writing-list a, .home .project-name span {text-wrap: balance}
 .field-note:hover {text-decoration: none}
 .field-note:hover span {text-decoration: underline; text-underline-offset: 3px}
 .home .career .skyline {left: -1%; right: auto; top: 39px; bottom: auto; width: min(132px, calc(var(--gutter) - 71px)); opacity: .64}
@@ -118,17 +137,15 @@
 .home #projects .section-body {max-width: 735px}
 
 .company-intro {padding: 0 0 12px}
-.company-intro h3 {margin: -5px 0 10px; font: 400 40px/1.15 var(--serif) !important; letter-spacing: -.015em !important}
-.company-intro h3 a {display: inline-flex; align-items: center; gap: 12px; font: inherit}
-.company-intro h3 img {object-fit: contain; padding: 2px}
-.company-intro h3 a svg.direction {align-self: flex-start; width: .56em; height: .56em; margin: .11em 0 0 -.17em; color: var(--direction-ink)}
-.company-intro p {color: var(--secondary); font-size: 18px; line-height: 1.5}
+.company-intro h3 {margin: 0 0 8px; font: 500 1.625rem/1.3 var(--sans) !important; letter-spacing: -.025em !important}
+.company-intro h3 a {display: inline-flex; align-items: center; gap: .4em; font: inherit}
+.company-intro h3 img {object-fit: contain; width: 1.125em; height: 1.125em}
+.company-intro h3 a svg.direction {align-self: flex-start; width: .76em; height: .76em; margin: .14em 0 0 -.3em; color: var(--direction-ink)}
+@media (min-width: 761px) {
+  .home #projects .section-body {padding-top: calc(var(--section-size) * .2)}
+  .home #writing .section-body {padding-top: calc(var(--section-size) * .33)}
+}
 
-.home #projects .products .subsection-label {color: var(--pencil) !important}
-.home #projects .products {padding-bottom: 38px}
-.home #projects .products .bullet-list li > a {font-size: 23px}
-.home #projects .side-projects .bullet-list li > a {font-size: 18px}
-.home #projects .side-projects .meta {font-size: 15.5px; line-height: 1.56}
 .project-with-film {
   display: grid; grid-template-columns: minmax(0,1fr) min(32%,220px);
   grid-template-rows: auto 1fr; column-gap: clamp(18px,3vw,32px); align-items: start;
@@ -151,12 +168,11 @@
 .playback-help {position: absolute; inset: 6px 6px auto; color: white; background: #0a171fef; padding: 12px; font-size: 14px}
 .playback-help a {text-decoration: underline}
 .cinema:focus-within {outline: 2px solid var(--pencil); outline-offset: 5px}
-.home #projects .project-subsection {margin: 0; padding: 28px 0; border-top: 0}
-.home #projects .project-subsection.side-projects {padding-bottom: 0}
-.home #projects .subsection-label {margin-bottom: 18px}
+.home #projects .project-subsection {margin: 0; padding: 28px 0 0; border-top: 0}
+.home #projects .project-subsection.side-projects {padding-top: 48px}
+.home #projects .subsection-label {margin-bottom: 20px}
 .home .bullet-list li,.home .writing-list li {max-width: none !important; margin: 0}
-.home .bullet-list li + li {margin-top: 27px}
-.home .bullet-list li > a {display: inline-block; font-size: 21px; letter-spacing: -.025em; margin-bottom: 5px}
+.home .bullet-list li + li {margin-top: var(--entry-gap)}
 .home #projects .meta-links {
   display: flex; flex-wrap: wrap; align-items: center; gap: 2px 20px;
   font-size: 14px !important; margin-top: 9px; line-height: 1.55;
@@ -180,13 +196,16 @@
 .home .field-note svg.direction {margin: 0; width: 16px; height: 16px; align-self: flex-start; margin-top: 2px}
 
 .home #writing {padding-bottom: 10px; margin: 0}
-.home #writing .section-label {padding-top: 7px}
-.home .writing-list li {font-size: 18px; padding: 19px 0; letter-spacing: -.016em}
-.home .writing-list .date {font: 400 12px/1.5 var(--mono) !important}
+.home .writing-list li {font-size: 1.125rem; padding: 18px 0; letter-spacing: -.01em}
+.home .writing-list .date, .home .timeline-entry .year {
+  font: 400 var(--date-size)/1.45 var(--mono) !important;
+  font-variant-numeric: tabular-nums; letter-spacing: 0 !important; white-space: nowrap;
+}
 .home .writing-list a:hover {color: var(--pencil)}
 .home .archive summary,.home .archive-close {font: 400 14px/1.6 var(--sans); letter-spacing: normal; padding-block: 7px}
 .home .camera-roll {margin-top: 72px}
 .home .site-footer {gap: 24px}
+.home .site-footer > span {white-space: nowrap}
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
   .play-film span {transition: transform 180ms var(--ease-out)}
   .play-film:hover span {transform: scale(1.04)}
@@ -199,14 +218,20 @@
   .home .career-header {margin-bottom: 34px}
   .home .career .skyline {width: 115px}
   .home .career .ghost {left: 3%}
-  .home .timeline-entry .year {font-size: 12px !important}
 
   .study-silver-spring {width: 88px}
   .study-boston {width: 93px}
   .pencil-study figcaption {font-size: 14px !important}
 }
 @media (max-width: 760px) {
-  .home {--edge: clamp(20px,6vw,42px)}
+  .home {
+    --edge: clamp(20px,6vw,42px);
+    --section-size: clamp(2.5rem, 10.5vw, 2.75rem);
+    --entry-size: 1.1875rem;
+    --copy-size: 1rem;
+    --date-size: .75rem;
+    --entry-gap: 32px;
+  }
   .home .site-header {padding: 17px 0 14px; gap: 12px}
   .home .site-header nav {gap: clamp(14px,4vw,22px)}
   .home .site-header nav a {font-size: 13px !important}
@@ -229,32 +254,25 @@
   .study-silver-spring {top: -3px}
   .study-boston {width: 47px; top: -25px}
   .study-nyu {width: 72px; top: 9px}
-  .study-venice {top: 5px; width: 115px}
   .study-exeter {top: 4px; width: 83px}
-  .company-intro h3 {font-size: 34px !important}
-  .company-intro h3 img {width: 29px; height: 29px}
-  .company-intro p {font-size: 17px}
-  .home #projects .products .bullet-list li > a {font-size: 21px}
+  .company-intro h3 {font-size: 1.4375rem !important}
+  .home #projects .project-subsection.side-projects {padding-top: 40px}
+  .study-venice {top: 25px; width: 84px}
   .project-with-film {display: block}
   .project-film {width: min(205px,73%); margin-top: 14px}
   .home .editorial-section {display: block; padding-block: 28px 44px}
   .home .career {--axis: 5px; padding-block: 16px 44px}
-  .home .career-header {display: block; margin: 0 0 29px}
-  .home .editorial-section > .section-label,.home #writing .section-label {padding: 0; margin: 0 0 19px}
-  .home .career-heading {font-size: clamp(40px,11.5vw,48px) !important; padding-right: 86px}
-  .home .timeline-entry {grid-template-columns: minmax(0,1fr); padding: 0 0 33px 27px; gap: 9px}
+  .home .career-header, .home .editorial-section > .section-label {display: block; margin: 0 0 28px}
+  .home .career-heading, .home .editorial-section > .section-label {padding-right: 84px}
+  .home .timeline-entry {grid-template-columns: minmax(0,1fr); padding: 0 0 var(--entry-gap) 24px; gap: 8px}
   .home .timeline-entry:last-child {padding-bottom: 0}
-  .home .timeline-entry .year {padding: 0; line-height: 16px !important}
+  .home .timeline-entry .year {padding: 0; line-height: 16px !important; justify-self: start}
   .timeline-entry:not(:last-child)::before,.timeline-entry::after {top: 8px}
   .timeline-entry:not(:last-child)::before {bottom: -8px}
-  .home .timeline-role {font-size: 19px !important; gap: 9px; margin-bottom: 7px}
-  .home .timeline-role > span > span {font-size: 16px}
-  .home .timeline-icon {width: 21px; height: 21px; flex-basis: 21px}
-  .home .timeline-entry p,.home #projects .project-subsection .meta:not(.meta-links) {font-size: 16px; line-height: 1.55}
-  .home .timeline-entry .field-note {padding: 6px 0; margin-top: 6px}
+  .home .timeline-role > span > span {font-size: 1rem}
+  .home .timeline-entry .field-note {max-width: 100%; padding: 6px 0; margin-top: 6px}
   .home .career .margin-study {display: none}
-  .home .writing-list li {font-size: 16px; gap: 12px; grid-template-columns: minmax(0,1fr) 66px}
-  .home .writing-list .date {font-size: 11px !important}
+  .home .writing-list li {font-size: var(--copy-size); gap: 12px; grid-template-columns: minmax(0,1fr) max-content}
   .cinema {margin: 18px 0 0; border-radius: 5px}
   .play-film span {padding: 7px 11px; gap: 5px; font-size: 12px; bottom: 6%; right: 4%}
   .play-film small {font-size: 10px}
@@ -321,28 +339,18 @@ html:has(.film-viewer[open]) {overflow: hidden; overscroll-behavior: none}
   @starting-style { .film-viewer.from-pointer[open] {opacity: 0; transform: scale(.96)} }
 }
 
-/* Align the marks with their titles, keeping Tapestry one size above its products. */
-.home #projects .bullet-list li > a.project-name {
-  display: inline-flex; gap: .44em; align-items: center; max-width: 100%;
-  vertical-align: top; line-height: 1.32; margin-bottom: 8px;
-}
-.project-mark {flex: none; object-fit: contain}
 .mark-primitives, .mark-sse {padding: 2px}
-@media (max-width: 700px) {
-  .products .project-mark {width: 23px; height: 23px}
-  .side-projects .project-mark {width: 21px; height: 21px}
-}
 
 /* A field note inside the Tapestry product list. */
 .home .intro-copy a {text-decoration:underline;text-decoration-color:#c0bbb0;color:inherit}
 .home #projects .products .bullet-list li > a.zumi-study {
  display:flex;align-items:center;gap:16px;width:fit-content;margin-top:18px;border:0;
- font:400 clamp(24px,3.1vw,31px)/1.12 var(--serif);letter-spacing:-.015em;text-decoration:none;color:var(--ink);
+ font:400 clamp(1.375rem,2vw,1.625rem)/1.2 var(--serif);letter-spacing:-.015em;text-decoration:none;color:var(--ink);
 }
 .primitives-study img {border-radius:4px}
 .home #career p.wind-down {margin-top:.65em}
 .zumi-study span {text-wrap:balance}
-.zumi-study img {width:76px;height:auto;transform:rotate(-8deg);flex:none}
+.zumi-study img {width:64px;height:auto;transform:rotate(-8deg);flex:none}
 .zumi-study .study-tail {white-space: nowrap}
 .zumi-study .study-tail svg.direction {width:.72em;height:.72em;margin-left:.23em;vertical-align:-.015em;color:#2d6557}
 @media(prefers-reduced-motion:no-preference){
