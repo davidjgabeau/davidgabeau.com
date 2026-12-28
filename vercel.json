@@ -1,5 +1,6 @@
 {
   "rewrites": [
+    { "source": "/positive-futures", "destination": "/positive-futures/index.html" },
     { "source": "/sse", "destination": "/sse/index.html" },
     { "source": "/primitives", "destination": "/primitives/index.html" },
     { "source": "/zumi/voice", "destination": "/zumi/voice/index.html" },
@@ -30,6 +31,7 @@
   "buildCommand": "npm run build:discovery && npm run check:discovery && node scripts/check-resume.mjs && node scripts/build-public.mjs && node scripts/check-camera-roll.mjs",
   "trailingSlash": false,
   "redirects": [
+    { "source": "/positive-futures/index.html", "destination": "/positive-futures", "permanent": true },
     { "source": "/", "has": [{ "type": "host", "value": "www.davidgabeau.com" }], "destination": "https://davidgabeau.com/", "permanent": true },
     { "source": "/sse/index.html", "destination": "/sse", "permanent": true },
     { "source": "/primitives/index.html", "destination": "/primitives", "permanent": true },
