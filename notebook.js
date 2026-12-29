@@ -1,47 +1,9 @@
 // Native links and disclosures work without JavaScript; motion is progressive enhancement.
-const track = document.querySelector('#camera-track');
-const cameraRoll = document.querySelector('#camera-roll');
-const controls = [...document.querySelectorAll('[data-scroll]')];
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-function updateControls() {
-  if (!track) return;
-  if (cameraRoll?.dataset.cameraState !== 'open') {
-    controls.forEach(button => { button.disabled = true; });
-    return;
-  }
-  const max = track.scrollWidth - track.clientWidth;
-  for (const button of controls) {
-    button.disabled = Number(button.dataset.scroll) < 0 ? track.scrollLeft <= 2 : track.scrollLeft >= max - 2;
-  }
-}
-for (const button of controls) {
-  button.addEventListener('click', () => {
-    track.scrollBy({left: Number(button.dataset.scroll) * track.clientWidth * .75, behavior: reducedMotion.matches ? 'instant' : 'smooth'});
-  });
-}
-if (track) {
-  track.addEventListener('scroll', updateControls, {passive:true});
-  new ResizeObserver(updateControls).observe(track);
-  updateControls();
-}
-const photos = [...document.querySelectorAll('.photo-reveal')];
-function setPhotoReveal(button, reveal) {
-  button.setAttribute('aria-pressed', String(reveal));
-  button.setAttribute('aria-label', `${reveal ? 'Show sketch' : 'Reveal photograph'}: ${button.dataset.caption}`);
-}
-for (const button of photos) {
-  button.addEventListener('click', () => {
-    const reveal = button.getAttribute('aria-pressed') !== 'true';
-    // A deliberate tap takes precedence over automatic reveals.
-    mobileRevealed.add(button);
-    photoObserver?.unobserve(button);
-    setPhotoReveal(button, reveal);
-  });
-}
 
 // A single observer gives the notebook a gentle, one-time arrival as it is read.
 // Content stays visible if JavaScript, observers, or animation are unavailable.
-const motionSelector = '.timeline-entry, .margin-study img, .camera-heading, .photo-reveal';
+const motionSelector = '.timeline-entry, .margin-study img';
 const motionTargets = [...document.querySelectorAll(motionSelector)];
 const arrived = new WeakSet();
 const activeMotion = new Set();
@@ -127,35 +89,6 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) for (const animation of activeMotion) animation.finish();
 });
 observeArrivals();
-
-// On small screens, scrolling replaces hover: each photograph develops once
-// when most of it is visible, including while swiping the horizontal camera roll.
-const mobileView = window.matchMedia('(max-width: 700px)');
-const mobileRevealed = new WeakSet();
-let photoObserver;
-function observeMobilePhotos() {
-  photoObserver?.disconnect();
-  if (cameraRoll?.dataset.cameraState !== 'open') return;
-  if (!mobileView.matches || reducedMotion.matches || !('IntersectionObserver' in window)) return;
-  photoObserver = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting || entry.intersectionRatio < .65 || mobileRevealed.has(entry.target)) continue;
-      mobileRevealed.add(entry.target);
-      photoObserver.unobserve(entry.target);
-      setPhotoReveal(entry.target, true);
-    }
-  }, {threshold: .65});
-  photos.forEach(photo => {
-    if (!mobileRevealed.has(photo)) photoObserver.observe(photo);
-  });
-}
-mobileView.addEventListener('change', observeMobilePhotos);
-reducedMotion.addEventListener('change', observeMobilePhotos);
-observeMobilePhotos();
-cameraRoll?.addEventListener('camera:unlocked', () => {
-  updateControls();
-  observeMobilePhotos();
-});
 
 // Without modal support (or JavaScript), leave the native inline player intact.
 function setupFilm(cinema) {

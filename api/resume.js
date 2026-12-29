@@ -10,6 +10,7 @@ export default function handler(request, response) {
   const url = new URL(request.url || '/resume', 'https://davidgabeau.com');
   const view = normalizeView(url.searchParams.get('view'));
   response.setHeader('Content-Type', 'text/html; charset=utf-8');
+  response.setHeader('X-Robots-Tag', 'noindex, nofollow');
   // Vercel's cache key includes the URL query string, so view responses stay independent.
   response.setHeader('Cache-Control', 'public, max-age=0, s-maxage=3600, stale-while-revalidate=60');
   response.statusCode = 200;

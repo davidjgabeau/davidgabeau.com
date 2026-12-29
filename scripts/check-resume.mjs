@@ -60,8 +60,8 @@ for (const [key,view] of Object.entries(data.views)) {
   assert(html.includes('<a href="https://davidgabeau.com/writing/zumi-learnings"><strong>1.84M</strong></a>'));
   assert(html.includes('<title>'+escapeHtml(view.title)+'</title>'));
   assert(html.includes('rel="canonical" href="https://davidgabeau.com/resume"'));
-  assert(html.includes('name="robots" content="index, follow'));
-  assert(!/noindex|<iframe\b/.test(html));
+  assert(html.includes('name="robots" content="noindex, nofollow'));
+  assert(!/<iframe\b/.test(html));
   assert.deepEqual([...html.matchAll(/data-accomplishment="([^"]+)"/g)].map(m=>m[1]).sort(),allAccomplishments);
   for (const job of data.experience) {
     assert(html.includes(escapeHtml(job.title)));
@@ -88,6 +88,7 @@ for (const [key,view] of Object.entries(data.views)) {
     const response={setHeader:(k,v)=>{headers[k]=v},end:value=>{body=value}};
     handler({method,url:`/resume?view=${key}`},response);
     assert.equal(response.statusCode,200);assert.equal(headers['Content-Type'],'text/html; charset=utf-8');
+    assert.match(headers['X-Robots-Tag'], /noindex/);
     assert.equal(body,method==='GET'?html:undefined);
   }
   for (const [,href] of html.matchAll(/(?:href|src)="([^"\s]+)"/g)) {
@@ -109,7 +110,10 @@ assert.deepEqual(config.rewrites.find(r=>r.source==='/resume'),{source:'/resume'
 assert(!config.redirects.some(r=>r.source==='/resume'));
 assert((await fs.readFile('David_Gabeau_Resume.pdf')).equals(await fs.readFile('.'+pdfUrl('combined'))));
 assert((await fs.readFile('resume.pdf')).equals(await fs.readFile('.'+pdfUrl('combined'))));
-assert((await fs.readFile('sitemap.xml','utf8')).includes('<loc>https://davidgabeau.com/resume</loc>'));
+assert(!(await fs.readFile('sitemap.xml','utf8')).includes('<loc>https://davidgabeau.com/resume</loc>'));
+for (const rule of config.headers.filter(rule => rule.source.endsWith('.pdf') && /resume/i.test(rule.source))) {
+  assert(rule.headers.some(h=>h.key==='X-Robots-Tag' && h.value.includes('noindex')),rule.source);
+}
 const invalidResponse={setHeader(){},end(body){this.body=body;}};handler({method:'GET',url:'/resume?view=%3Cscript%3E'},invalidResponse);assert.equal(invalidResponse.body,renderResume());
 const postResponse={setHeader(){},end(body){this.body=body;}};handler({method:'POST',url:'/resume'},postResponse);assert.equal(postResponse.statusCode,405);
 console.log('Resume checks passed: three complete SSR views, reconciled titles/dates, all accomplishments retained, distinct ordering, stable schemas, safe query handling, local links, two-page PDF manifests, and source/PDF parity.');

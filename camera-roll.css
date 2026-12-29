@@ -1,0 +1,85 @@
+/* The locked colors are synthetic. No photograph is a public thumbnail. */
+.roll-frame {
+  display: grid; position: relative; isolation: isolate; border-radius: 24px;
+  overflow: hidden; background: #f4f3ef; color: #191a1b;
+}
+.roll-grid, .roll-gate {grid-area: 1 / 1}
+.roll-grid {
+  display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 4px;
+  list-style: none; padding: 0; margin: 0; align-self: center;
+}
+.roll-grid li {
+  aspect-ratio: 1; min-width: 0; position: relative; overflow: hidden;
+  border-radius: 4px; background-color: #dcdcd7;
+}
+.roll-grid li::before {
+  content: ''; position: absolute; inset: -14%; pointer-events: none;
+  background:
+    radial-gradient(ellipse 30% 46% at var(--x,60%) 66%, var(--near), transparent 95%),
+    radial-gradient(ellipse 76% 48% at 5% 90%, var(--ground), transparent 92%),
+    linear-gradient(var(--angle,166deg), var(--sky) 20%, var(--light) 47%, var(--shade) 56%, var(--ground) 82%);
+  filter: blur(13px);
+}
+.roll-grid li:nth-child(1) {--sky:#83b5d1;--light:#ffefd3;--shade:#e29569;--ground:#475e68;--near:#354131;--x:83%}
+.roll-grid li:nth-child(2) {--sky:#9d8f70;--light:#f5d1b3;--shade:#ab614c;--ground:#392e32;--near:#ffe0b1;--x:35%;--angle:65deg}
+.roll-grid li:nth-child(3) {--sky:#45554d;--light:#96ab9a;--shade:#eacba6;--ground:#525248;--near:#df7e4b}
+.roll-grid li:nth-child(4) {--sky:#94b7da;--light:#ffeaca;--shade:#ca905f;--ground:#a37654;--near:#324a65}
+.roll-grid li:nth-child(5) {--sky:#7895ac;--light:#f2e3cc;--shade:#7a9aa1;--ground:#417784;--near:#f5b393;--x:80%;--angle:195deg}
+.roll-grid li:nth-child(6) {--sky:#414342;--light:#f7c197;--shade:#db8655;--ground:#543231;--near:#432729;--x:40%;--angle:120deg}
+.roll-grid li:nth-child(7) {--sky:#cbd9bd;--light:#92a07d;--shade:#244d46;--ground:#789e9b;--near:#fce1ae;--x:34%;--angle:210deg}
+.roll-grid li:nth-child(8) {--sky:#545557;--light:#edc3a1;--shade:#b66f51;--ground:#503532;--near:#d89769;--angle:42deg}
+.roll-grid li:nth-child(9) {--sky:#518797;--light:#f9f3df;--shade:#99b9b8;--ground:#214a5b;--near:#203c51}
+.roll-grid li:nth-child(10) {--sky:#ffc8ac;--light:#f1a975;--shade:#955f46;--ground:#3d3736;--near:#a7ad87}
+.roll-grid li:nth-child(11) {--sky:#d7bfa4;--light:#ede4cd;--shade:#a7a758;--ground:#344638;--near:#8d643c;--x:32%;--angle:156deg}
+.roll-grid li:nth-child(12) {--sky:#7aa5ca;--light:#f0e4d5;--shade:#cf9167;--ground:#63524b;--near:#974c32;--angle:197deg}
+.roll-frame button {display:grid;place-items:center;cursor:pointer;border:0;padding:0;color:inherit}
+.roll-frame :is(.roll-tile,.roll-close) {position:absolute;inset:0;width:100%;height:100%;background:none}
+.roll-tile img {display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.roll-grid[inert] button, .roll-gate[hidden], .roll-grid:not([inert]) li:last-child::before {display:none}
+.roll-frame .roll-close {background:#e9e9e7;align-content:center;gap:8px;font:500 14px/1.2 var(--sans)}
+.roll-frame button:focus-visible {outline:3px solid white;outline-offset:-5px;box-shadow:inset 0 0 0 7px #1f6458}
+.roll-gate {
+  position: relative; place-self: center; text-align:center; margin:14px 0;
+  width:min(356px,calc(100% - 36px)); padding:24px 25px 25px;
+  border-radius:28px; background:rgba(252,252,250,.94);
+  border:1px solid #ffffffb3; box-shadow:0 8px 28px #1c232920,0 2px 5px #191c2610,inset 0 1px #ffffff8c;
+}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  .roll-gate {background:rgba(251,251,249,.79); -webkit-backdrop-filter:blur(25px) saturate(130%);backdrop-filter:blur(25px) saturate(130%)}
+}
+.roll-gate .roll-lock {display:block;margin:0 auto 10px;width:29px;height:29px;stroke-width:1.7}
+.home #camera-title {font:500 26px/1.15 var(--sans) !important;letter-spacing:-.035em !important;margin:0}
+#roll-copy {font:400 15px/1.4 var(--sans);letter-spacing:-.01em;text-wrap:balance;margin:7px auto 18px;color:#454649}
+.roll-input {display:flex;align-items:center;padding:4px 4px 4px 16px;background:#fffffff2;border-radius:30px;box-shadow:0 1px 3px #0001,inset 0 0 0 1px #0001}
+.roll-input:focus-within {outline:3px solid #215e54;outline-offset:2px}
+.roll-input input {flex:1;min-width:0;width:0;padding:0;border:none;outline:none;background:none;color:inherit;font:400 16px/1.35 var(--sans)}
+.roll-input input::placeholder {color:#696c70;opacity:1}
+.roll-input button {flex:none;width:44px;height:44px;border-radius:50%;background:#20594f;color:white}
+.roll-input button:hover {background:#163d36}
+.roll-input button:disabled {opacity:.55;cursor:progress}
+#camera-error:not(:empty) {margin:12px 0 0;font:500 14px/1.35 var(--sans);color:#93291c}
+.roll-viewer {background:#141415;color:white;border:0;border-radius:20px;padding:0;margin:auto;width:min(92vw,990px);max-height:95dvh}
+.roll-viewer::backdrop {background:rgb(10 11 12 / 82%)}
+.roll-full {display:block;width:100%;height:min(68dvh,78vw);object-fit:contain;touch-action:pan-y pinch-zoom;background:#090909}
+.roll-tools {display:flex;align-items:center;gap:10px;padding:9px 12px;font:400 14px/1.4 var(--sans)}
+.roll-tools button {display:grid;place-items:center;border:0;background:#333336;color:white;padding:0 12px;height:44px;min-width:44px;border-radius:23px;font:500 14px var(--sans);cursor:pointer}
+.roll-tools button:is(:hover,[aria-pressed=true]) {background:#f6f6f6;color:#191919}
+.roll-count {margin:0 auto 0 6px;font-variant-numeric:tabular-nums}
+.roll-caption {flex:1;text-align:center;text-wrap:balance}
+html:has(.roll-viewer[open]) {overflow:hidden}
+@media(max-width:1010px){.roll-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:620px){
+  .roll-frame {border-radius:19px}
+  .roll-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+  .roll-gate {padding:20px 16px; border-radius:23px}
+  .home #camera-title {font-size:24px !important}
+  #roll-copy {font-size:14px}
+  .roll-frame .roll-close {font-size:12px;gap:4px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .roll-tile img,.roll-input button {transition:transform .28s var(--ease-out)}
+  .roll-input button:active {transform:scale(.92)}
+  .roll-viewer[open],.roll-grid:not([inert]) .roll-tile {animation:roll-in .22s var(--ease-out)}
+  @keyframes roll-in {from{opacity:0;transform:scale(.985)}}
+  @media(hover:hover){.roll-tile:hover img {transform:scale(1.045)}}
+}

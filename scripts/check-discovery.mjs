@@ -51,7 +51,7 @@ for(const slug of await fs.readdir('writing')){
  }
  count++;
 }
-assert(count>=5);assert.equal((sitemap.match(/<url>/g)||[]).length,count+10);
+assert(count>=5);assert.equal((sitemap.match(/<url>/g)||[]).length,count+9);
 // Cover visible text, share metadata, escaped characters and interactive labels.
 const emDash = /\u2014|&(?:mdash|#0*8212|#x0*2014);?|\\u(?:2014|\{2014\})/i;
 for(const file of ['primitives/index.html','primitives/study.js','primitives/study.css','zumi/index.html','zumi/voice/index.html','zumi/memory/index.html','zumi/continuity/index.html',
@@ -119,7 +119,7 @@ for (const source of [home,filmPage]) {
   await fs.access('.'+new URL(meta(source,'og:image')).pathname);
 }
 await fs.access('.'+new URL(person.image).pathname);
-assert(sitemap.includes('<loc>'+origin+'/resume</loc>'));
+for (const page of [home,sitemap,guide,await read('llms-full.txt')]) assert(!page.includes('/resume'), 'Keep résumé links out of public discovery');
 assert(!sitemap.includes('/anthropic')&&!sitemap.includes('/portfolio')&&!sitemap.includes('/sample'));
 assert(feed.includes('xmlns="http://www.w3.org/2005/Atom"'));
 const api=await read('api/sitemap.js');assert.equal(JSON.parse(api.match(/const sitemap = (.*);/)[1]),sitemap);

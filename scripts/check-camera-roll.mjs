@@ -50,6 +50,13 @@ await assert.rejects(fs.access('public-site/api'));
 await assert.rejects(fs.access('public-site/lib'));
 await assert.rejects(fs.access('public-site/docs-camera-roll.md'));
 const html = await fs.readFile('public-site/index.html', 'utf8');
-assert.equal((html.match(/data-src="\/api\/camera-photo\?/g) || []).length, 22);
+const tiles = [...html.matchAll(/data-src="\/api\/camera-photo\?image=([a-z-]+)"/g)];
+assert.equal(tiles.length, 11);
+assert(!/\ssrc="\/api\/camera-photo/.test(html));
+assert(!html.includes('a closer look'));
+for (const [, name] of tiles) {
+  await fs.access('private/camera-roll/'+name+'.webp');
+  await fs.access('private/camera-roll/'+name+'-sketch.webp');
+}
 assert(!html.includes('src="/images/notebook/sf.webp"'));
 console.log('Camera checks passed: wrong/valid numbers, country codes, same-origin writes, signed expiry, private photos, traversal, no static originals, logout, and 22 protected images.');

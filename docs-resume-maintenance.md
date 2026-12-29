@@ -25,7 +25,8 @@ These facts follow the latest verified product and NVIDIA corporate-development 
 - `/resume?view=product`
 - `/resume?view=investor`
 
-View navigation is ordinary HTML navigation and works without JavaScript. The server returns the complete requested view. All views canonicalize to `/resume` to consolidate search signals; social metadata reflects the shared view. The resume remains absent from the homepage header, as requested.
+View navigation is ordinary HTML navigation and works without JavaScript. The server returns the complete requested view. Keep the direct URLs working. The HTML and PDF responses request noindex.
+Omit résumé links from site navigation, discovery guides, sitemaps and homepage structured data.
 
 ## Updating and validating
 

@@ -2,7 +2,6 @@
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import { origin, parsePage, all, attr, text, markdown } from './discovery-html.mjs';
-import { renderResume } from '../lib/resume-page.js';
 
 const person = {'@type':'Person','@id':origin+'/#person',name:'David Gabeau',url:origin+'/'};
 const site = {'@type':'WebSite','@id':origin+'/#website',name:person.name,url:person.url};
@@ -61,7 +60,7 @@ function addMetadata(page,pages) {
     const profile = graph.find(n=>n['@type']==='ProfilePage');
     profile.dateModified=modified;
     profile.hasPart = [...profile.hasPart,...studies.map(path=>part(urlFor(path),pages.get(path).schemas[0].headline,'Article')),
-      part(origin+'/writing','Writing by David Gabeau','CollectionPage'),part(origin+'/resume','David Gabeau Resume','ProfilePage')];
+      part(origin+'/writing','Writing by David Gabeau','CollectionPage')];
     for (const path of studies) {
       const app = pages.get(path).schemas[0].about;
       profile.mentions.push({...app,'@id':urlFor(path)+'#product',creator:tapestry,subjectOf:ref(urlFor(path)+'#article')});
@@ -135,7 +134,7 @@ export async function publishDiscovery(output) {
   for(const [,url,modified] of sitemap.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)) {
     const route=new URL(url).pathname;
     const file=output+(route==='/'?'':route)+'/index.html';
-    const html=route==='/resume'? renderResume('combined'):await read(file);
+    const html=await read(file);
     pages.set(route,{route,url,modified,file,html,...parsePage(html)});
   }
   assert.equal(pages.size,(sitemap.match(/<url>/g)||[]).length);
@@ -143,8 +142,9 @@ export async function publishDiscovery(output) {
   const targets=new Set();
   for(const page of pages.values()) {
     const {route,html,url,file,doc}=page;
-    const result=route==='/resume'?html:addMetadata(page,pages);
-    if(route!=='/resume') await fs.writeFile(file,result);
+    const result=addMetadata(page,pages);
+    await fs.writeFile(file,result);
+    assert(!result.includes('/resume'), "Unlisted résumé in " + url);
     const parsed=parsePage(result);
     const {meta,schemas}=parsed;
     const title=text(all(doc,'title')[0]);

@@ -142,6 +142,7 @@
     {
       "source": "/David_Gabeau_Resume.pdf",
       "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
         {
           "key": "Content-Disposition",
           "value": "attachment; filename=\"David_Gabeau_Resume.pdf\""
@@ -155,6 +156,7 @@
     {
       "source": "/resume.pdf",
       "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
         {
           "key": "Content-Disposition",
           "value": "attachment; filename=\"David_Gabeau_Resume.pdf\""
@@ -168,6 +170,7 @@
     {
       "source": "/resumes/David_Gabeau_Resume_Combined.pdf",
       "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
         {
           "key": "Content-Disposition",
           "value": "attachment; filename=\"David_Gabeau_Resume_Combined.pdf\""
@@ -181,6 +184,7 @@
     {
       "source": "/resumes/David_Gabeau_Resume_Product.pdf",
       "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
         {
           "key": "Content-Disposition",
           "value": "attachment; filename=\"David_Gabeau_Resume_Product.pdf\""
@@ -194,6 +198,7 @@
     {
       "source": "/resumes/David_Gabeau_Resume_Investor.pdf",
       "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
         {
           "key": "Content-Disposition",
           "value": "attachment; filename=\"David_Gabeau_Resume_Investor.pdf\""

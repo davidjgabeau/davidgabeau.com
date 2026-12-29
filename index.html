@@ -245,13 +245,13 @@
   <link rel="preload" href="/fonts/geist-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/instrument-serif-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/notebook.css?v=instant1">
-  <script src="/notebook.js?v=20261215-lazy-posters" defer></script>
-  <script src="/camera-roll.js?v=instant2" type="module"></script>
+  <script src="/notebook.js?v=20261229" defer></script>
+  <script src="/camera-roll.js?v=20261229" type="module"></script>
   <link rel="stylesheet" href="/typography.css?v=20261009-exeter-caption">
   <link rel="stylesheet" href="/home.css?v=20261228">
   <link rel="alternate" type="application/atom+xml" title="David Gabeau | Essays" href="/feed.xml">
 <link rel="stylesheet" href="/links.css?v=20261216">
-  <link rel="stylesheet" href="/instant.css?v=3">
+  <link rel="stylesheet" href="/camera-roll.css?v=20261229">
 </head>
 <body class="home" id="top">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -436,93 +436,74 @@
               </li></ul></details>
  </div></section>
  </div>
- <section class="camera-roll" id="camera-roll" data-camera-state="locked" aria-labelledby="camera-title">
- <div class="camera-heading"><span id="camera-title" class="section-label">Recent camera roll photos</span><p class="handnote" id="camera-hint">a closer look <svg class="direction down-right" width="18" height="18" aria-hidden="true" focusable="false"><use href="/zumi/icons.svg#arrow-up-right"></use></svg></p><button class="camera-close" type="button" hidden>Close the roll</button><div class="scroll-controls" inert><button type="button" data-scroll="-1" disabled aria-label="Previous photographs" aria-controls="camera-track"><svg class="direction left" width="18" height="18" aria-hidden="true" focusable="false"><use href="/zumi/icons.svg#arrow-left"></use></svg></button><button type="button" data-scroll="1" disabled aria-label="Next photographs" aria-controls="camera-track"><svg class="direction right" width="18" height="18" aria-hidden="true" focusable="false"><use href="/zumi/icons.svg#arrow-right"></use></svg></button></div></div>
- <p class="sr-only" id="camera-instructions">Scroll to explore eleven photographs. Hover, focus, or tap a sketch to reveal the photograph. Use the arrow buttons to browse.</p>
- <div class="camera-stage">
- <div class="camera-veil" aria-labelledby="camera-gate-title">
-  <div class="instant-scene">
-   <svg class="wrist-strap" viewBox="0 0 460 320" fill="none" aria-hidden="true">
-    <path id="thread-loop" d="M99 113C44 89-3 153 61 220S118 306 88 304C53 302 76 239 15 240Q-55 243-100 165" stroke="#973d23" stroke-width="5"/>
-    <use href="#thread-loop" stroke="#f6c6a4" stroke-width="1.6" stroke-dasharray="2 3"/>
-   </svg>
-   <button class="shutter" type="button" aria-label="Take a souvenir picture" aria-describedby="shutter-note">
-    <img src="/images/notebook/pocket-camera.svg" alt="" width="320" height="255" loading="lazy">
-    <span class="lens-light" aria-hidden="true"></span><span class="bulb" aria-hidden="true"></span>
-   </button>
-   <div class="instant-print" aria-hidden="true">
-    <img src="/images/notebook/san-francisco.webp" width="480" height="320" alt="" loading="lazy">
-    <video class="bay-film" muted playsinline preload="none" poster="/films/bay.webp" data-src="/films/bay.mp4"></video>
-    <span>San Francisco</span>
+ <section class="camera-roll" id="camera-roll" data-camera-state="locked" aria-label="Recent camera roll photos">
+  <div class="roll-frame">
+   <ul class="roll-grid" inert aria-hidden="true">
+   <li><button class="roll-tile" type="button" aria-label="View photo 1 of 11" aria-haspopup="dialog" disabled>
+    <img data-src="/api/camera-photo?image=sf" alt="A hotel room overlooking San Francisco" decoding="async">
+   </button></li>
+   <li><button class="roll-tile" type="button" aria-label="View photo 2 of 11" aria-haspopup="dialog" disabled>
+    <img data-src="/api/camera-photo?image=childhood" alt="A childhood portrait on a television" decoding="async">
+   </button></li>
+   <li><button class="roll-tile" type="button" aria-label="View photo 3 of 11" aria-haspopup="dialog" disabled>
+    <img data-src="/api/camera-photo?image=smiles" alt="Two friends smiling with gold teeth" decoding="async">
+   </button></li>
+   <li><button class="roll-tile" type="button" aria-label="View photo 4 of 11" aria-haspopup="dialog" disabled>
+    <img data-src="/api/camera-photo?image=dinner" alt="Friends gathered around a dinner table" decoding="async">
+   </button></li>
+   <li><button class="roll-tile" type="button" aria-label="View photo 5 of 11" aria-haspopup="dialog" disabled>
+    <img data-src="/api/camera-photo?image=sumo" alt="A sumo wrestler in the ring" decoding="async">
+   </button></li>
+   <li><button class="roll-tile" type="button" aria-label="View photo 6 of 11" aria-haspopup="dialog" disabled>
+    <img data-src="/api/camera-photo?image=wedding" alt="A couple dressed up for a celebration" decoding="async">
+   </button></li>
+   <li><button class="roll-tile" type="button" aria-label="View photo 7 of 11" aria-haspopup="dialog" disabled>
+    <img data-src="/api/camera-photo?image=cove" alt="Swimmers in a cove framed by orange cliffs" decoding="async">
+   </button></li>
+   <li><button class="roll-tile" type="button" aria-label="View photo 8 of 11" aria-haspopup="dialog" disabled>
+    <img data-src="/api/camera-photo?image=court" alt="People playing on a colorful basketball court" decoding="async">
+   </button></li>
+   <li><button class="roll-tile" type="button" aria-label="View photo 9 of 11" aria-haspopup="dialog" disabled>
+    <img data-src="/api/camera-photo?image=evening" alt="Two men smiling together with drinks" decoding="async">
+   </button></li>
+   <li><button class="roll-tile" type="button" aria-label="View photo 10 of 11" aria-haspopup="dialog" disabled>
+    <img data-src="/api/camera-photo?image=desert" alt="A portrait on a trail beneath red rock cliffs" decoding="async">
+   </button></li>
+   <li><button class="roll-tile" type="button" aria-label="View photo 11 of 11" aria-haspopup="dialog" disabled>
+    <img data-src="/api/camera-photo?image=horse-beach" alt="A horseback rider along the shoreline" decoding="async">
+   </button></li>
+    <li><button class="roll-close" type="button"><svg class="roll-lock" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3" stroke-linecap="round"/></svg>Lock roll</button></li>
+   </ul>
+   <div class="roll-gate">
+    <svg class="roll-lock" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3" stroke-linecap="round"/></svg>
+    <h2 id="camera-title">Camera Roll</h2>
+    <p id="roll-copy">Enter my phone number to see my recent photos.</p>
+    <form method="post" action="/api/camera-roll" novalidate>
+     <label class="sr-only" for="camera-phone">David’s phone number</label>
+     <div class="roll-input">
+      <input id="camera-phone" name="phone" type="tel" inputmode="tel" enterkeyhint="go" autocomplete="off" maxlength="40" placeholder="Phone number" aria-describedby="roll-copy camera-error" required>
+      <button type="submit" aria-label="Unlock camera roll"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+     </div>
+     <p id="camera-error" role="alert"></p>
+    </form>
+    <noscript>Enable JavaScript to unlock the camera roll.</noscript>
    </div>
-   <span id="shutter-note">try the shutter
-    <svg viewBox="0 0 52 30" fill="none" aria-hidden="true"><path d="M2 26Q40 32 47 4M37 10L48 3L50 15" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-   </span>
   </div>
-  <div class="camera-invitation">
-   <h2 id="camera-gate-title">Know my <em>number?</em></h2>
-   <p class="camera-gate-copy" id="camera-gate-copy">Enter my phone number to see the photos I keep for friends.</p>
-   <form class="camera-form" method="post" action="/api/camera-roll" novalidate>
-    <label class="sr-only" for="camera-phone">David’s phone number</label>
-    <div class="camera-input-row">
-     <input id="camera-phone" name="phone" type="tel" inputmode="tel" enterkeyhint="go" autocomplete="off" maxlength="40" placeholder="David’s phone number" aria-describedby="camera-gate-copy camera-error" required>
-     <button type="submit" aria-label="Open camera roll"><svg class="direction right" width="18" height="18" aria-hidden="true" focusable="false"><use href="/zumi/icons.svg#arrow-right"></use></svg></button>
-    </div>
-    <p id="camera-error" class="camera-error" role="alert"></p>
-   </form>
-   <a class="save-print" hidden download>Save this print</a>
-   <noscript><p class="camera-gate-copy">Enable JavaScript to open the camera roll.</p><style>.camera-form,.shutter,#shutter-note{display:none}</style></noscript>
-  </div>
- </div>
- <ul class="camera-track" id="camera-track" tabindex="0" inert aria-hidden="true" aria-label="Scrollable camera roll" aria-describedby="camera-instructions"><li class="photo-item photo-item--sf" style="--ratio:1.5">
- <button class="photo-reveal" type="button" aria-label="Reveal photograph: A hotel room overlooking San Francisco" aria-pressed="false" data-caption="A hotel room overlooking San Francisco">
- <img class="photo-original" data-src="/api/camera-photo?image=sf" width="1200" height="800" alt="A hotel room overlooking San Francisco" loading="lazy" decoding="async">
- <img class="photo-sketch" data-src="/api/camera-photo?image=sf-sketch" width="1200" height="800" alt="" aria-hidden="true" loading="lazy" decoding="async">
- </button><span class="photo-number" aria-hidden="true">01</span></li><li class="photo-item photo-item--childhood" style="--ratio:1.5">
- <button class="photo-reveal" type="button" aria-label="Reveal photograph: A childhood portrait on a television" aria-pressed="false" data-caption="A childhood portrait on a television">
- <img class="photo-original" data-src="/api/camera-photo?image=childhood" width="1200" height="800" alt="A childhood portrait on a television" loading="lazy" decoding="async">
- <img class="photo-sketch" data-src="/api/camera-photo?image=childhood-sketch" width="1200" height="800" alt="" aria-hidden="true" loading="lazy" decoding="async">
- </button><span class="photo-number" aria-hidden="true">02</span></li><li class="photo-item photo-item--smiles" style="--ratio:1.508">
- <button class="photo-reveal" type="button" aria-label="Reveal photograph: Two friends smiling with gold teeth" aria-pressed="false" data-caption="Two friends smiling with gold teeth">
- <img class="photo-original" data-src="/api/camera-photo?image=smiles" width="1206" height="800" alt="Two friends smiling with gold teeth" loading="lazy" decoding="async">
- <img class="photo-sketch" data-src="/api/camera-photo?image=smiles-sketch" width="1206" height="800" alt="" aria-hidden="true" loading="lazy" decoding="async">
- </button><span class="photo-number" aria-hidden="true">03</span></li><li class="photo-item photo-item--dinner" style="--ratio:0.75">
- <button class="photo-reveal" type="button" aria-label="Reveal photograph: Friends gathered around a dinner table" aria-pressed="false" data-caption="Friends gathered around a dinner table">
- <img class="photo-original" data-src="/api/camera-photo?image=dinner" width="600" height="800" alt="Friends gathered around a dinner table" loading="lazy" decoding="async">
- <img class="photo-sketch" data-src="/api/camera-photo?image=dinner-sketch" width="600" height="800" alt="" aria-hidden="true" loading="lazy" decoding="async">
- </button><span class="photo-number" aria-hidden="true">04</span></li><li class="photo-item photo-item--sumo" style="--ratio:0.562">
- <button class="photo-reveal" type="button" aria-label="Reveal photograph: A sumo wrestler in the ring" aria-pressed="false" data-caption="A sumo wrestler in the ring">
- <img class="photo-original" data-src="/api/camera-photo?image=sumo" width="450" height="800" alt="A sumo wrestler in the ring" loading="lazy" decoding="async">
- <img class="photo-sketch" data-src="/api/camera-photo?image=sumo-sketch" width="450" height="800" alt="" aria-hidden="true" loading="lazy" decoding="async">
- </button><span class="photo-number" aria-hidden="true">05</span></li><li class="photo-item photo-item--wedding" style="--ratio:0.75">
- <button class="photo-reveal" type="button" aria-label="Reveal photograph: A couple dressed up for a celebration" aria-pressed="false" data-caption="A couple dressed up for a celebration">
- <img class="photo-original" data-src="/api/camera-photo?image=wedding" width="600" height="800" alt="A couple dressed up for a celebration" loading="lazy" decoding="async">
- <img class="photo-sketch" data-src="/api/camera-photo?image=wedding-sketch" width="600" height="800" alt="" aria-hidden="true" loading="lazy" decoding="async">
- </button><span class="photo-number" aria-hidden="true">06</span></li><li class="photo-item photo-item--cove" style="--ratio:0.73556">
- <button class="photo-reveal" type="button" aria-label="Reveal photograph: Swimmers in a cove framed by orange cliffs" aria-pressed="false" data-caption="Swimmers in a cove framed by orange cliffs">
- <img class="photo-original" data-src="/api/camera-photo?image=cove" width="662" height="900" alt="Swimmers in a cove framed by orange cliffs" loading="lazy" decoding="async">
- <img class="photo-sketch" data-src="/api/camera-photo?image=cove-sketch" width="662" height="900" alt="" aria-hidden="true" loading="lazy" decoding="async">
- </button><span class="photo-number" aria-hidden="true">07</span></li><li class="photo-item photo-item--court" style="--ratio:0.75111">
- <button class="photo-reveal" type="button" aria-label="Reveal photograph: People playing on a colorful basketball court" aria-pressed="false" data-caption="People playing on a colorful basketball court">
- <img class="photo-original" data-src="/api/camera-photo?image=court" width="676" height="900" alt="People playing on a colorful basketball court" loading="lazy" decoding="async">
- <img class="photo-sketch" data-src="/api/camera-photo?image=court-sketch" width="676" height="900" alt="" aria-hidden="true" loading="lazy" decoding="async">
- </button><span class="photo-number" aria-hidden="true">08</span></li><li class="photo-item photo-item--evening" style="--ratio:0.74667">
- <button class="photo-reveal" type="button" aria-label="Reveal photograph: Two men smiling together with drinks" aria-pressed="false" data-caption="Two men smiling together with drinks">
- <img class="photo-original" data-src="/api/camera-photo?image=evening" width="672" height="900" alt="Two men smiling together with drinks" loading="lazy" decoding="async">
- <img class="photo-sketch" data-src="/api/camera-photo?image=evening-sketch" width="672" height="900" alt="" aria-hidden="true" loading="lazy" decoding="async">
- </button><span class="photo-number" aria-hidden="true">09</span></li><li class="photo-item photo-item--desert" style="--ratio:0.73889">
- <button class="photo-reveal" type="button" aria-label="Reveal photograph: A portrait on a trail beneath red rock cliffs" aria-pressed="false" data-caption="A portrait on a trail beneath red rock cliffs">
- <img class="photo-original" data-src="/api/camera-photo?image=desert" width="665" height="900" alt="A portrait on a trail beneath red rock cliffs" loading="lazy" decoding="async">
- <img class="photo-sketch" data-src="/api/camera-photo?image=desert-sketch" width="665" height="900" alt="" aria-hidden="true" loading="lazy" decoding="async">
- </button><span class="photo-number" aria-hidden="true">10</span></li><li class="photo-item photo-item--horse-beach" style="--ratio:1.14889">
- <button class="photo-reveal" type="button" aria-label="Reveal photograph: A horseback rider along the shoreline" aria-pressed="false" data-caption="A horseback rider along the shoreline">
- <img class="photo-original" data-src="/api/camera-photo?image=horse-beach" width="1034" height="900" alt="A horseback rider along the shoreline" loading="lazy" decoding="async">
- <img class="photo-sketch" data-src="/api/camera-photo?image=horse-beach-sketch" width="1034" height="900" alt="" aria-hidden="true" loading="lazy" decoding="async">
- </button><span class="photo-number" aria-hidden="true">11</span></li></ul>
-
- </div>
- <p class="sr-only" id="camera-status" role="status" aria-live="polite"></p>
+  <p id="camera-status" class="sr-only" role="status"></p>
+  <dialog class="roll-viewer" aria-label="Photo viewer">
+   <div class="roll-tools">
+    <span class="roll-count" aria-live="polite"></span>
+    <button class="roll-sketch" type="button" aria-pressed="false">Sketch</button>
+    <button class="roll-dismiss" type="button" autofocus aria-label="Close photo"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M5 15 15 5"/></svg></button>
+   </div>
+   <img class="roll-full" alt="">
+   <div class="roll-tools">
+    <button class="roll-prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 3l-7 7 7 7"/></svg></button>
+    <span class="roll-caption"></span>
+    <button class="roll-next" type="button" aria-label="Next photo"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 3l7 7-7 7"/></svg></button>
+   </div>
+  </dialog>
  </section>
 </main>
-<footer class="site-footer"><nav aria-label="Social links"><a href="/writing">All essays</a><a href="/resume">Résumé</a><a href="/feed.xml">RSS</a><a href="mailto:davidgabeau92@gmail.com">Email</a><a href="https://blog.usetapestry.dev" target="_blank" rel="noopener noreferrer">Newsletter</a><a href="https://github.com/davidjgabeau" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/dgabeau/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/dgabeau" target="_blank" rel="noopener noreferrer">X</a><a href="https://www.instagram.com/davidgabeau/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.youtube.com/@davidgabeau6437/videos" target="_blank" rel="noopener noreferrer">YouTube</a></nav><span>© 2026 David Gabeau</span></footer>
+<footer class="site-footer"><nav aria-label="Social links"><a href="/writing">All essays</a><a href="/feed.xml">RSS</a><a href="mailto:davidgabeau92@gmail.com">Email</a><a href="https://blog.usetapestry.dev" target="_blank" rel="noopener noreferrer">Newsletter</a><a href="https://github.com/davidjgabeau" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/dgabeau/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/dgabeau" target="_blank" rel="noopener noreferrer">X</a><a href="https://www.instagram.com/davidgabeau/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.youtube.com/@davidgabeau6437/videos" target="_blank" rel="noopener noreferrer">YouTube</a></nav><span>© 2026 David Gabeau</span></footer>
 </body></html>
