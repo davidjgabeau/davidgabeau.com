@@ -11,6 +11,8 @@ const manifest = JSON.parse(await fs.readFile('resumes/manifest.json','utf8'));
 for (const [file,hash] of [['lib/resume-data.json',manifest.dataSha256],['assets/resume-layout.docx',manifest.templateSha256],['scripts/build-resume-pdfs.py',manifest.builderSha256]]) {
   assert.equal(sha(await fs.readFile(file)),hash,`Resume PDF sources changed: rebuild PDFs (${file})`);
 }
+assert(!('phone' in data.person || 'phoneUrl' in data.person));
+assert(!/href=["'](?:sms|tel):/i.test(await fs.readFile('resume/foresight/index.html', 'utf8')));
 const ids = new Set();
 for (const job of data.experience) {
   assert(!ids.has(job.id)); ids.add(job.id);
@@ -50,6 +52,7 @@ const home = await fs.readFile('index.html','utf8');
 const headlinePositions = [];
 for (const [key,view] of Object.entries(data.views)) {
   const html=renderResume(key);
+  assert(!/href=["'](?:sms|tel):/i.test(html));
   assert.equal((html.match(/<h1\b/g)||[]).length,1);
   assert(html.includes('<h1>David Gabeau</h1>'));
   assert(html.includes(`<p class="resume-position">${escapeHtml(view.headline)}</p>`));

@@ -2,6 +2,8 @@
 
 `lib/resume-data.json` is the source for the server-rendered resume and all three PDFs. Employment records are shared across views. Views change summaries, metrics, skill ordering, project/publication ordering, and bullet priority; every online view retains the complete experience. PDF profiles select shorter, targeted content from the same records.
 
+Keep telephone numbers and SMS links out of all résumé sources, templates and downloads. Use email for contact.
+
 ## Reconciled facts
 
 - Current location: San Francisco, CA.

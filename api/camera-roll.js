@@ -1,4 +1,3 @@
-import resume from '../lib/resume-data.json' with { type: 'json' };
 import { authenticated, constantEqual, createSession, json, normalizePhone, privateResponse, setCookie } from '../lib/camera-auth.js';
 
 export default async function handler(request, response) {
@@ -29,7 +28,9 @@ export default async function handler(request, response) {
     } else if (typeof body === 'string' || Buffer.isBuffer(body)) body = JSON.parse(String(body));
   } catch { return json(response, 400, { error: 'Please enter a phone number.' }); }
   const phone = normalizePhone(body?.phone);
-  if (!phone || !constantEqual(phone, normalizePhone(resume.person.phone))) return json(response, 401, { error: "That's not my number. Give it another try." });
+  const expected = normalizePhone(process.env.CAMERA_ROLL_PHONE);
+  if (!expected) return json(response, 503, { error: "The roll isn't opening right now. Try again shortly." });
+  if (!phone || !constantEqual(phone, expected)) return json(response, 401, { error: "That's not my number. Give it another try." });
   try {
     setCookie(response, createSession(), request);
     return json(response, 200, { authenticated: true });

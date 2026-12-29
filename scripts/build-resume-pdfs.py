@@ -106,14 +106,14 @@ for key,view in data['views'].items():
   bullets=job['bullets'] if ids is None else [next(b for b in job['bullets'] if b['id']==id) for id in ids]
   for bullet in bullets:add(para('bullet',bullet.get('pdfText',bullet['text']),bullet.get('emphasis',[]),bullet.get('pdfLinks',bullet.get('links',[]))))
  person=data['person'];add(para('name',person['name'],[person['name']]))
- contact=f"{person['phone']} | {person['email']} | linkedin.com/in/dgabeau | DavidGabeau.com | github.com/primitives-xyz | {person['location']}"
- labels=[person['phone'],person['email'],'linkedin.com/in/dgabeau','DavidGabeau.com','github.com/primitives-xyz']
+ contact=f"{person['email']} | linkedin.com/in/dgabeau | DavidGabeau.com | github.com/primitives-xyz | {person['location']}"
+ labels=[person['email'],'linkedin.com/in/dgabeau','DavidGabeau.com','github.com/primitives-xyz']
  p=para('contact',contact,labels)
  # Contact text stays regular-weight at the retained 8 pt size.
  for pr in p.findall('w:r/w:rPr',ns):
   for tag in ['b','bCs']:
    for el in pr.findall('w:'+tag,ns):pr.remove(el)
- for label,url in zip(labels,[person['phoneUrl'],'mailto:'+person['email'],person['linkedin'],person['website'],person['github']]):link(p,label,url)
+ for label,url in zip(labels,['mailto:'+person['email'],person['linkedin'],person['website'],person['github']]):link(p,label,url)
  add(p);gap('blank')
  headline=view['pdf']['headline'];add(para('headline',headline,[headline]))
  metrics=' · '.join(data['metrics'][id]['pdf'] for id in view['metrics']);add(para('metrics',metrics,[metrics]))

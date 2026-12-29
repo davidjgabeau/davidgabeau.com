@@ -4,9 +4,13 @@ The locked CSS cover displays 12 synthetic color tiles. After unlock, the grid
 shows 17 photos and a lock tile. The first six photos use the viewer’s pencil
 filter. The older eleven have separate sketch files.
 
-This is a familiarity check. The public repository includes the original eleven
-photos and the résumé data, including the accepted number in person.phone.
-Anyone with the number can view the gallery. Keep sensitive material out of it.
+Set CAMERA_ROLL_PHONE as a sensitive production variable in Vercel. Use ten
+digits including the area code. Missing or invalid configuration disables new
+unlocks. Never use real digits in tests, docs, client code or résumé exports.
+
+Anyone with the number can open the gallery. Older public commits contain
+the previous résumé contact details. The original eleven photos are also
+in the repository. Keep sensitive material out of this gallery.
 
 The API checks the number on the server and issues a signed HttpOnly, SameSite
 cookie valid for seven days. CAMERA_ROLL_SECRET must be a random secret of at

@@ -3,8 +3,8 @@ import fs from 'node:fs/promises';
 import { Readable } from 'node:stream';
 import camera from '../api/camera-roll.js';
 import photo from '../api/camera-photo.js';
-import { authenticated, createSession, sessionSeconds } from '../lib/camera-auth.js';
-import resume from '../lib/resume-data.json' with { type: 'json' };
+import { authenticated, createSession, sessionSeconds, normalizePhone } from '../lib/camera-auth.js';
+const fixturePhone = '(202) 555-0148';
 
 process.env.CAMERA_ROLL_SECRET = 'test-fixture-only-not-a-production-secret';
 async function call(handler, { method = 'GET', url = '/api/camera-roll', body, cookie, origin = 'https://davidgabeau.com' } = {}) {
@@ -18,15 +18,19 @@ async function call(handler, { method = 'GET', url = '/api/camera-roll', body, c
   return result;
 }
 assert.equal(JSON.parse((await call(camera)).body).authenticated, false);
+if (process.env.VERCEL_ENV === 'production') assert(normalizePhone(process.env.CAMERA_ROLL_PHONE), 'Configure CAMERA_ROLL_PHONE');
+delete process.env.CAMERA_ROLL_PHONE;
+assert.equal((await call(camera, { method: 'POST', body: { phone: fixturePhone } })).status, 503);
+process.env.CAMERA_ROLL_PHONE = normalizePhone(fixturePhone);
 assert.equal((await call(camera, { method: 'POST', body: { phone: '0000000000' } })).status, 401);
-assert.equal((await call(camera, { method: 'POST', body: { phone: resume.person.phone }, origin: 'https://elsewhere.example' })).status, 403);
+assert.equal((await call(camera, { method: 'POST', body: { phone: fixturePhone }, origin: 'https://elsewhere.example' })).status, 403);
 let cookie;
-for (const phone of [resume.person.phone, '+1 ' + resume.person.phone]) {
+for (const phone of [fixturePhone, '+1 ' + fixturePhone]) {
   const good = await call(camera, { method: 'POST', body: { phone } });
   assert.equal(good.status, 200);
   assert(good.headers['Set-Cookie'].includes('HttpOnly; SameSite=Strict; Path=/; Max-Age=604800; Secure'));
   cookie = good.headers['Set-Cookie'].split(';')[0];
-  assert(!cookie.includes(resume.person.phone.replace(/\D/g, '')));
+  assert(!cookie.includes(fixturePhone.replace(/\D/g, '')));
   assert.equal(JSON.parse((await call(camera, { cookie })).body).authenticated, true);
 }
 assert.equal(authenticated({ headers: { cookie: cookie.slice(0, -1) + (cookie.endsWith('a') ? 'b' : 'a') } }), false);
