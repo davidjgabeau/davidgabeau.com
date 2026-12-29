@@ -19,7 +19,10 @@ function showPhoto(index, drawing = false) {
   current = (index + tiles.length) % tiles.length;
   const source = tiles[current].querySelector('img');
   sketch.setAttribute('aria-pressed', String(drawing));
-  full.src = source.dataset.src + (drawing ? '-sketch' : '');
+  const pencil = source.hasAttribute('data-pencil');
+  full.classList.toggle('pencil', drawing && pencil);
+  const url = source.dataset.src + (drawing && !pencil ? '-sketch' : '');
+  if (full.getAttribute('src') !== url) full.src = url;
   full.alt = drawing ? 'Sketch of ' + source.alt : source.alt;
   find('.roll-count').textContent = (current + 1) + ' of ' + tiles.length;
   find('.roll-caption').textContent = source.alt;

@@ -244,20 +244,26 @@
   <link rel="preload" href="/fonts/instrument-serif-400-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/geist-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/instrument-serif-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/notebook.css?v=instant1">
+  <link rel="stylesheet" href="/notebook.css?v=20261229b">
   <script src="/notebook.js?v=20261229" defer></script>
-  <script src="/camera-roll.js?v=20261229" type="module"></script>
+  <script src="/camera-roll.js?v=20261229b" type="module"></script>
   <link rel="stylesheet" href="/typography.css?v=20261009-exeter-caption">
-  <link rel="stylesheet" href="/home.css?v=20261228">
+  <link rel="stylesheet" href="/home.css?v=20261229b">
   <link rel="alternate" type="application/atom+xml" title="David Gabeau | Essays" href="/feed.xml">
 <link rel="stylesheet" href="/links.css?v=20261216">
-  <link rel="stylesheet" href="/camera-roll.css?v=20261229">
+  <link rel="stylesheet" href="/camera-roll.css?v=20261229b">
 </head>
 <body class="home" id="top">
 <a class="skip-link" href="#main">Skip to content</a>
 <!-- Turn the white paper in the scans transparent, even inside rotated figures. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
  <defs>
+  <filter id="roll-pencil" color-interpolation-filters="sRGB">
+   <feColorMatrix type="saturate" values="0" result="gray"/>
+   <feGaussianBlur stdDeviation="2.5" result="soft"/>
+   <feComposite in="gray" in2="soft" operator="arithmetic" k2="3.9" k3="-3.65" k4=".85"/>
+   <feComposite in2="SourceAlpha" operator="in"/>
+  </filter>
   <filter id="graphite" color-interpolation-filters="sRGB">
    <feColorMatrix type="matrix" values="
     0 0 0 0 .105
@@ -292,7 +298,7 @@
  </section>
  <section id="career" class="career" aria-labelledby="career-title"><header class="career-header">
    <figure class="pencil-study study-silver-spring" aria-hidden="true"><img src="/images/notebook/silver-spring.webp" srcset="/images/notebook/silver-spring-160.webp 160w, /images/notebook/silver-spring-320.webp 320w, /images/notebook/silver-spring-480.webp 480w, /images/notebook/silver-spring.webp 560w" sizes="(max-width: 700px) 140px, 135px" width="560" height="373" alt="" loading="lazy" decoding="async" fetchpriority="low"><figcaption>Silver Spring, MD</figcaption></figure>
-   <h2 id="career-title" class="career-heading"><span class="career-last-word">Timeline<svg class="career-pointer" viewBox="0 0 84 86" fill="none" aria-hidden="true" focusable="false"><path d="M12 7Q66 10 66 70M55 59L66 70L77 59" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></h2></header>
+   <h2 id="career-title" class="career-heading">Timeline</h2></header>
   <ol class="timeline">
    <li class="timeline-entry current"><span class="year">2026–present</span><div><h3 class="timeline-role"><img class="timeline-icon" src="/images/logo-a16z.png" width="24" height="24" alt="" decoding="async"><span><a href="https://a16z.com" target="_blank" rel="noopener noreferrer">a16z</a> <span>· Special Projects</span></span></h3><p>I lead product for <a href="https://cosign.co" target="_blank" rel="noopener noreferrer">Cosign</a>, a network for discovering founders and builders through people you trust.</p>
     <a class="field-note" href="/writing/building-cosign"><span>Building Cosign with the a16z New Media Team</span><svg class="direction right" width="18" height="18" aria-hidden="true" focusable="false"><use href="/zumi/icons.svg#arrow-right"></use></svg></a></div></li>
@@ -439,37 +445,55 @@
  <section class="camera-roll" id="camera-roll" data-camera-state="locked" aria-label="Recent camera roll photos">
   <div class="roll-frame">
    <ul class="roll-grid" inert aria-hidden="true">
-   <li><button class="roll-tile" type="button" aria-label="View photo 1 of 11" aria-haspopup="dialog" disabled>
+   <li><button class="roll-tile" type="button" aria-label="View photo 1 of 17" aria-haspopup="dialog" disabled>
+    <img data-src="/api/camera-photo?image=skyline" data-pencil style="object-position:50% 62%" alt="San Francisco rooftops stretching toward the bay" decoding="async">
+   </button></li>
+   <li><button class="roll-tile" type="button" aria-label="View photo 2 of 17" aria-haspopup="dialog" disabled>
+    <img data-src="/api/camera-photo?image=portrait" data-pencil style="object-position:50% 35%" alt="A smile in a dark suit and open white shirt" decoding="async">
+   </button></li>
+   <li><button class="roll-tile" type="button" aria-label="View photo 3 of 17" aria-haspopup="dialog" disabled>
+    <img data-src="/api/camera-photo?image=pickup" data-pencil style="object-position:50% 50%" alt="A blur of motion under the basket" decoding="async">
+   </button></li>
+   <li><button class="roll-tile" type="button" aria-label="View photo 4 of 17" aria-haspopup="dialog" disabled>
+    <img data-src="/api/camera-photo?image=lakeside" data-pencil style="object-position:50% 55%" alt="Watching ducks disappear into the fog" decoding="async">
+   </button></li>
+   <li><button class="roll-tile" type="button" aria-label="View photo 5 of 17" aria-haspopup="dialog" disabled>
+    <img data-src="/api/camera-photo?image=falls" data-pencil style="object-position:50% 74%" alt="Three pink ponchos on the water at Niagara Falls" decoding="async">
+   </button></li>
+   <li><button class="roll-tile" type="button" aria-label="View photo 6 of 17" aria-haspopup="dialog" disabled>
+    <img data-src="/api/camera-photo?image=redwoods" data-pencil style="object-position:50% 19%" alt="Looking up through the redwoods" decoding="async">
+   </button></li>
+   <li><button class="roll-tile" type="button" aria-label="View photo 7 of 17" aria-haspopup="dialog" disabled>
     <img data-src="/api/camera-photo?image=sf" alt="A hotel room overlooking San Francisco" decoding="async">
    </button></li>
-   <li><button class="roll-tile" type="button" aria-label="View photo 2 of 11" aria-haspopup="dialog" disabled>
+   <li><button class="roll-tile" type="button" aria-label="View photo 8 of 17" aria-haspopup="dialog" disabled>
     <img data-src="/api/camera-photo?image=childhood" alt="A childhood portrait on a television" decoding="async">
    </button></li>
-   <li><button class="roll-tile" type="button" aria-label="View photo 3 of 11" aria-haspopup="dialog" disabled>
+   <li><button class="roll-tile" type="button" aria-label="View photo 9 of 17" aria-haspopup="dialog" disabled>
     <img data-src="/api/camera-photo?image=smiles" alt="Two friends smiling with gold teeth" decoding="async">
    </button></li>
-   <li><button class="roll-tile" type="button" aria-label="View photo 4 of 11" aria-haspopup="dialog" disabled>
+   <li><button class="roll-tile" type="button" aria-label="View photo 10 of 17" aria-haspopup="dialog" disabled>
     <img data-src="/api/camera-photo?image=dinner" alt="Friends gathered around a dinner table" decoding="async">
    </button></li>
-   <li><button class="roll-tile" type="button" aria-label="View photo 5 of 11" aria-haspopup="dialog" disabled>
+   <li><button class="roll-tile" type="button" aria-label="View photo 11 of 17" aria-haspopup="dialog" disabled>
     <img data-src="/api/camera-photo?image=sumo" alt="A sumo wrestler in the ring" decoding="async">
    </button></li>
-   <li><button class="roll-tile" type="button" aria-label="View photo 6 of 11" aria-haspopup="dialog" disabled>
+   <li><button class="roll-tile" type="button" aria-label="View photo 12 of 17" aria-haspopup="dialog" disabled>
     <img data-src="/api/camera-photo?image=wedding" alt="A couple dressed up for a celebration" decoding="async">
    </button></li>
-   <li><button class="roll-tile" type="button" aria-label="View photo 7 of 11" aria-haspopup="dialog" disabled>
+   <li><button class="roll-tile" type="button" aria-label="View photo 13 of 17" aria-haspopup="dialog" disabled>
     <img data-src="/api/camera-photo?image=cove" alt="Swimmers in a cove framed by orange cliffs" decoding="async">
    </button></li>
-   <li><button class="roll-tile" type="button" aria-label="View photo 8 of 11" aria-haspopup="dialog" disabled>
+   <li><button class="roll-tile" type="button" aria-label="View photo 14 of 17" aria-haspopup="dialog" disabled>
     <img data-src="/api/camera-photo?image=court" alt="People playing on a colorful basketball court" decoding="async">
    </button></li>
-   <li><button class="roll-tile" type="button" aria-label="View photo 9 of 11" aria-haspopup="dialog" disabled>
+   <li><button class="roll-tile" type="button" aria-label="View photo 15 of 17" aria-haspopup="dialog" disabled>
     <img data-src="/api/camera-photo?image=evening" alt="Two men smiling together with drinks" decoding="async">
    </button></li>
-   <li><button class="roll-tile" type="button" aria-label="View photo 10 of 11" aria-haspopup="dialog" disabled>
+   <li><button class="roll-tile" type="button" aria-label="View photo 16 of 17" aria-haspopup="dialog" disabled>
     <img data-src="/api/camera-photo?image=desert" alt="A portrait on a trail beneath red rock cliffs" decoding="async">
    </button></li>
-   <li><button class="roll-tile" type="button" aria-label="View photo 11 of 11" aria-haspopup="dialog" disabled>
+   <li><button class="roll-tile" type="button" aria-label="View photo 17 of 17" aria-haspopup="dialog" disabled>
     <img data-src="/api/camera-photo?image=horse-beach" alt="A horseback rider along the shoreline" decoding="async">
    </button></li>
     <li><button class="roll-close" type="button"><svg class="roll-lock" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3" stroke-linecap="round"/></svg>Lock roll</button></li>

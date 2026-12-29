@@ -73,7 +73,7 @@ for (const slug of ['primitives','sse']) {
   if(path.extname(asset)) await fs.access('.'+asset);
  }
 }
-assert.match(home, /id="career-title"[^>]*><span[^>]*>Timeline<svg/);
+assert.match(home, /id="career-title"[^>]*>Timeline<\/h2>/);
 for (const link of ['https://www.tiktok.com/tag/zumichat','https://www.producthunt.com/products/zumigames','https://blog.usetapestry.dev/p/introducing-zumi-20']) assert(home.includes('href="'+link+'"'));
 const study=await read('zumi/index.html');
 assert.equal(canonical(study),origin+'/zumi');

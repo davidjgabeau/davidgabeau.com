@@ -1,30 +1,34 @@
 # Camera roll
 
-The locked grid uses CSS colors. After the server verifies the phone number,
-eleven square thumbnails open a full-size viewer with a sketch toggle and
-previous and next buttons. The last tile clears the session and hides the photos.
-This familiarity check applies only on the website. The public source repository
-includes the assets and the résumé data. Keep sensitive material out of it.
+The locked CSS cover displays 12 synthetic color tiles. After unlock, the grid
+shows 17 photos and a lock tile. The first six photos use the viewer’s pencil
+filter. The older eleven have separate sketch files.
 
-The accepted number follows `person.phone` in `lib/resume-data.json`.
+This is a familiarity check. The public repository includes the original eleven
+photos and the résumé data, including the accepted number in person.phone.
+Anyone with the number can view the gallery. Keep sensitive material out of it.
 
-`api/camera-roll.js` checks the number on the server and issues a signed,
-HttpOnly, SameSite cookie valid for seven days. `CAMERA_ROLL_SECRET` must be a
-random secret of at least 32 characters in the production Vercel environment.
-Rotate that variable to invalidate all sessions. Neither the client nor the
-handlers persist submitted numbers. There is no SMS or analytics event.
+The API checks the number on the server and issues a signed HttpOnly, SameSite
+cookie valid for seven days. CAMERA_ROLL_SECRET must be a random secret of at
+least 32 characters in the production Vercel environment. Rotate it to invalidate
+all sessions. The handlers do not store submitted numbers or send SMS.
 
-The original photos and sketches live in `private/camera-roll/` and are bundled
-only with `api/camera-photo.js`. `scripts/build-public.mjs` stages the static
-website into `public-site/`, excluding the private directory and API source.
-Do not restore `outputDirectory` to `.` or copy the originals back into images.
-The legacy blurred preview is public and no longer displayed.
+## Adding photos
 
-To change the selection, update the files, the whitelist in the photo endpoint,
-and the homepage's data-src attributes. The viewer adds -sketch to the image
-identifier on demand. Adjust the grid column counts and regression checks if
-the number of tiles changes.
+Export outside the checkout. With ROLL_MEDIA_KEY set in the environment, run
+`node scripts/import-roll.mjs slug /absolute/path/to/photo.jpeg`. This encodes a
+metadata-free WebP, then encrypts it under a separate AES-256-GCM key. Only
+commit the sealed file. The key is 32 random bytes expressed in hex. Vercel
+production holds the key as a sensitive environment variable. Keep the Photos
+album as the source for reimport. Reimport all sealed images under a fresh key
+when replacing the key. Never log or commit it.
 
-Validate with the normal Vercel build command and `node scripts/check-camera-roll.mjs`.
-Also verify a fresh browser cannot fetch photos, correct and incorrect entries,
-return visits, closing, mobile layout, keyboard submission, and reduced motion.
+Update the whitelist in api/camera-photo.js and the tile list in index.html.
+Mark tiles without a separate sketch with data-pencil. Update counts, grid
+breakpoints and checks together. The private directory is bundled with the
+photo function and must stay outside the public-site static output.
+
+Run the build command in vercel.json. With no media key, checks assert that
+sealed media fails closed. Production requires the key and verifies decryption.
+Also check fresh and returning sessions, correct and incorrect numbers, locking,
+mobile layout, keyboard submission and reduced motion.
